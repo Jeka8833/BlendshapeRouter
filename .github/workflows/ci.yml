@@ -51,7 +51,7 @@ jobs:
             cargo clippy --locked -p blendshape-router-ffi --no-default-features --features $features -- -D warnings
           done
       - name: Tests
-        run: cargo test --locked --workspace
+        run: cargo test --locked --workspace --no-fail-fast
       - name: Documentation
         run: cargo doc --locked --workspace --no-deps
         env:

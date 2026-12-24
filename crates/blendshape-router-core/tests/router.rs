@@ -561,13 +561,21 @@ fn a_late_avatar_callback() {
     game.avatar("slow");
     let source = game.router.add_source(&[JawOpen]).unwrap();
     // Frames for other connections do not wait.
+    let mut frames = Vec::new();
     while start.elapsed() < Duration::from_millis(1700) {
+        frames.push(Instant::now());
         game.router.submit(source, &[0.5]).unwrap();
         millis(20);
     }
     assert!(game.recorder.all().is_empty() && game.state() == ConnectionState::Preparing);
-    let times: Vec<_> = other.all().iter().filter(|s| !s.repeated).map(|s| s.at).collect();
-    assert!(times.windows(2).all(|w| w[1] - w[0] < Duration::from_millis(80)));
+    // From a frame to its packet: the pauses of the loop above are not exact, on macOS much longer.
+    let sent = |frame: &Instant| {
+        let all = other.all();
+        all.iter().find(|s| !s.repeated && s.at >= *frame).map(|s| s.at - *frame)
+    };
+    wait_for("the last frame", || sent(frames.last().unwrap()).is_some());
+    let delays: Vec<_> = frames.iter().filter_map(sent).collect();
+    assert!(delays.iter().all(|d| *d < Duration::from_millis(500)), "{delays:?}");
     wait_for("the default settings", || game.recorder.last(SIDE) == Some(0.25));
     assert!(start.elapsed() > Duration::from_millis(1950));
     assert_eq!(
