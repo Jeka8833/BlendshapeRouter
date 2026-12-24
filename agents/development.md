@@ -52,8 +52,10 @@ Packing needs a C compiler (Visual Studio, clang), JDK 21 (`JAVA_HOME`), JDK 8 (
 
 ## Packages and release
 
-Three variants for every language: full, `vrcft`, `general`. `tools/package.py` has names, descriptions and licences. `.github/workflows/ci.yml` tests everything: for every pull request by itself, but only on Linux; on Linux, Windows and macOS when it is started by hand: Actions, CI, Run workflow, or `gh workflow run ci.yml --ref main`. A push to a branch without a pull request starts nothing. Its job `Whole library` is green only if all others are. GitHub does not show runs started by hand in a pull request, only in Actions. `.github/workflows/release.yml` is started by hand, builds and checks all packages, and
+Three variants for every language: full, `vrcft`, `general`. `tools/package.py` has names, descriptions and licences. `.github/workflows/ci.yml` tests everything: for every pull request by itself, but only on Linux; on Linux, Windows and macOS (Intel) when it is started by hand: Actions, CI, Run workflow, or `gh workflow run ci.yml --ref main`. A push to a branch without a pull request starts nothing. Its job `Whole library` is green only if all others are. GitHub does not show runs started by hand in a pull request, only in Actions. `.github/workflows/release.yml` is started by hand, builds and checks all packages, and
 publishes only if that was chosen.
+
+GitHub has too few Macs with Apple silicon (`macos-15`): a job that waits 15 minutes for one fails with "The job was not acquired by Runner". So `release.yml` uses only one, the job `macOS (macos-arm64)`: it tests and builds everything for this processor. `macOS (macos-x64)` does the same on Intel. If only the first one got no computer, "Re-run failed jobs" repeats it and what comes after it. Do not add other jobs on `macos-15`. Caches have only BoltFFI and compiled crates of others, never our code or a ready library. GitHub keeps 10 GB of them and deletes the oldest, so only the slowest jobs have one.
 
 1. The version: `[workspace.package]` and the four lines `blendshape-router-*` in `[workspace.dependencies]` of `Cargo.toml`, then `cargo check`.
 2. Push to `main`, start `ci.yml` there by hand and wait until it is green on all systems.
