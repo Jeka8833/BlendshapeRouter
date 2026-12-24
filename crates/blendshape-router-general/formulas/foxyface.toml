@@ -1,0 +1,110 @@
+# FoxyFace.
+# The format is described in the crate `blendshape-router-build`. Numbers are part of the public API: never change or reuse them.
+format = 1
+enum = "FoxyfaceOutput"
+prefix = "Foxyface"
+about = "Outputs of FoxyFace."
+
+[outputs]
+EyeSquintRight = { number = 5000, formula = "EyeSquintRight" }
+EyeSquintLeft = { number = 5001, formula = "EyeSquintLeft" }
+EyeWideRight = { number = 5002, formula = "EyeWideRight" }
+EyeWideLeft = { number = 5003, formula = "EyeWideLeft" }
+BrowPinchRight = { number = 5004, formula = "BrowPinchRight" }
+BrowPinchLeft = { number = 5005, formula = "BrowPinchLeft" }
+BrowLowererRight = { number = 5006, formula = "BrowLowererRight" }
+BrowLowererLeft = { number = 5007, formula = "BrowLowererLeft" }
+BrowInnerUpRight = { number = 5008, formula = "BrowInnerUpRight" }
+BrowInnerUpLeft = { number = 5009, formula = "BrowInnerUpLeft" }
+BrowOuterUpRight = { number = 5010, formula = "BrowOuterUpRight" }
+BrowOuterUpLeft = { number = 5011, formula = "BrowOuterUpLeft" }
+NasalDilationRight = { number = 5012, formula = "NasalDilationRight" }
+NasalDilationLeft = { number = 5013, formula = "NasalDilationLeft" }
+NasalConstrictRight = { number = 5014, formula = "NasalConstrictRight" }
+NasalConstrictLeft = { number = 5015, formula = "NasalConstrictLeft" }
+CheekSquintRight = { number = 5016, formula = "CheekSquintRight" }
+CheekSquintLeft = { number = 5017, formula = "CheekSquintLeft" }
+CheekPuffRight = { number = 5018, formula = "CheekPuffRight" }
+CheekPuffLeft = { number = 5019, formula = "CheekPuffLeft" }
+CheekSuckRight = { number = 5020, formula = "CheekSuckRight" }
+CheekSuckLeft = { number = 5021, formula = "CheekSuckLeft" }
+JawOpen = { number = 5022, formula = "JawOpen" }
+JawRight = { number = 5023, formula = "JawRight" }
+JawLeft = { number = 5024, formula = "JawLeft" }
+JawForward = { number = 5025, formula = "JawForward" }
+JawBackward = { number = 5026, formula = "JawBackward" }
+JawClench = { number = 5027, formula = "JawClench" }
+JawMandibleRaise = { number = 5028, formula = "JawMandibleRaise" }
+MouthClosed = { number = 5029, formula = "MouthClosed" }
+LipSuckUpperRight = { number = 5030, formula = "LipSuckUpperRight" }
+LipSuckUpperLeft = { number = 5031, formula = "LipSuckUpperLeft" }
+LipSuckLowerRight = { number = 5032, formula = "LipSuckLowerRight" }
+LipSuckLowerLeft = { number = 5033, formula = "LipSuckLowerLeft" }
+LipSuckCornerRight = { number = 5034, formula = "LipSuckCornerRight" }
+LipSuckCornerLeft = { number = 5035, formula = "LipSuckCornerLeft" }
+LipFunnelUpperRight = { number = 5036, formula = "LipFunnelUpperRight" }
+LipFunnelUpperLeft = { number = 5037, formula = "LipFunnelUpperLeft" }
+LipFunnelLowerRight = { number = 5038, formula = "LipFunnelLowerRight" }
+LipFunnelLowerLeft = { number = 5039, formula = "LipFunnelLowerLeft" }
+LipPuckerUpperRight = { number = 5040, formula = "LipPuckerUpperRight" }
+LipPuckerUpperLeft = { number = 5041, formula = "LipPuckerUpperLeft" }
+LipPuckerLowerRight = { number = 5042, formula = "LipPuckerLowerRight" }
+LipPuckerLowerLeft = { number = 5043, formula = "LipPuckerLowerLeft" }
+MouthUpperUpRight = { number = 5044, formula = "MouthUpperUpRight" }
+MouthUpperUpLeft = { number = 5045, formula = "MouthUpperUpLeft" }
+MouthUpperDeepenRight = { number = 5046, formula = "MouthUpperDeepenRight" }
+MouthUpperDeepenLeft = { number = 5047, formula = "MouthUpperDeepenLeft" }
+NoseSneerRight = { number = 5048, formula = "NoseSneerRight" }
+NoseSneerLeft = { number = 5049, formula = "NoseSneerLeft" }
+MouthLowerDownRight = { number = 5050, formula = "MouthLowerDownRight" }
+MouthLowerDownLeft = { number = 5051, formula = "MouthLowerDownLeft" }
+MouthUpperRight = { number = 5052, formula = "MouthUpperRight" }
+MouthUpperLeft = { number = 5053, formula = "MouthUpperLeft" }
+MouthLowerRight = { number = 5054, formula = "MouthLowerRight" }
+MouthLowerLeft = { number = 5055, formula = "MouthLowerLeft" }
+MouthCornerPullRight = { number = 5056, formula = "MouthCornerPullRight" }
+MouthCornerPullLeft = { number = 5057, formula = "MouthCornerPullLeft" }
+MouthCornerSlantRight = { number = 5058, formula = "MouthCornerSlantRight" }
+MouthCornerSlantLeft = { number = 5059, formula = "MouthCornerSlantLeft" }
+MouthFrownRight = { number = 5060, formula = "MouthFrownRight" }
+MouthFrownLeft = { number = 5061, formula = "MouthFrownLeft" }
+MouthStretchRight = { number = 5062, formula = "MouthStretchRight" }
+MouthStretchLeft = { number = 5063, formula = "MouthStretchLeft" }
+MouthDimpleRight = { number = 5064, formula = "MouthDimpleRight" }
+MouthDimpleLeft = { number = 5065, formula = "MouthDimpleLeft" }
+MouthRaiserUpper = { number = 5066, formula = "MouthRaiserUpper" }
+MouthRaiserLower = { number = 5067, formula = "MouthRaiserLower" }
+MouthPressRight = { number = 5068, formula = "MouthPressRight" }
+MouthPressLeft = { number = 5069, formula = "MouthPressLeft" }
+MouthTightenerRight = { number = 5070, formula = "MouthTightenerRight" }
+MouthTightenerLeft = { number = 5071, formula = "MouthTightenerLeft" }
+TongueOut = { number = 5072, formula = "TongueOut" }
+TongueUp = { number = 5073, formula = "TongueUp" }
+TongueDown = { number = 5074, formula = "TongueDown" }
+TongueRight = { number = 5075, formula = "TongueRight" }
+TongueLeft = { number = 5076, formula = "TongueLeft" }
+TongueRoll = { number = 5077, formula = "TongueRoll" }
+TongueBendDown = { number = 5078, formula = "TongueBendDown" }
+TongueCurlUp = { number = 5079, formula = "TongueCurlUp" }
+TongueSquish = { number = 5080, formula = "TongueSquish" }
+TongueFlat = { number = 5081, formula = "TongueFlat" }
+TongueTwistRight = { number = 5082, formula = "TongueTwistRight" }
+TongueTwistLeft = { number = 5083, formula = "TongueTwistLeft" }
+SoftPalateClose = { number = 5084, formula = "SoftPalateClose" }
+ThroatSwallow = { number = 5085, formula = "ThroatSwallow" }
+NeckFlexRight = { number = 5086, formula = "NeckFlexRight" }
+NeckFlexLeft = { number = 5087, formula = "NeckFlexLeft" }
+EyeRightX = { number = 5088, name = "EyeXRight", formula = "GazeRightX", range = [-1, 1] }
+EyeRightY = { number = 5089, name = "EyeYRight", formula = "GazeRightY", range = [-1, 1] }
+EyeRightOpenness = { number = 5090, name = "EyeOpennessRight", formula = "1 - EyeClosedRight" }
+EyeRightPupilDiameterMm = { number = 5091, name = "EyePupilDiameterMMRight", formula = "10 * PupilDiameterRight", range = [0, 10] }
+EyeLeftX = { number = 5092, name = "EyeXLeft", formula = "GazeLeftX", range = [-1, 1] }
+EyeLeftY = { number = 5093, name = "EyeYLeft", formula = "GazeLeftY", range = [-1, 1] }
+EyeLeftOpenness = { number = 5094, name = "EyeOpennessLeft", formula = "1 - EyeClosedLeft" }
+EyeLeftPupilDiameterMm = { number = 5095, name = "EyePupilDiameterMMLeft", formula = "10 * PupilDiameterLeft", range = [0, 10] }
+HeadX = { number = 5096, formula = "HeadPositionX", range = [-1, 1] }
+HeadY = { number = 5097, formula = "HeadPositionY", range = [-1, 1] }
+HeadZ = { number = 5098, formula = "HeadPositionZ", range = [-1, 1] }
+HeadPitch = { number = 5099, formula = "HeadPitch", range = [-1, 1] }
+HeadYaw = { number = 5100, formula = "HeadYaw", range = [-1, 1] }
+HeadRoll = { number = 5101, formula = "HeadRoll", range = [-1, 1] }

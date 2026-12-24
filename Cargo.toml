@@ -1,0 +1,27 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "examples/rust"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+description = "Real-time router from Unified Expressions face tracking to VRChat and other programs"
+authors = ["Jeka8833"]
+repository = "https://github.com/Jeka8833/BlendshapeRouter"
+
+[workspace.dependencies]
+blendshape-router-build = { path = "crates/blendshape-router-build", version = "0.1.0" }
+blendshape-router-core = { path = "crates/blendshape-router-core", version = "0.1.0" }
+blendshape-router-general = { path = "crates/blendshape-router-general", version = "0.1.0" }
+blendshape-router-vrcft = { path = "crates/blendshape-router-vrcft", version = "0.1.0", default-features = false }
+boltffi = "=0.33.1"
+
+[workspace.lints.rust]
+missing_docs = "warn"
+unsafe_op_in_unsafe_fn = "deny"
+
+# The solver is too slow for the tests without optimization.
+[profile.dev.package.blendshape-router-core]
+opt-level = 3

@@ -1,0 +1,79 @@
+# Working on this repository
+
+## Where everything is
+
+| Path | Content |
+|---|---|
+| `crates/blendshape-router-core` | Input, chains, formulas, solver, `Router` with its threads. Knows no protocol |
+| `crates/blendshape-router-vrcft` | VRChat and ChilloutVR: addresses of an avatar, `VrchatCalculator`; with the feature `network` also OSC, OSCQuery, discovery |
+| `crates/blendshape-router-general` | The other protocols, one file for each, `discovery.rs` for all |
+| `crates/blendshape-router-build` | Turns `formulas/*.toml` into Rust. Only for build scripts. The format: the top of its `lib.rs`, and `agents/extending.md` |
+| `crates/blendshape-router-ffi` | The layer for C#, Java and Python with [BoltFFI](https://github.com/boltffi/boltffi). Only conversions, no logic. `extras/` are own files in the packages |
+| `examples`, `tests/languages` | Examples; callbacks and the lists of the API from every language |
+| `tests/api` | The public API of C#, Java and Python as text |
+| `tools` | Packing, examples, checks. Everything runs in bash on Windows (Git Bash), Linux and macOS |
+
+The way of a frame: `input.rs` (checks, chains, eyes) -> `shared.rs` (all connections) -> `worker.rs` (the thread of one connection) -> `view.rs`, `calculator.rs`, `solver.rs` -> `delivery.rs` (what is sent and when) -> `Protocol`.
+
+## Commands
+
+```bash
+cargo fmt --check && cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace
+cargo clippy -p blendshape-router-ffi --no-default-features --features vrcft -- -D warnings    # also vrcft-network and general
+cargo install boltffi_cli --version 0.33.1 --locked --root target/tools                        # once
+VARIANT=full bash tools/pack.sh             # also vrcft and general; optional: java csharp python
+bash tools/run_examples.sh                  # all examples against these packages and a game that is not real
+python tools/api_check.py                   # after that: has something disappeared from the public API? New things: --update
+python tools/check_agents.py                # after that: the code in AGENTS.md and agents/ works
+python tools/check_release.py               # versions agree, actions are pinned
+```
+
+Packing needs a C compiler (Visual Studio, clang), JDK 21 (`JAVA_HOME`), JDK 8 (`JAVA8_HOME`), .NET 10 and Python 3.11.
+
+## Rules
+
+- **The public API is stable.** Methods, default values, enum numbers and the meaning of formulas do not change. New things are added: a new method, or a new field at the end of a settings record with a default value and a `with_*` method.
+  Numbers of enums are never used again. `cargo test -p blendshape-router-ffi` updates the enums from the formula files and fails once if they have changed.
+- Every exported function goes through `guard` or `guard_async`: BoltFFI does not catch panics, the process of the user would end. A test looks for it.
+- Nothing from foreign crates in the public API. Enums and structs that the library returns are `#[non_exhaustive]` in Rust.
+- `blendshape-router-core` knows nothing about the protocol crates, and `vrcft` and `general` do not depend on each other. Every combination of features must compile.
+- No call may wait for the network, the solver or a callback, only `shutdown`, at most 1 s. A frame allocates no memory (`crates/blendshape-router-vrcft/tests/no_allocation.rs`).
+- The solver has a normal and an AVX2 version of the same code, chosen at run time. Never compile for one processor (`target-cpu=native`), test both.
+- Do not set `RUSTFLAGS` when packages are built: it replaces `.cargo/config.toml`, and then the library needs the Visual C++ runtime.
+- A test with a game that is not real proves nothing about the real program. Say so.
+- After a change of what users see: `agents/*.md`, in the same commit.
+
+## Add something
+
+- **An output**: a line in `formulas/<protocol>.toml` with a new number, then `cargo test -p blendshape-router-ffi`.
+- **A step for all languages**: `core/src/chain.rs` with a test, `StepKind` and a constructor of `Step` in `ffi/src/options.rs`, `agents/api.md`.
+- **A protocol for all languages**: `general/formulas/<name>.toml` with a free range of numbers below 10000 and its line in `build.rs`; `general/src/<name>.rs`; `ffi/src/general.rs`; tests with packets from an independent source; `agents/programs.md`.
+
+## Packages and release
+
+Three variants for every language: full, `vrcft`, `general`. `tools/package.py` has names, descriptions and licences. `.github/workflows/ci.yml` tests every push. `.github/workflows/release.yml` is started by hand, builds and checks all packages, and
+publishes only if that was chosen.
+
+1. The version: `[workspace.package]` and the four lines `blendshape-router-*` in `[workspace.dependencies]` of `Cargo.toml`, then `cargo check`.
+2. Push, wait for a green `ci.yml`.
+3. Actions, Release, Run workflow: first `nothing`, then `everything`. Order: Maven and NuGet to GitHub Packages, PyPI, then the tag `v<version>` with a release that has all files. A version on PyPI can never be uploaded again.
+
+| What | Where |
+|---|---|
+| Source code, releases | <https://github.com/Jeka8833/BlendshapeRouter>, `/releases` |
+| NuGet | `https://nuget.pkg.github.com/jeka8833/index.json` |
+| Maven | `https://maven.pkg.github.com/jeka8833/blendshaperouter`, group `io.github.jeka8833` |
+| PyPI | `blendshape-router`, `blendshape-router-vrcft`, `blendshape-router-general` |
+
+The address of the repository is in `Cargo.toml`, `[workspace.package]`. The packages and `cargo doc` take it from there. The other places are compared by `tools/check_release.py`.
+
+Needed once:
+
+- PyPI, "Add a new pending publisher", three times: project = one of the three names, owner `Jeka8833`, repository `BlendshapeRouter`, workflow `release.yml`, environment `publish`. The same on TestPyPI for a trial.
+- GitHub, Settings, Environments: `publish` with a required reviewer and only the branch `main`. With the plans Free, Pro and Team a required reviewer exists only in a public repository.
+- After the first release: make the six packages of GitHub Packages public.
+
+**While the repository is private**, minutes of GitHub Actions cost money, on macOS ten times more than on Linux. So `ci.yml` runs only on Linux for a push or a pull request. "Run workflow" on `ci.yml` starts all systems by hand, and `release.yml` always uses
+all of them. `release.yml` refuses `everything` in a private repository: the links in the packages would lead nowhere. In a public repository every push runs on all systems, nothing has to be changed.
+
+Before 1.0: copy `examples` to `tests/compat/1.0`. `ci.yml` builds and runs these copies with every later version, they are never changed.

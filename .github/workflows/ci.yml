@@ -1,0 +1,144 @@
+# Tests on every push and pull request. Publishes nothing. release.yml runs it too.
+# In a private repository every minute costs money, on macOS ten times more than on Linux. So there a push runs only on Linux, and
+# "Run workflow" all systems.
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  # Not RUSTFLAGS: it would replace .cargo/config.toml.
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  rust:
+    name: Rust (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON((github.event.repository.private && github.event_name != 'workflow_dispatch') && '["ubuntu-24.04"]' || '["ubuntu-24.04", "windows-2025", "macos-15"]') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: stable
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Format
+        run: cargo fmt --check
+      # A deprecated method is an error here too.
+      - name: Clippy, every combination of components
+        run: |
+          cargo clippy --locked --workspace --all-targets -- -D warnings
+          for features in vrcft vrcft-network general; do
+            cargo clippy --locked -p blendshape-router-ffi --no-default-features --features $features -- -D warnings
+          done
+      - name: Tests
+        run: cargo test --locked --workspace
+      - name: Documentation
+        run: cargo doc --locked --workspace --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings
+
+  bindings:
+    name: C#, Java, Python (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON((github.event.repository.private && github.event_name != 'workflow_dispatch') && '["ubuntu-24.04"]' || '["ubuntu-24.04", "windows-2025", "macos-15"]') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: |
+            . -> target
+            . -> target/pack/full/target
+            . -> target/pack/vrcft/target
+            . -> target/pack/general/target
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      # The oldest versions that the users can have.
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - id: java8
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: zulu
+          java-version: "8"
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: zulu
+          java-version: "21"
+      - name: Install clang
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends clang
+      - uses: ./.github/actions/setup-boltffi
+      - name: Pack all three variants
+        run: for v in full vrcft general; do VARIANT=$v bash tools/pack.sh; done
+      - name: Examples in all languages, with a game that is not real
+        run: bash tools/run_examples.sh
+        env:
+          JAVA8_HOME: ${{ steps.java8.outputs.path }}
+      - name: Examples of old versions still work
+        run: |
+          for old in tests/compat/*/; do
+            [ ! -d "$old" ] || SOURCES="${old%/}" bash tools/run_examples.sh full
+          done
+        env:
+          JAVA8_HOME: ${{ steps.java8.outputs.path }}
+      - name: Nothing has disappeared from the public API
+        run: python tools/api_check.py
+      - name: The code in the files for agents works
+        run: python tools/check_agents.py
+        env:
+          JAVA8_HOME: ${{ steps.java8.outputs.path }}
+
+  compatibility:
+    name: Versions and Rust API
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # with the tags
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: stable
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Versions agree
+        run: python tools/check_release.py
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Rust API against the last release
+        run: |
+          last="$(git tag --list 'v*' --sort=-v:refname --merged HEAD | head -1)"
+          if [ -z "$last" ]; then echo "::notice::No release yet, nothing to compare with"; exit 0; fi
+          cargo install cargo-semver-checks --version 0.52.0 --locked
+          for crate in core vrcft general build; do
+            cargo semver-checks --package "blendshape-router-$crate" --baseline-rev "$last"
+          done

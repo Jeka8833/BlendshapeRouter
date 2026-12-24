@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A template: tools/package.py fills in the words between @. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>io.github.jeka8833</groupId>
+  <artifactId>@ARTIFACT@</artifactId>
+  <version>@VERSION@</version>
+  <name>BlendshapeRouter</name>
+  <description>@DESCRIPTION@</description>
+  <url>@URL@</url>
+  <licenses><license><name>@LICENSE@</name><url>https://opensource.org/license/mit</url></license></licenses>
+  <developers><developer><name>@AUTHOR@</name></developer></developers>
+  <scm><url>@URL@</url><connection>scm:git:@URL@.git</connection></scm>
+  <issueManagement><system>GitHub</system><url>@URL@/issues</url></issueManagement>
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.release>8</maven.compiler.release>
+    <maven.javadoc.failOnError>true</maven.javadoc.failOnError>
+  </properties>
+  <build>
+    <plugins>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-resources-plugin</artifactId><version>3.5.0</version></plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.16.0</version>
+        <!-- The compiler warns that Java 8 is old. -->
+        <configuration><compilerArgs><arg>-Xlint:-options</arg></compilerArgs></configuration>
+      </plugin>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.7.0</version></plugin>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-jar-plugin</artifactId><version>3.5.1</version></plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId><artifactId>maven-source-plugin</artifactId><version>3.5.0</version>
+        <!-- Without the native libraries. -->
+        <configuration><excludeResources>true</excludeResources></configuration>
+        <executions><execution><id>sources</id><goals><goal>jar-no-fork</goal></goals></execution></executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId><artifactId>maven-javadoc-plugin</artifactId><version>3.12.0</version>
+        <configuration><doclint>none</doclint><quiet>true</quiet></configuration>
+        <executions><execution><id>javadoc</id><goals><goal>jar</goal></goals></execution></executions>
+      </plugin>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-install-plugin</artifactId><version>3.2.0</version></plugin>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-deploy-plugin</artifactId><version>3.2.0</version></plugin>
+    </plugins>
+  </build>
+  <distributionManagement>
+    <repository><id>github</id><name>GitHub Packages</name><url>@PACKAGES@</url></repository>
+  </distributionManagement>
+</project>

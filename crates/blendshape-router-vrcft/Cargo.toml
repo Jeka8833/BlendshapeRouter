@@ -1,0 +1,53 @@
+[package]
+name = "blendshape-router-vrcft"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[features]
+default = ["network"]
+# Discovery, OSC and OSCQuery. Without it only `VrchatCalculator` is available.
+network = [
+    "dep:http-body-util",
+    "dep:hyper",
+    "dep:hyper-util",
+    "dep:if-addrs",
+    "dep:log",
+    "dep:once_cell",
+    "dep:serde_json",
+    "dep:tokio",
+    "dep:vrchat_osc",
+]
+
+[dependencies]
+blendshape-router-core.workspace = true
+http-body-util = { version = "0.1.5", optional = true }
+hyper = { version = "1.13.1", default-features = false, features = ["client", "http1"], optional = true }
+hyper-util = { version = "0.1.22", default-features = false, features = ["tokio"], optional = true }
+if-addrs = { version = "0.16.0", optional = true }
+log = { version = "0.4.35", optional = true }
+# Not used directly: without "std" a dependency of `vrchat_osc` does not link into a DLL.
+once_cell = { version = "1.21.4", features = ["std"], optional = true }
+serde_json = { version = "1.0.157", optional = true }
+tokio = { version = "1.55.0", default-features = false, features = ["rt", "net", "time", "sync", "macros"], optional = true }
+vrchat_osc = { version = "3.0.0", optional = true }
+
+[build-dependencies]
+blendshape-router-build.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+criterion = { version = "0.8.2", default-features = false }
+rand = "0.10.5"
+serde_json = "1.0.157"
+socket2 = "0.6.7"
+
+[[bench]]
+name = "calculator"
+harness = false

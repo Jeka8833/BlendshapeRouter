@@ -1,0 +1,15 @@
+# Overlay of boltffi.toml: only the component `general`.
+[targets.java]
+cargo_args = ["--no-default-features", "--features=general"]
+
+[targets.java.jvm]
+output = "dist/general/java"
+
+[targets.csharp]
+output = "dist/general/csharp"
+package_id = "BlendshapeRouter.General"
+cargo_args = ["--no-default-features", "--features=general"]
+
+[targets.python]
+output = "dist/general/python"
+cargo_args = ["--no-default-features", "--features=general"]

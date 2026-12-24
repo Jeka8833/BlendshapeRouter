@@ -1,0 +1,7 @@
+/target
+/crates/blendshape-router-ffi/dist
+/crates/blendshape-router-ffi/target
+/examples/csharp/**/bin/
+obj/
+__pycache__/
+jni_glue.*

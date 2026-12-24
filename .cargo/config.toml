@@ -1,0 +1,4 @@
+# The C runtime goes into the library itself. Otherwise the user needs the Visual C++ Redistributable.
+# The variable RUSTFLAGS would replace this, so it must not be set when packages are built.
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = ["-C", "target-feature=+crt-static"]

@@ -1,0 +1,27 @@
+[package]
+name = "blendshape_router"
+crate = "blendshape-router-ffi"
+
+[targets.java]
+package = "io.github.jeka8833.blendshaperouter"
+module_name = "BlendshapeRouter"
+min_version = 8
+
+[targets.java.jvm]
+output = "dist/full/java"
+enabled = true
+host_targets = ["current"]
+
+[targets.csharp]
+output = "dist/full/csharp"
+enabled = true
+namespace = "BlendshapeRouter"
+module_class = "BlendshapeRouterLibrary"
+package_id = "BlendshapeRouter"
+target_framework = "net10.0"
+runtime_identifiers = ["win-x64"]
+
+[targets.python]
+output = "dist/full/python"
+enabled = true
+module_name = "blendshape_router"

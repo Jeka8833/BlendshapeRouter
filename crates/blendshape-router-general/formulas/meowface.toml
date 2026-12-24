@@ -1,0 +1,69 @@
+# MeowFace, as the module https://github.com/Jeka8833/MeowFaceVRCFTInterface understands it. Rotations are x, y, z in degrees.
+# The format is described in the crate `blendshape-router-build`. Numbers are part of the public API: never change or reuse them.
+format = 1
+enum = "MeowfaceOutput"
+prefix = "Meowface"
+about = "Outputs of MeowFace."
+
+[outputs]
+BrowDownLeft = { number = 4000, name = "browDownLeft", formula = "(3 * BrowLowererLeft + BrowPinchLeft) / 4" }
+BrowDownRight = { number = 4001, name = "browDownRight", formula = "(3 * BrowLowererRight + BrowPinchRight) / 4" }
+BrowInnerUp = { number = 4002, name = "browInnerUp", formula = "(BrowInnerUpLeft + BrowInnerUpRight) / 2" }
+BrowInnerUpLeft = { number = 4003, name = "browInnerUpLeft", formula = "BrowInnerUpLeft" }
+BrowInnerUpRight = { number = 4004, name = "browInnerUpRight", formula = "BrowInnerUpRight" }
+BrowOuterUpLeft = { number = 4005, name = "browOuterUpLeft", formula = "BrowOuterUpLeft" }
+BrowOuterUpRight = { number = 4006, name = "browOuterUpRight", formula = "BrowOuterUpRight" }
+CheekPuff = { number = 4007, name = "cheekPuff", formula = "(CheekPuffLeft + CheekPuffRight) / 2" }
+EyeBlinkLeft = { number = 4008, name = "eyeBlinkLeft", formula = "EyeClosedLeft" }
+EyeBlinkRight = { number = 4009, name = "eyeBlinkRight", formula = "EyeClosedRight" }
+EyeLookDownLeft = { number = 4010, name = "eyeLookDownLeft", formula = "EyeLookDownLeft" }
+EyeLookDownRight = { number = 4011, name = "eyeLookDownRight", formula = "EyeLookDownRight" }
+# The app has In and Out the other way round: `eyeLookOutLeft` is a look of the left eye to the right.
+EyeLookInLeft = { number = 4012, name = "eyeLookInLeft", formula = "EyeLookOutLeft" }
+EyeLookInRight = { number = 4013, name = "eyeLookInRight", formula = "EyeLookOutRight" }
+EyeLookOutLeft = { number = 4014, name = "eyeLookOutLeft", formula = "EyeLookInLeft" }
+EyeLookOutRight = { number = 4015, name = "eyeLookOutRight", formula = "EyeLookInRight" }
+EyeLookUpLeft = { number = 4016, name = "eyeLookUpLeft", formula = "EyeLookUpLeft" }
+EyeLookUpRight = { number = 4017, name = "eyeLookUpRight", formula = "EyeLookUpRight" }
+EyeSquintLeft = { number = 4018, name = "eyeSquintLeft", formula = "EyeSquintLeft" }
+EyeSquintRight = { number = 4019, name = "eyeSquintRight", formula = "EyeSquintRight" }
+EyeWideLeft = { number = 4020, name = "eyeWideLeft", formula = "EyeWideLeft" }
+EyeWideRight = { number = 4021, name = "eyeWideRight", formula = "EyeWideRight" }
+# Parts of 90 degrees with the angles of the app, where left is a turn to the right.
+HeadDown = { number = 4022, name = "headDown", formula = "min(1, max(0, angle(HeadRotation, xyz, x) * 2 / pi))" }
+HeadLeft = { number = 4023, name = "headLeft", formula = "min(1, max(0, angle(HeadRotation, xyz, y) * 2 / pi))" }
+HeadRight = { number = 4024, name = "headRight", formula = "min(1, max(0, -angle(HeadRotation, xyz, y) * 2 / pi))" }
+HeadRollLeft = { number = 4025, name = "headRollLeft", formula = "min(1, max(0, -angle(HeadRotation, xyz, z) * 2 / pi))" }
+HeadRollRight = { number = 4026, name = "headRollRight", formula = "min(1, max(0, angle(HeadRotation, xyz, z) * 2 / pi))" }
+HeadUp = { number = 4027, name = "headUp", formula = "min(1, max(0, -angle(HeadRotation, xyz, x) * 2 / pi))" }
+JawLeft = { number = 4028, name = "jawLeft", formula = "JawLeft" }
+JawOpen = { number = 4029, name = "jawOpen", formula = "JawOpen" }
+JawRight = { number = 4030, name = "jawRight", formula = "JawRight" }
+MouthFrownLeft = { number = 4031, name = "mouthFrownLeft", formula = "MouthFrownLeft" }
+MouthFrownRight = { number = 4032, name = "mouthFrownRight", formula = "MouthFrownRight" }
+MouthFunnel = { number = 4033, name = "mouthFunnel", formula = "(LipFunnelUpperLeft + LipFunnelUpperRight + LipFunnelLowerLeft + LipFunnelLowerRight) / 4" }
+MouthLeft = { number = 4034, name = "mouthLeft", formula = "(MouthUpperLeft + MouthLowerLeft) / 2" }
+MouthLowerDownLeft = { number = 4035, name = "mouthLowerDownLeft", formula = "MouthLowerDownLeft" }
+MouthLowerDownRight = { number = 4036, name = "mouthLowerDownRight", formula = "MouthLowerDownRight" }
+MouthPucker = { number = 4037, name = "mouthPucker", formula = "(LipPuckerUpperLeft + LipPuckerUpperRight + LipPuckerLowerLeft + LipPuckerLowerRight) / 4" }
+MouthRight = { number = 4038, name = "mouthRight", formula = "(MouthUpperRight + MouthLowerRight) / 2" }
+MouthRollLower = { number = 4039, name = "mouthRollLower", formula = "(LipSuckLowerLeft + LipSuckLowerRight) / 2" }
+MouthRollUpper = { number = 4040, name = "mouthRollUpper", formula = "(LipSuckUpperLeft + LipSuckUpperRight) / 2" }
+MouthShrugUpper = { number = 4041, name = "mouthShrugUpper", formula = "MouthRaiserUpper" }
+MouthSmileLeft = { number = 4042, name = "mouthSmileLeft", formula = "MouthCornerPullLeft" }
+MouthSmileRight = { number = 4043, name = "mouthSmileRight", formula = "MouthCornerPullRight" }
+MouthUpperUpLeft = { number = 4044, name = "mouthUpperUpLeft", formula = "MouthUpperUpLeft" }
+MouthUpperUpRight = { number = 4045, name = "mouthUpperUpRight", formula = "MouthUpperUpRight" }
+NoseSneerLeft = { number = 4046, name = "noseSneerLeft", formula = "NoseSneerLeft" }
+NoseSneerRight = { number = 4047, name = "noseSneerRight", formula = "NoseSneerRight" }
+TongueOut = { number = 4048, name = "tongueOut", formula = "TongueOut" }
+# The app always sends 0, the position of the head is in `VNyanPos`.
+PositionX = { number = 4049, formula = "0", range = [-1.5, 1.5] }
+PositionY = { number = 4050, formula = "0", range = [-1.5, 1.5] }
+PositionZ = { number = 4051, formula = "0", range = [-1.5, 1.5] }
+HeadRotation = { number = 4052, name = "Rotation", formula = ["angle(HeadRotation, xyz, x) * 180 / pi", "angle(HeadRotation, xyz, y) * 180 / pi", "angle(HeadRotation, xyz, z) * 180 / pi"], range = [-180, 180] }
+VNyanPosX = { number = 4053, formula = "HeadPositionX", range = [-1.5, 1.5] }
+VNyanPosY = { number = 4054, formula = "HeadPositionY", range = [-1.5, 1.5] }
+VNyanPosZ = { number = 4055, formula = "HeadPositionZ", range = [-1.5, 1.5] }
+EyeRotationLeft = { number = 4056, name = "EyeLeft", formula = ["angle(EyeRotationLeft, zyx, x) * 180 / pi", "angle(EyeRotationLeft, zyx, y) * 180 / pi", "angle(EyeRotationLeft, zyx, z) * 180 / pi"], range = [-180, 180] }
+EyeRotationRight = { number = 4057, name = "EyeRight", formula = ["angle(EyeRotationRight, zyx, x) * 180 / pi", "angle(EyeRotationRight, zyx, y) * 180 / pi", "angle(EyeRotationRight, zyx, z) * 180 / pi"], range = [-180, 180] }

@@ -1,0 +1,15 @@
+# Overlay of boltffi.toml: only the component `vrcft`.
+[targets.java]
+cargo_args = ["--no-default-features", "--features=vrcft-network"]
+
+[targets.java.jvm]
+output = "dist/vrcft/java"
+
+[targets.csharp]
+output = "dist/vrcft/csharp"
+package_id = "BlendshapeRouter.Vrcft"
+cargo_args = ["--no-default-features", "--features=vrcft-network"]
+
+[targets.python]
+output = "dist/vrcft/python"
+cargo_args = ["--no-default-features", "--features=vrcft-network"]

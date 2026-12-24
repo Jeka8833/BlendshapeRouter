@@ -1,0 +1,71 @@
+# Live Link Face. The place in the packet is the number minus 6000. Angles are in radians.
+# The format is described in the crate `blendshape-router-build`. Numbers are part of the public API: never change or reuse them.
+format = 1
+enum = "LivelinkOutput"
+prefix = "Livelink"
+about = "Outputs of Live Link Face."
+
+[outputs]
+EyeBlinkLeft = { number = 6000, formula = "EyeClosedLeft" }
+EyeLookDownLeft = { number = 6001, formula = "EyeLookDownLeft" }
+EyeLookInLeft = { number = 6002, formula = "EyeLookInLeft" }
+EyeLookOutLeft = { number = 6003, formula = "EyeLookOutLeft" }
+EyeLookUpLeft = { number = 6004, formula = "EyeLookUpLeft" }
+EyeSquintLeft = { number = 6005, formula = "EyeSquintLeft" }
+EyeWideLeft = { number = 6006, formula = "EyeWideLeft" }
+EyeBlinkRight = { number = 6007, formula = "EyeClosedRight" }
+EyeLookDownRight = { number = 6008, formula = "EyeLookDownRight" }
+EyeLookInRight = { number = 6009, formula = "EyeLookInRight" }
+EyeLookOutRight = { number = 6010, formula = "EyeLookOutRight" }
+EyeLookUpRight = { number = 6011, formula = "EyeLookUpRight" }
+EyeSquintRight = { number = 6012, formula = "EyeSquintRight" }
+EyeWideRight = { number = 6013, formula = "EyeWideRight" }
+JawForward = { number = 6014, formula = "JawForward" }
+JawLeft = { number = 6015, formula = "JawLeft" }
+JawRight = { number = 6016, formula = "JawRight" }
+JawOpen = { number = 6017, formula = "JawOpen" }
+MouthClose = { number = 6018, formula = "MouthClosed" }
+MouthFunnel = { number = 6019, formula = "(LipFunnelUpperLeft + LipFunnelUpperRight + LipFunnelLowerLeft + LipFunnelLowerRight) / 4" }
+MouthPucker = { number = 6020, formula = "(LipPuckerUpperLeft + LipPuckerUpperRight + LipPuckerLowerLeft + LipPuckerLowerRight) / 4" }
+MouthLeft = { number = 6021, formula = "(MouthUpperLeft + MouthLowerLeft) / 2" }
+MouthRight = { number = 6022, formula = "(MouthUpperRight + MouthLowerRight) / 2" }
+MouthSmileLeft = { number = 6023, formula = "MouthCornerPullLeft" }
+MouthSmileRight = { number = 6024, formula = "MouthCornerPullRight" }
+MouthFrownLeft = { number = 6025, formula = "MouthFrownLeft" }
+MouthFrownRight = { number = 6026, formula = "MouthFrownRight" }
+MouthDimpleLeft = { number = 6027, formula = "MouthDimpleLeft" }
+MouthDimpleRight = { number = 6028, formula = "MouthDimpleRight" }
+MouthStretchLeft = { number = 6029, formula = "MouthStretchLeft" }
+MouthStretchRight = { number = 6030, formula = "MouthStretchRight" }
+MouthRollLower = { number = 6031, formula = "(LipSuckLowerLeft + LipSuckLowerRight) / 2" }
+MouthRollUpper = { number = 6032, formula = "(LipSuckUpperLeft + LipSuckUpperRight) / 2" }
+MouthShrugLower = { number = 6033, formula = "MouthRaiserLower" }
+MouthShrugUpper = { number = 6034, formula = "MouthRaiserUpper" }
+MouthPressLeft = { number = 6035, formula = "MouthPressLeft" }
+MouthPressRight = { number = 6036, formula = "MouthPressRight" }
+MouthLowerDownLeft = { number = 6037, formula = "MouthLowerDownLeft" }
+MouthLowerDownRight = { number = 6038, formula = "MouthLowerDownRight" }
+MouthUpperUpLeft = { number = 6039, formula = "MouthUpperUpLeft" }
+MouthUpperUpRight = { number = 6040, formula = "MouthUpperUpRight" }
+BrowDownLeft = { number = 6041, formula = "(3 * BrowLowererLeft + BrowPinchLeft) / 4" }
+BrowDownRight = { number = 6042, formula = "(3 * BrowLowererRight + BrowPinchRight) / 4" }
+BrowInnerUp = { number = 6043, formula = "(BrowInnerUpLeft + BrowInnerUpRight) / 2" }
+BrowOuterUpLeft = { number = 6044, formula = "BrowOuterUpLeft" }
+BrowOuterUpRight = { number = 6045, formula = "BrowOuterUpRight" }
+CheekPuff = { number = 6046, formula = "(CheekPuffLeft + CheekPuffRight) / 2" }
+CheekSquintLeft = { number = 6047, formula = "CheekSquintLeft" }
+CheekSquintRight = { number = 6048, formula = "CheekSquintRight" }
+NoseSneerLeft = { number = 6049, formula = "NoseSneerLeft" }
+NoseSneerRight = { number = 6050, formula = "NoseSneerRight" }
+TongueOut = { number = 6051, formula = "TongueOut" }
+# In the app of Epic a turn to the own left, up and a tilt to the own right are positive for the head. For the eyes right and down are
+# positive. Measured in recordings of the app and in Unreal Engine 5.8.
+HeadYaw = { number = 6052, formula = "-angle(HeadRotation, YXZ, Y)", range = ["-pi", "pi"] }
+HeadPitch = { number = 6053, formula = "-angle(HeadRotation, YXZ, X)", range = ["-pi / 2", "pi / 2"] }
+HeadRoll = { number = 6054, formula = "-angle(HeadRotation, YXZ, Z)", range = ["-pi", "pi"] }
+LeftEyeYaw = { number = 6055, formula = "angle(EyeRotationLeft, YXZ, Y)", range = ["-pi", "pi"] }
+LeftEyePitch = { number = 6056, formula = "angle(EyeRotationLeft, YXZ, X)", range = ["-pi / 2", "pi / 2"] }
+LeftEyeRoll = { number = 6057, formula = "angle(EyeRotationLeft, YXZ, Z)", range = ["-pi", "pi"] }
+RightEyeYaw = { number = 6058, formula = "angle(EyeRotationRight, YXZ, Y)", range = ["-pi", "pi"] }
+RightEyePitch = { number = 6059, formula = "angle(EyeRotationRight, YXZ, X)", range = ["-pi / 2", "pi / 2"] }
+RightEyeRoll = { number = 6060, formula = "angle(EyeRotationRight, YXZ, Z)", range = ["-pi", "pi"] }

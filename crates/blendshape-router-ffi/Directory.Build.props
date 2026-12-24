@@ -1,0 +1,31 @@
+<!-- MSBuild finds this file for the generated project in dist/<variant>/csharp. The generated files stay as they are. -->
+<Project>
+  <PropertyGroup>
+    <!-- BoltFFI calls the assembly of every library "BoltFFI.CSharp", so two such libraries could not be in one program. -->
+    <AssemblyName>BlendshapeRouter</AssemblyName>
+    <!-- The descriptions of the methods in the editor. Not everything that is generated has one. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573;CA2255</NoWarn>
+
+    <Authors>Jeka8833</Authors>
+    <PackageReadmeFile>AGENTS.md</PackageReadmeFile>
+    <PackageTags>vrchat face-tracking osc unified-expressions live-link</PackageTags>
+    <RepositoryUrl>https://github.com/Jeka8833/BlendshapeRouter</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryCommit>$(GITHUB_SHA)</RepositoryCommit>
+    <!-- .NET would ask git for the commit, and it stops at repositories with SHA-256. -->
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
+    <About>All programs.</About>
+    <About Condition="$(MSBuildProjectDirectory.Contains('vrcft'))">Only VRChat and ChilloutVR, with the calculation without network.</About>
+    <About Condition="$(MSBuildProjectDirectory.Contains('general'))">Only iFacialMocap, MeowFace, FoxyFace, Live Link Face and Project Babble.</About>
+    <Description>Real-time router from Unified Expressions face tracking to VRChat and other programs. $(About)</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)extras/csharp/*.cs" />
+    <!-- Made by `tools/package.py texts`. -->
+    <None Include="$(MSBuildThisFileDirectory)../../target/package/AGENTS.md" Pack="true" PackagePath="" />
+    <None Include="$(MSBuildThisFileDirectory)../../target/package/agents/*.md" Pack="true" PackagePath="agents/" />
+    <None Include="$(MSBuildThisFileDirectory)../../target/package/licenses/**/*" Pack="true" PackagePath="" />
+  </ItemGroup>
+</Project>

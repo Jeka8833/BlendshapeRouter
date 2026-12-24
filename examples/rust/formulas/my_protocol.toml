@@ -1,0 +1,14 @@
+# The outputs of `src/bin/own_protocol.rs`. The format is described in the crate `blendshape-router-build`.
+format = 1
+enum = "MyOutput"
+prefix = "My"
+about = "Outputs of my program."
+
+[helpers]
+Smile = "(MouthCornerPullLeft + MouthCornerPullRight) / 2"
+
+[outputs]
+MouthOpen = { number = 10000, name = "mouth_open", formula = "max(0, JawOpen - MouthClosed)" }
+MouthX = { number = 10001, name = "mouth_x", formula = "MouthUpperRight - MouthUpperLeft", range = [-1, 1] }
+SmileValue = { number = 10002, name = "smile", formula = "Smile" }
+Head = { number = 10003, name = "head", formula = ["angle(HeadRotation, YXZ, Y)", "angle(HeadRotation, YXZ, X)"], range = ["-pi", "pi"] }

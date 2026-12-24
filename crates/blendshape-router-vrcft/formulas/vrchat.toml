@@ -1,0 +1,512 @@
+# VRChat and ChilloutVR.
+# The format is described in the crate `blendshape-router-build`. Numbers are part of the public API: never change or reuse them.
+format = 1
+enum = "VrchatOutput"
+prefix = "Vrc"
+about = "Avatar parameters of VRChat and ChilloutVR."
+
+[helpers]
+SmileLeftSide = "max((4 * MouthCornerPullLeft + MouthCornerSlantLeft) / 5, MouthDimpleLeft)"
+UpperUpLeftSide = "MouthUpperUpLeft + (1 - LipPuckerUpperLeft) * LipFunnelUpperLeft"
+LowerDownLeftSide = "MouthLowerDownLeft + (1 - LipPuckerLowerLeft) * LipFunnelLowerLeft"
+SqueezeLeftSide = "(1 - pow(1 - EyeClosedLeft, 0.15)) * EyeSquintLeft"
+SmileRightSide = "max((4 * MouthCornerPullRight + MouthCornerSlantRight) / 5, MouthDimpleRight)"
+UpperUpRightSide = "MouthUpperUpRight + (1 - LipPuckerUpperRight) * LipFunnelUpperRight"
+LowerDownRightSide = "MouthLowerDownRight + (1 - LipPuckerLowerRight) * LipFunnelLowerRight"
+SqueezeRightSide = "(1 - pow(1 - EyeClosedRight, 0.15)) * EyeSquintRight"
+JawOpenOnly = "max(0, JawOpen - MouthClosed)"
+FrownAverage = "(MouthFrownLeft + MouthFrownRight) / 2"
+SuckAverage = "(CheekSuckLeft + CheekSuckRight) / 2"
+PuffAverage = "(CheekPuffLeft + CheekPuffRight) / 2"
+UpperFunnelAverage = "(LipFunnelUpperLeft + LipFunnelUpperRight) / 2"
+LowerFunnelAverage = "(LipFunnelLowerLeft + LipFunnelLowerRight) / 2"
+FunnelAverage = "(LipFunnelUpperLeft + LipFunnelUpperRight + LipFunnelLowerLeft + LipFunnelLowerRight) / 4"
+PuckerAverage = "(LipPuckerUpperLeft + LipPuckerUpperRight + LipPuckerLowerLeft + LipPuckerLowerRight) / 4"
+UpperSuckAverage = "(LipSuckUpperLeft + LipSuckUpperRight) / 2"
+LowerSuckAverage = "(LipSuckLowerLeft + LipSuckLowerRight) / 2"
+
+[outputs]
+# Shapes, equal to the input.
+V2EyeSquintRight = { number = 1000, name = "v2/EyeSquintRight", formula = "EyeSquintRight" }
+V2EyeSquintLeft = { number = 1001, name = "v2/EyeSquintLeft", formula = "EyeSquintLeft" }
+V2EyeWideRight = { number = 1002, name = "v2/EyeWideRight", formula = "EyeWideRight" }
+V2EyeWideLeft = { number = 1003, name = "v2/EyeWideLeft", formula = "EyeWideLeft" }
+V2BrowPinchRight = { number = 1004, name = "v2/BrowPinchRight", formula = "BrowPinchRight" }
+V2BrowPinchLeft = { number = 1005, name = "v2/BrowPinchLeft", formula = "BrowPinchLeft" }
+V2BrowLowererRight = { number = 1006, name = "v2/BrowLowererRight", formula = "BrowLowererRight" }
+V2BrowLowererLeft = { number = 1007, name = "v2/BrowLowererLeft", formula = "BrowLowererLeft" }
+V2BrowInnerUpRight = { number = 1008, name = "v2/BrowInnerUpRight", formula = "BrowInnerUpRight" }
+V2BrowInnerUpLeft = { number = 1009, name = "v2/BrowInnerUpLeft", formula = "BrowInnerUpLeft" }
+V2BrowOuterUpRight = { number = 1010, name = "v2/BrowOuterUpRight", formula = "BrowOuterUpRight" }
+V2BrowOuterUpLeft = { number = 1011, name = "v2/BrowOuterUpLeft", formula = "BrowOuterUpLeft" }
+V2NasalDilationRight = { number = 1012, name = "v2/NasalDilationRight", formula = "NasalDilationRight" }
+V2NasalDilationLeft = { number = 1013, name = "v2/NasalDilationLeft", formula = "NasalDilationLeft" }
+V2NasalConstrictRight = { number = 1014, name = "v2/NasalConstrictRight", formula = "NasalConstrictRight" }
+V2NasalConstrictLeft = { number = 1015, name = "v2/NasalConstrictLeft", formula = "NasalConstrictLeft" }
+V2CheekSquintRight = { number = 1016, name = "v2/CheekSquintRight", formula = "CheekSquintRight" }
+V2CheekSquintLeft = { number = 1017, name = "v2/CheekSquintLeft", formula = "CheekSquintLeft" }
+V2CheekPuffRight = { number = 1018, name = "v2/CheekPuffRight", formula = "CheekPuffRight" }
+V2CheekPuffLeft = { number = 1019, name = "v2/CheekPuffLeft", formula = "CheekPuffLeft" }
+V2CheekSuckRight = { number = 1020, name = "v2/CheekSuckRight", formula = "CheekSuckRight" }
+V2CheekSuckLeft = { number = 1021, name = "v2/CheekSuckLeft", formula = "CheekSuckLeft" }
+V2JawOpen = { number = 1022, name = "v2/JawOpen", formula = "JawOpen" }
+V2JawRight = { number = 1023, name = "v2/JawRight", formula = "JawRight" }
+V2JawLeft = { number = 1024, name = "v2/JawLeft", formula = "JawLeft" }
+V2JawForward = { number = 1025, name = "v2/JawForward", formula = "JawForward" }
+V2JawBackward = { number = 1026, name = "v2/JawBackward", formula = "JawBackward" }
+V2JawClench = { number = 1027, name = "v2/JawClench", formula = "JawClench" }
+V2JawMandibleRaise = { number = 1028, name = "v2/JawMandibleRaise", formula = "JawMandibleRaise" }
+V2MouthClosed = { number = 1029, name = "v2/MouthClosed", formula = "MouthClosed" }
+V2LipSuckUpperRight = { number = 1030, name = "v2/LipSuckUpperRight", formula = "LipSuckUpperRight" }
+V2LipSuckUpperLeft = { number = 1031, name = "v2/LipSuckUpperLeft", formula = "LipSuckUpperLeft" }
+V2LipSuckLowerRight = { number = 1032, name = "v2/LipSuckLowerRight", formula = "LipSuckLowerRight" }
+V2LipSuckLowerLeft = { number = 1033, name = "v2/LipSuckLowerLeft", formula = "LipSuckLowerLeft" }
+V2LipSuckCornerRight = { number = 1034, name = "v2/LipSuckCornerRight", formula = "LipSuckCornerRight" }
+V2LipSuckCornerLeft = { number = 1035, name = "v2/LipSuckCornerLeft", formula = "LipSuckCornerLeft" }
+V2LipFunnelUpperRight = { number = 1036, name = "v2/LipFunnelUpperRight", formula = "LipFunnelUpperRight" }
+V2LipFunnelUpperLeft = { number = 1037, name = "v2/LipFunnelUpperLeft", formula = "LipFunnelUpperLeft" }
+V2LipFunnelLowerRight = { number = 1038, name = "v2/LipFunnelLowerRight", formula = "LipFunnelLowerRight" }
+V2LipFunnelLowerLeft = { number = 1039, name = "v2/LipFunnelLowerLeft", formula = "LipFunnelLowerLeft" }
+V2LipPuckerUpperRight = { number = 1040, name = "v2/LipPuckerUpperRight", formula = "LipPuckerUpperRight" }
+V2LipPuckerUpperLeft = { number = 1041, name = "v2/LipPuckerUpperLeft", formula = "LipPuckerUpperLeft" }
+V2LipPuckerLowerRight = { number = 1042, name = "v2/LipPuckerLowerRight", formula = "LipPuckerLowerRight" }
+V2LipPuckerLowerLeft = { number = 1043, name = "v2/LipPuckerLowerLeft", formula = "LipPuckerLowerLeft" }
+V2MouthUpperUpRight = { number = 1044, name = "v2/MouthUpperUpRight", formula = "MouthUpperUpRight" }
+V2MouthUpperUpLeft = { number = 1045, name = "v2/MouthUpperUpLeft", formula = "MouthUpperUpLeft" }
+V2MouthUpperDeepenRight = { number = 1046, name = "v2/MouthUpperDeepenRight", formula = "MouthUpperDeepenRight" }
+V2MouthUpperDeepenLeft = { number = 1047, name = "v2/MouthUpperDeepenLeft", formula = "MouthUpperDeepenLeft" }
+V2NoseSneerRight = { number = 1048, name = "v2/NoseSneerRight", formula = "NoseSneerRight" }
+V2NoseSneerLeft = { number = 1049, name = "v2/NoseSneerLeft", formula = "NoseSneerLeft" }
+V2MouthLowerDownRight = { number = 1050, name = "v2/MouthLowerDownRight", formula = "MouthLowerDownRight" }
+V2MouthLowerDownLeft = { number = 1051, name = "v2/MouthLowerDownLeft", formula = "MouthLowerDownLeft" }
+V2MouthUpperRight = { number = 1052, name = "v2/MouthUpperRight", formula = "MouthUpperRight" }
+V2MouthUpperLeft = { number = 1053, name = "v2/MouthUpperLeft", formula = "MouthUpperLeft" }
+V2MouthLowerRight = { number = 1054, name = "v2/MouthLowerRight", formula = "MouthLowerRight" }
+V2MouthLowerLeft = { number = 1055, name = "v2/MouthLowerLeft", formula = "MouthLowerLeft" }
+V2MouthCornerPullRight = { number = 1056, name = "v2/MouthCornerPullRight", formula = "MouthCornerPullRight" }
+V2MouthCornerPullLeft = { number = 1057, name = "v2/MouthCornerPullLeft", formula = "MouthCornerPullLeft" }
+V2MouthCornerSlantRight = { number = 1058, name = "v2/MouthCornerSlantRight", formula = "MouthCornerSlantRight" }
+V2MouthCornerSlantLeft = { number = 1059, name = "v2/MouthCornerSlantLeft", formula = "MouthCornerSlantLeft" }
+V2MouthFrownRight = { number = 1060, name = "v2/MouthFrownRight", formula = "MouthFrownRight" }
+V2MouthFrownLeft = { number = 1061, name = "v2/MouthFrownLeft", formula = "MouthFrownLeft" }
+V2MouthStretchRight = { number = 1062, name = "v2/MouthStretchRight", formula = "MouthStretchRight" }
+V2MouthStretchLeft = { number = 1063, name = "v2/MouthStretchLeft", formula = "MouthStretchLeft" }
+V2MouthDimpleRight = { number = 1064, name = "v2/MouthDimpleRight", formula = "MouthDimpleRight" }
+V2MouthDimpleLeft = { number = 1065, name = "v2/MouthDimpleLeft", formula = "MouthDimpleLeft" }
+V2MouthRaiserUpper = { number = 1066, name = "v2/MouthRaiserUpper", formula = "MouthRaiserUpper" }
+V2MouthRaiserLower = { number = 1067, name = "v2/MouthRaiserLower", formula = "MouthRaiserLower" }
+V2MouthPressRight = { number = 1068, name = "v2/MouthPressRight", formula = "MouthPressRight" }
+V2MouthPressLeft = { number = 1069, name = "v2/MouthPressLeft", formula = "MouthPressLeft" }
+V2MouthTightenerRight = { number = 1070, name = "v2/MouthTightenerRight", formula = "MouthTightenerRight" }
+V2MouthTightenerLeft = { number = 1071, name = "v2/MouthTightenerLeft", formula = "MouthTightenerLeft" }
+V2TongueOut = { number = 1072, name = "v2/TongueOut", formula = "TongueOut" }
+V2TongueUp = { number = 1073, name = "v2/TongueUp", formula = "TongueUp" }
+V2TongueDown = { number = 1074, name = "v2/TongueDown", formula = "TongueDown" }
+V2TongueRight = { number = 1075, name = "v2/TongueRight", formula = "TongueRight" }
+V2TongueLeft = { number = 1076, name = "v2/TongueLeft", formula = "TongueLeft" }
+V2TongueRoll = { number = 1077, name = "v2/TongueRoll", formula = "TongueRoll" }
+V2TongueBendDown = { number = 1078, name = "v2/TongueBendDown", formula = "TongueBendDown" }
+V2TongueCurlUp = { number = 1079, name = "v2/TongueCurlUp", formula = "TongueCurlUp" }
+V2TongueSquish = { number = 1080, name = "v2/TongueSquish", formula = "TongueSquish" }
+V2TongueFlat = { number = 1081, name = "v2/TongueFlat", formula = "TongueFlat" }
+V2TongueTwistRight = { number = 1082, name = "v2/TongueTwistRight", formula = "TongueTwistRight" }
+V2TongueTwistLeft = { number = 1083, name = "v2/TongueTwistLeft", formula = "TongueTwistLeft" }
+V2SoftPalateClose = { number = 1084, name = "v2/SoftPalateClose", formula = "SoftPalateClose" }
+V2ThroatSwallow = { number = 1085, name = "v2/ThroatSwallow", formula = "ThroatSwallow" }
+V2NeckFlexRight = { number = 1086, name = "v2/NeckFlexRight", formula = "NeckFlexRight" }
+V2NeckFlexLeft = { number = 1087, name = "v2/NeckFlexLeft", formula = "NeckFlexLeft" }
+
+# Composite v2 parameters.
+V2BrowUpLeft = { number = 1088, name = "v2/BrowUpLeft", formula = "0.6 * BrowOuterUpLeft + 0.4 * BrowInnerUpLeft" }
+V2BrowUpRight = { number = 1089, name = "v2/BrowUpRight", formula = "0.6 * BrowOuterUpRight + 0.4 * BrowInnerUpRight" }
+V2BrowDownLeft = { number = 1090, name = "v2/BrowDownLeft", formula = "(3 * BrowLowererLeft + BrowPinchLeft) / 4" }
+V2BrowDownRight = { number = 1091, name = "v2/BrowDownRight", formula = "(3 * BrowLowererRight + BrowPinchRight) / 4" }
+V2MouthSmileLeft = { number = 1092, name = "v2/MouthSmileLeft", formula = "MouthCornerPullLeft" }
+V2MouthSmileRight = { number = 1093, name = "v2/MouthSmileRight", formula = "MouthCornerPullRight" }
+V2MouthSadLeft = { number = 1094, name = "v2/MouthSadLeft", formula = "MouthFrownLeft" }
+V2MouthSadRight = { number = 1095, name = "v2/MouthSadRight", formula = "MouthFrownRight" }
+V2EyeX = { number = 1096, name = "v2/EyeX", formula = "(GazeLeftX + GazeRightX) / 2", range = [-1, 1] }
+V2EyeY = { number = 1097, name = "v2/EyeY", formula = "(GazeLeftY + GazeRightY) / 2", range = [-1, 1] }
+V2EyeLeftX = { number = 1098, name = "v2/EyeLeftX", formula = "GazeLeftX", range = [-1, 1] }
+V2EyeLeftY = { number = 1099, name = "v2/EyeLeftY", formula = "GazeLeftY", range = [-1, 1] }
+V2EyeRightX = { number = 1100, name = "v2/EyeRightX", formula = "GazeRightX", range = [-1, 1] }
+V2EyeRightY = { number = 1101, name = "v2/EyeRightY", formula = "GazeRightY", range = [-1, 1] }
+V2EyeOpenLeft = { number = 1102, name = "v2/EyeOpenLeft", formula = "1 - EyeClosedLeft" }
+V2EyeOpenRight = { number = 1103, name = "v2/EyeOpenRight", formula = "1 - EyeClosedRight" }
+V2EyeOpen = { number = 1104, name = "v2/EyeOpen", formula = "1 - (EyeClosedLeft + EyeClosedRight) / 2" }
+V2EyeClosedLeft = { number = 1105, name = "v2/EyeClosedLeft", formula = "EyeClosedLeft" }
+V2EyeClosedRight = { number = 1106, name = "v2/EyeClosedRight", formula = "EyeClosedRight" }
+V2EyeClosed = { number = 1107, name = "v2/EyeClosed", formula = "(EyeClosedLeft + EyeClosedRight) / 2" }
+V2EyeWide = { number = 1108, name = "v2/EyeWide", formula = "(EyeWideLeft + EyeWideRight) / 2" }
+V2EyeLidLeft = { number = 1109, name = "v2/EyeLidLeft", formula = "(3 - 3 * EyeClosedLeft + EyeWideLeft) / 4" }
+V2EyeLidRight = { number = 1110, name = "v2/EyeLidRight", formula = "(3 - 3 * EyeClosedRight + EyeWideRight) / 4" }
+V2EyeLid = { number = 1111, name = "v2/EyeLid", formula = "(6 - 3 * (EyeClosedLeft + EyeClosedRight) + EyeWideLeft + EyeWideRight) / 8" }
+V2EyeSquint = { number = 1112, name = "v2/EyeSquint", formula = "(EyeSquintLeft + EyeSquintRight) / 2" }
+V2EyesSquint = { number = 1113, name = "v2/EyesSquint", formula = "(EyeSquintLeft + EyeSquintRight) / 2" }
+V2PupilDiameterLeft = { number = 1114, name = "v2/PupilDiameterLeft", formula = "PupilDiameterLeft" }
+V2PupilDiameterRight = { number = 1115, name = "v2/PupilDiameterRight", formula = "PupilDiameterRight" }
+V2PupilDiameter = { number = 1116, name = "v2/PupilDiameter", formula = "(PupilDiameterLeft + PupilDiameterRight) / 2" }
+V2BrowUp = { number = 1117, name = "v2/BrowUp", formula = "0.3 * (BrowOuterUpLeft + BrowOuterUpRight) + 0.2 * (BrowInnerUpLeft + BrowInnerUpRight)" }
+V2BrowDown = { number = 1118, name = "v2/BrowDown", formula = "(3 * (BrowLowererLeft + BrowLowererRight) + BrowPinchLeft + BrowPinchRight) / 8" }
+V2BrowInnerUp = { number = 1119, name = "v2/BrowInnerUp", formula = "(BrowInnerUpLeft + BrowInnerUpRight) / 2" }
+V2BrowOuterUp = { number = 1120, name = "v2/BrowOuterUp", formula = "(BrowOuterUpLeft + BrowOuterUpRight) / 2" }
+V2BrowExpressionLeft = { number = 1121, name = "v2/BrowExpressionLeft", formula = "(2 * (BrowInnerUpLeft + BrowOuterUpLeft) - 3 * BrowLowererLeft - BrowPinchLeft) / 4", range = [-1, 1] }
+V2BrowExpressionRight = { number = 1122, name = "v2/BrowExpressionRight", formula = "(2 * (BrowInnerUpRight + BrowOuterUpRight) - 3 * BrowLowererRight - BrowPinchRight) / 4", range = [-1, 1] }
+V2BrowExpression = { number = 1123, name = "v2/BrowExpression", formula = "(2 * (BrowInnerUpLeft + BrowInnerUpRight + BrowOuterUpLeft + BrowOuterUpRight) - 3 * (BrowLowererLeft + BrowLowererRight) - BrowPinchLeft - BrowPinchRight) / 8", range = [-1, 1] }
+V2JawX = { number = 1124, name = "v2/JawX", formula = "JawRight - JawLeft", range = [-1, 1] }
+V2JawZ = { number = 1125, name = "v2/JawZ", formula = "JawForward - JawBackward", range = [-1, 1] }
+V2CheekSquint = { number = 1126, name = "v2/CheekSquint", formula = "(CheekSquintLeft + CheekSquintRight) / 2" }
+V2CheekPuffSuckLeft = { number = 1127, name = "v2/CheekPuffSuckLeft", formula = "CheekPuffLeft - CheekSuckLeft", range = [-1, 1] }
+V2CheekPuffSuckRight = { number = 1128, name = "v2/CheekPuffSuckRight", formula = "CheekPuffRight - CheekSuckRight", range = [-1, 1] }
+V2CheekPuffSuck = { number = 1129, name = "v2/CheekPuffSuck", formula = "(CheekPuffLeft + CheekPuffRight - CheekSuckLeft - CheekSuckRight) / 2", range = [-1, 1] }
+V2CheekSuck = { number = 1130, name = "v2/CheekSuck", formula = "SuckAverage" }
+V2LipSuckUpper = { number = 1131, name = "v2/LipSuckUpper", formula = "UpperSuckAverage" }
+V2LipSuckLower = { number = 1132, name = "v2/LipSuckLower", formula = "LowerSuckAverage" }
+V2LipSuck = { number = 1133, name = "v2/LipSuck", formula = "(LipSuckUpperLeft + LipSuckUpperRight + LipSuckLowerLeft + LipSuckLowerRight) / 4" }
+V2LipFunnelUpper = { number = 1134, name = "v2/LipFunnelUpper", formula = "UpperFunnelAverage" }
+V2LipFunnelLower = { number = 1135, name = "v2/LipFunnelLower", formula = "LowerFunnelAverage" }
+V2LipFunnel = { number = 1136, name = "v2/LipFunnel", formula = "FunnelAverage" }
+V2LipPuckerUpper = { number = 1137, name = "v2/LipPuckerUpper", formula = "(LipPuckerUpperLeft + LipPuckerUpperRight) / 2" }
+V2LipPuckerLower = { number = 1138, name = "v2/LipPuckerLower", formula = "(LipPuckerLowerLeft + LipPuckerLowerRight) / 2" }
+V2LipPuckerLeft = { number = 1139, name = "v2/LipPuckerLeft", formula = "(LipPuckerUpperLeft + LipPuckerLowerLeft) / 2" }
+V2LipPuckerRight = { number = 1140, name = "v2/LipPuckerRight", formula = "(LipPuckerUpperRight + LipPuckerLowerRight) / 2" }
+V2LipPucker = { number = 1141, name = "v2/LipPucker", formula = "PuckerAverage" }
+V2LipSuckFunnelUpper = { number = 1142, name = "v2/LipSuckFunnelUpper", formula = "(LipSuckUpperLeft + LipSuckUpperRight - LipFunnelUpperLeft - LipFunnelUpperRight) / 2", range = [-1, 1] }
+V2LipSuckFunnelUpperLeft = { number = 1143, name = "v2/LipSuckFunnelUpperLeft", formula = "LipSuckUpperLeft - LipFunnelUpperLeft", range = [-1, 1] }
+V2LipSuckFunnelUpperRight = { number = 1144, name = "v2/LipSuckFunnelUpperRight", formula = "LipSuckUpperRight - LipFunnelUpperRight", range = [-1, 1] }
+V2LipSuckFunnelLower = { number = 1145, name = "v2/LipSuckFunnelLower", formula = "(LipSuckLowerLeft + LipSuckLowerRight - LipFunnelLowerLeft - LipFunnelLowerRight) / 2", range = [-1, 1] }
+V2LipSuckFunnelLowerLeft = { number = 1146, name = "v2/LipSuckFunnelLowerLeft", formula = "LipSuckLowerLeft - LipFunnelLowerLeft", range = [-1, 1] }
+V2LipSuckFunnelLowerRight = { number = 1147, name = "v2/LipSuckFunnelLowerRight", formula = "LipSuckLowerRight - LipFunnelLowerRight", range = [-1, 1] }
+V2MouthUpperX = { number = 1148, name = "v2/MouthUpperX", formula = "MouthUpperRight - MouthUpperLeft", range = [-1, 1] }
+V2MouthLowerX = { number = 1149, name = "v2/MouthLowerX", formula = "MouthLowerRight - MouthLowerLeft", range = [-1, 1] }
+V2MouthX = { number = 1150, name = "v2/MouthX", formula = "(MouthUpperRight + MouthLowerRight - MouthUpperLeft - MouthLowerLeft) / 2", range = [-1, 1] }
+V2MouthUpperUp = { number = 1151, name = "v2/MouthUpperUp", formula = "(MouthUpperUpLeft + MouthUpperUpRight) / 2" }
+V2MouthLowerDown = { number = 1152, name = "v2/MouthLowerDown", formula = "(MouthLowerDownLeft + MouthLowerDownRight) / 2" }
+V2MouthOpen = { number = 1153, name = "v2/MouthOpen", formula = "(MouthUpperUpLeft + MouthUpperUpRight + MouthLowerDownLeft + MouthLowerDownRight) / 4" }
+V2MouthStretch = { number = 1154, name = "v2/MouthStretch", formula = "(MouthStretchLeft + MouthStretchRight) / 2" }
+V2MouthTightener = { number = 1155, name = "v2/MouthTightener", formula = "(MouthTightenerLeft + MouthTightenerRight) / 2" }
+V2MouthPress = { number = 1156, name = "v2/MouthPress", formula = "(MouthPressLeft + MouthPressRight) / 2" }
+V2MouthDimple = { number = 1157, name = "v2/MouthDimple", formula = "(MouthDimpleLeft + MouthDimpleRight) / 2" }
+V2NoseSneer = { number = 1158, name = "v2/NoseSneer", formula = "(NoseSneerLeft + NoseSneerRight) / 2" }
+V2MouthTightenerStretch = { number = 1159, name = "v2/MouthTightenerStretch", formula = "(MouthTightenerLeft + MouthTightenerRight - MouthStretchLeft - MouthStretchRight) / 2", range = [-1, 1] }
+V2MouthTightenerStretchLeft = { number = 1160, name = "v2/MouthTightenerStretchLeft", formula = "MouthTightenerLeft - MouthStretchLeft", range = [-1, 1] }
+V2MouthTightenerStretchRight = { number = 1161, name = "v2/MouthTightenerStretchRight", formula = "MouthTightenerRight - MouthStretchRight", range = [-1, 1] }
+V2MouthCornerYLeft = { number = 1162, name = "v2/MouthCornerYLeft", formula = "MouthCornerSlantLeft - MouthFrownLeft", range = [-1, 1] }
+V2MouthCornerYRight = { number = 1163, name = "v2/MouthCornerYRight", formula = "MouthCornerSlantRight - MouthFrownRight", range = [-1, 1] }
+V2MouthCornerY = { number = 1164, name = "v2/MouthCornerY", formula = "(MouthCornerSlantLeft + MouthCornerSlantRight - MouthFrownLeft - MouthFrownRight) / 2", range = [-1, 1] }
+V2SmileFrownLeft = { number = 1165, name = "v2/SmileFrownLeft", formula = "MouthCornerPullLeft - MouthFrownLeft", range = [-1, 1] }
+V2SmileFrownRight = { number = 1166, name = "v2/SmileFrownRight", formula = "MouthCornerPullRight - MouthFrownRight", range = [-1, 1] }
+V2SmileFrown = { number = 1167, name = "v2/SmileFrown", formula = "(MouthCornerPullLeft + MouthCornerPullRight - MouthFrownLeft - MouthFrownRight) / 2", range = [-1, 1] }
+V2SmileSadLeft = { number = 1168, name = "v2/SmileSadLeft", formula = "MouthCornerPullLeft - MouthFrownLeft", range = [-1, 1] }
+V2SmileSadRight = { number = 1169, name = "v2/SmileSadRight", formula = "MouthCornerPullRight - MouthFrownRight", range = [-1, 1] }
+V2SmileSad = { number = 1170, name = "v2/SmileSad", formula = "(MouthCornerPullLeft + MouthCornerPullRight - MouthFrownLeft - MouthFrownRight) / 2", range = [-1, 1] }
+V2TongueX = { number = 1171, name = "v2/TongueX", formula = "TongueRight - TongueLeft", range = [-1, 1] }
+V2TongueY = { number = 1172, name = "v2/TongueY", formula = "TongueUp - TongueDown", range = [-1, 1] }
+V2TongueArchY = { number = 1173, name = "v2/TongueArchY", formula = "TongueCurlUp - TongueBendDown", range = [-1, 1] }
+V2TongueShape = { number = 1174, name = "v2/TongueShape", formula = "TongueFlat - TongueSquish", range = [-1, 1] }
+V2HeadYaw = { number = 1175, name = "v2/Head/Yaw", formula = "HeadYaw", range = [-1, 1] }
+V2HeadPitch = { number = 1176, name = "v2/Head/Pitch", formula = "HeadPitch", range = [-1, 1] }
+V2HeadRoll = { number = 1177, name = "v2/Head/Roll", formula = "HeadRoll", range = [-1, 1] }
+V2HeadPosX = { number = 1178, name = "v2/Head/PosX", formula = "HeadPositionX", range = [-1, 1] }
+V2HeadPosY = { number = 1179, name = "v2/Head/PosY", formula = "HeadPositionY", range = [-1, 1] }
+V2HeadPosZ = { number = 1180, name = "v2/Head/PosZ", formula = "HeadPositionZ", range = [-1, 1] }
+V2PupilDilation = { number = 1181, name = "v2/PupilDilation", formula = "PupilDilation" }
+
+# Old parameters without `v2/`.
+JawOpen = { number = 2000, formula = "JawOpenOnly" }
+MouthApeShape = { number = 2001, formula = "MouthClosed" }
+MouthUpperOverturn = { number = 2002, formula = "UpperFunnelAverage" }
+MouthLowerOverturn = { number = 2003, formula = "LowerFunnelAverage" }
+MouthPout = { number = 2004, formula = "PuckerAverage" }
+MouthSmileLeft = { number = 2005, formula = "SmileLeftSide" }
+MouthSmileRight = { number = 2006, formula = "SmileRightSide" }
+MouthSadLeft = { number = 2007, formula = "max(0, max(FrownAverage, MouthStretchLeft) - SmileLeftSide)" }
+MouthSadRight = { number = 2008, formula = "max(0, max(FrownAverage, MouthStretchRight) - SmileRightSide)" }
+CheekSuck = { number = 2009, formula = "SuckAverage" }
+MouthUpperUpLeft = { number = 2010, formula = "min(1, UpperUpLeftSide)" }
+MouthUpperUpRight = { number = 2011, formula = "min(1, UpperUpRightSide)" }
+MouthLowerDownLeft = { number = 2012, formula = "min(1, LowerDownLeftSide)" }
+MouthLowerDownRight = { number = 2013, formula = "min(1, LowerDownRightSide)" }
+MouthUpperInside = { number = 2014, formula = "UpperSuckAverage" }
+MouthLowerInside = { number = 2015, formula = "LowerSuckAverage" }
+MouthLowerOverlay = { number = 2016, formula = "MouthRaiserLower" }
+TongueLongStep1 = { number = 2017, formula = "min(1, 2 * TongueOut)" }
+TongueLongStep2 = { number = 2018, formula = "max(0, 2 * TongueOut - 1)" }
+JawX = { number = 2019, formula = "JawRight - JawLeft", range = [-1, 1] }
+MouthUpper = { number = 2020, formula = "MouthUpperRight - MouthUpperLeft", range = [-1, 1] }
+MouthLower = { number = 2021, formula = "MouthLowerRight - MouthLowerLeft", range = [-1, 1] }
+MouthX = { number = 2022, formula = "max(MouthUpperRight, MouthLowerRight) - max(MouthUpperLeft, MouthLowerLeft)", range = [-1, 1] }
+SmileSadLeft = { number = 2023, formula = "2 * SmileLeftSide - max(SmileLeftSide, FrownAverage, MouthStretchLeft)", range = [-1, 1] }
+SmileSadRight = { number = 2024, formula = "2 * SmileRightSide - max(SmileRightSide, FrownAverage, MouthStretchRight)", range = [-1, 1] }
+SmileSad = { number = 2025, formula = "SmileLeftSide + SmileRightSide - (max(SmileLeftSide, FrownAverage, MouthStretchLeft) + max(SmileRightSide, FrownAverage, MouthStretchRight)) / 2", range = [-1, 1] }
+TongueX = { number = 2026, formula = "TongueRight - TongueLeft", range = [-1, 1] }
+TongueY = { number = 2027, formula = "TongueUp - TongueDown", range = [-1, 1] }
+TongueSteps = { number = 2028, formula = "2 * TongueOut - 1", range = [-1, 1] }
+PuffSuckLeft = { number = 2029, formula = "CheekPuffLeft - SuckAverage", range = [-1, 1] }
+PuffSuckRight = { number = 2030, formula = "CheekPuffRight - SuckAverage", range = [-1, 1] }
+PuffSuck = { number = 2031, formula = "max(CheekPuffLeft, CheekPuffRight) - SuckAverage", range = [-1, 1] }
+JawOpenApe = { number = 2032, formula = "JawOpenOnly - MouthClosed", range = [-1, 1] }
+JawOpenPuff = { number = 2033, formula = "JawOpenOnly - PuffAverage", range = [-1, 1] }
+JawOpenPuffLeft = { number = 2034, formula = "JawOpenOnly - CheekPuffLeft", range = [-1, 1] }
+JawOpenPuffRight = { number = 2035, formula = "JawOpenOnly - CheekPuffRight", range = [-1, 1] }
+JawOpenSuck = { number = 2036, formula = "JawOpenOnly - SuckAverage", range = [-1, 1] }
+JawOpenForward = { number = 2037, formula = "JawOpenOnly - JawForward", range = [-1, 1] }
+JawOpenOverlay = { number = 2038, formula = "JawOpenOnly - MouthRaiserLower", range = [-1, 1] }
+MouthUpperUpLeftUpperInside = { number = 2039, formula = "min(1, UpperUpLeftSide) - UpperSuckAverage", range = [-1, 1] }
+MouthUpperUpLeftPuffLeft = { number = 2040, formula = "min(1, UpperUpLeftSide) - CheekPuffLeft", range = [-1, 1] }
+MouthUpperUpLeftApe = { number = 2041, formula = "min(1, UpperUpLeftSide) - MouthClosed", range = [-1, 1] }
+MouthUpperUpLeftPout = { number = 2042, formula = "min(1, UpperUpLeftSide) - PuckerAverage", range = [-1, 1] }
+MouthUpperUpLeftOverlay = { number = 2043, formula = "min(1, UpperUpLeftSide) - MouthRaiserLower", range = [-1, 1] }
+MouthUpperUpLeftSuck = { number = 2044, formula = "min(1, UpperUpLeftSide) - SuckAverage", range = [-1, 1] }
+MouthUpperUpRightUpperInside = { number = 2045, formula = "min(1, UpperUpRightSide) - UpperSuckAverage", range = [-1, 1] }
+MouthUpperUpRightPuffRight = { number = 2046, formula = "min(1, UpperUpRightSide) - CheekPuffRight", range = [-1, 1] }
+MouthUpperUpRightApe = { number = 2047, formula = "min(1, UpperUpRightSide) - MouthClosed", range = [-1, 1] }
+MouthUpperUpRightPout = { number = 2048, formula = "min(1, UpperUpRightSide) - PuckerAverage", range = [-1, 1] }
+MouthUpperUpRightOverlay = { number = 2049, formula = "min(1, UpperUpRightSide) - MouthRaiserLower", range = [-1, 1] }
+MouthUpperUpRightSuck = { number = 2050, formula = "min(1, UpperUpRightSide) - SuckAverage", range = [-1, 1] }
+MouthUpperUpUpperInside = { number = 2051, formula = "(min(1, UpperUpLeftSide) + min(1, UpperUpRightSide) - LipSuckUpperLeft - LipSuckUpperRight) / 2", range = [-1, 1] }
+MouthUpperUpInside = { number = 2052, formula = "min(1, max(UpperUpLeftSide, UpperUpRightSide)) - max(LipSuckUpperLeft + LipSuckUpperRight, LipSuckLowerLeft + LipSuckLowerRight) / 2", range = [-1, 1] }
+MouthUpperUpPuff = { number = 2053, formula = "(min(1, UpperUpLeftSide) + min(1, UpperUpRightSide) - CheekPuffLeft - CheekPuffRight) / 2", range = [-1, 1] }
+MouthUpperUpPuffLeft = { number = 2054, formula = "(min(1, UpperUpLeftSide) + min(1, UpperUpRightSide)) / 2 - CheekPuffLeft", range = [-1, 1] }
+MouthUpperUpPuffRight = { number = 2055, formula = "(min(1, UpperUpLeftSide) + min(1, UpperUpRightSide)) / 2 - CheekPuffRight", range = [-1, 1] }
+MouthUpperUpApe = { number = 2056, formula = "(min(1, UpperUpLeftSide) + min(1, UpperUpRightSide)) / 2 - MouthClosed", range = [-1, 1] }
+MouthUpperUpPout = { number = 2057, formula = "(min(1, UpperUpLeftSide) + min(1, UpperUpRightSide)) / 2 - PuckerAverage", range = [-1, 1] }
+MouthUpperUpOverlay = { number = 2058, formula = "(min(1, UpperUpLeftSide) + min(1, UpperUpRightSide)) / 2 - MouthRaiserLower", range = [-1, 1] }
+MouthUpperUpSuck = { number = 2059, formula = "(min(1, UpperUpLeftSide) + min(1, UpperUpRightSide) - CheekSuckLeft - CheekSuckRight) / 2", range = [-1, 1] }
+MouthLowerDownLeftLowerInside = { number = 2060, formula = "min(1, LowerDownLeftSide) - LowerSuckAverage", range = [-1, 1] }
+MouthLowerDownLeftPuffLeft = { number = 2061, formula = "min(1, LowerDownLeftSide) - CheekPuffLeft", range = [-1, 1] }
+MouthLowerDownLeftApe = { number = 2062, formula = "min(1, LowerDownLeftSide) - MouthClosed", range = [-1, 1] }
+MouthLowerDownLeftPout = { number = 2063, formula = "min(1, LowerDownLeftSide) - PuckerAverage", range = [-1, 1] }
+MouthLowerDownLeftOverlay = { number = 2064, formula = "min(1, LowerDownLeftSide) - MouthRaiserLower", range = [-1, 1] }
+MouthLowerDownLeftSuck = { number = 2065, formula = "min(1, LowerDownLeftSide) - SuckAverage", range = [-1, 1] }
+MouthLowerDownRightLowerInside = { number = 2066, formula = "min(1, LowerDownRightSide) - LowerSuckAverage", range = [-1, 1] }
+MouthLowerDownRightPuffRight = { number = 2067, formula = "min(1, LowerDownRightSide) - CheekPuffRight", range = [-1, 1] }
+MouthLowerDownRightApe = { number = 2068, formula = "min(1, LowerDownRightSide) - MouthClosed", range = [-1, 1] }
+MouthLowerDownRightPout = { number = 2069, formula = "min(1, LowerDownRightSide) - PuckerAverage", range = [-1, 1] }
+MouthLowerDownRightOverlay = { number = 2070, formula = "min(1, LowerDownRightSide) - MouthRaiserLower", range = [-1, 1] }
+MouthLowerDownRightSuck = { number = 2071, formula = "min(1, LowerDownRightSide) - SuckAverage", range = [-1, 1] }
+MouthLowerDownLowerInside = { number = 2072, formula = "(min(1, LowerDownLeftSide) + min(1, LowerDownRightSide) - LipSuckLowerLeft - LipSuckLowerRight) / 2", range = [-1, 1] }
+MouthLowerDownInside = { number = 2073, formula = "min(1, max(LowerDownLeftSide, LowerDownRightSide)) - max(LipSuckUpperLeft + LipSuckUpperRight, LipSuckLowerLeft + LipSuckLowerRight) / 2", range = [-1, 1] }
+MouthLowerDownPuff = { number = 2074, formula = "(min(1, LowerDownLeftSide) + min(1, LowerDownRightSide) - CheekPuffLeft - CheekPuffRight) / 2", range = [-1, 1] }
+MouthLowerDownPuffLeft = { number = 2075, formula = "(min(1, LowerDownLeftSide) + min(1, LowerDownRightSide)) / 2 - CheekPuffLeft", range = [-1, 1] }
+MouthLowerDownPuffRight = { number = 2076, formula = "(min(1, LowerDownLeftSide) + min(1, LowerDownRightSide)) / 2 - CheekPuffRight", range = [-1, 1] }
+MouthLowerDownApe = { number = 2077, formula = "(min(1, LowerDownLeftSide) + min(1, LowerDownRightSide)) / 2 - MouthClosed", range = [-1, 1] }
+MouthLowerDownPout = { number = 2078, formula = "(min(1, LowerDownLeftSide) + min(1, LowerDownRightSide)) / 2 - PuckerAverage", range = [-1, 1] }
+MouthLowerDownOverlay = { number = 2079, formula = "(min(1, LowerDownLeftSide) + min(1, LowerDownRightSide)) / 2 - MouthRaiserLower", range = [-1, 1] }
+MouthLowerDownSuck = { number = 2080, formula = "(min(1, LowerDownLeftSide) + min(1, LowerDownRightSide) - CheekSuckLeft - CheekSuckRight) / 2", range = [-1, 1] }
+MouthUpperInsideOverturn = { number = 2081, formula = "(LipSuckUpperLeft + LipSuckUpperRight - LipFunnelUpperLeft - LipFunnelUpperRight) / 2", range = [-1, 1] }
+MouthLowerInsideOverturn = { number = 2082, formula = "(LipSuckLowerLeft + LipSuckLowerRight - LipFunnelLowerLeft - LipFunnelLowerRight) / 2", range = [-1, 1] }
+SmileLeftUpperOverturn = { number = 2083, formula = "SmileLeftSide - UpperFunnelAverage", range = [-1, 1] }
+SmileLeftLowerOverturn = { number = 2084, formula = "SmileLeftSide - LowerFunnelAverage", range = [-1, 1] }
+SmileLeftOverturn = { number = 2085, formula = "SmileLeftSide - FunnelAverage", range = [-1, 1] }
+SmileLeftApe = { number = 2086, formula = "SmileLeftSide - MouthClosed", range = [-1, 1] }
+SmileLeftOverlay = { number = 2087, formula = "SmileLeftSide - MouthRaiserLower", range = [-1, 1] }
+SmileLeftPout = { number = 2088, formula = "SmileLeftSide - PuckerAverage", range = [-1, 1] }
+SmileRightUpperOverturn = { number = 2089, formula = "SmileRightSide - UpperFunnelAverage", range = [-1, 1] }
+SmileRightLowerOverturn = { number = 2090, formula = "SmileRightSide - LowerFunnelAverage", range = [-1, 1] }
+SmileRightOverturn = { number = 2091, formula = "SmileRightSide - FunnelAverage", range = [-1, 1] }
+SmileRightApe = { number = 2092, formula = "SmileRightSide - MouthClosed", range = [-1, 1] }
+SmileRightOverlay = { number = 2093, formula = "SmileRightSide - MouthRaiserLower", range = [-1, 1] }
+SmileRightPout = { number = 2094, formula = "SmileRightSide - PuckerAverage", range = [-1, 1] }
+SmileUpperOverturn = { number = 2095, formula = "(SmileLeftSide + SmileRightSide - LipFunnelUpperLeft - LipFunnelUpperRight) / 2", range = [-1, 1] }
+SmileLowerOverturn = { number = 2096, formula = "(SmileLeftSide + SmileRightSide - LipFunnelLowerLeft - LipFunnelLowerRight) / 2", range = [-1, 1] }
+SmileOverturn = { number = 2097, formula = "(SmileLeftSide + SmileRightSide) / 2 - FunnelAverage", range = [-1, 1] }
+SmileApe = { number = 2098, formula = "(SmileLeftSide + SmileRightSide) / 2 - MouthClosed", range = [-1, 1] }
+SmileOverlay = { number = 2099, formula = "(SmileLeftSide + SmileRightSide) / 2 - MouthRaiserLower", range = [-1, 1] }
+SmilePout = { number = 2100, formula = "(SmileLeftSide + SmileRightSide) / 2 - PuckerAverage", range = [-1, 1] }
+PuffLeftUpperOverturn = { number = 2101, formula = "CheekPuffLeft - UpperFunnelAverage", range = [-1, 1] }
+PuffLeftLowerOverturn = { number = 2102, formula = "CheekPuffLeft - LowerFunnelAverage", range = [-1, 1] }
+PuffLeftOverturn = { number = 2103, formula = "CheekPuffLeft - max(LipFunnelUpperLeft + LipFunnelUpperRight, LipFunnelLowerLeft + LipFunnelLowerRight) / 2", range = [-1, 1] }
+PuffRightUpperOverturn = { number = 2104, formula = "CheekPuffRight - UpperFunnelAverage", range = [-1, 1] }
+PuffRightLowerOverturn = { number = 2105, formula = "CheekPuffRight - LowerFunnelAverage", range = [-1, 1] }
+PuffRightOverturn = { number = 2106, formula = "CheekPuffRight - max(LipFunnelUpperLeft + LipFunnelUpperRight, LipFunnelLowerLeft + LipFunnelLowerRight) / 2", range = [-1, 1] }
+PuffUpperOverturn = { number = 2107, formula = "(CheekPuffLeft + CheekPuffRight - LipFunnelUpperLeft - LipFunnelUpperRight) / 2", range = [-1, 1] }
+PuffLowerOverturn = { number = 2108, formula = "(CheekPuffLeft + CheekPuffRight - LipFunnelLowerLeft - LipFunnelLowerRight) / 2", range = [-1, 1] }
+PuffOverturn = { number = 2109, formula = "max(CheekPuffLeft, CheekPuffRight) - max(LipFunnelUpperLeft + LipFunnelUpperRight, LipFunnelLowerLeft + LipFunnelLowerRight) / 2", range = [-1, 1] }
+EyesX = { number = 2110, formula = "(GazeLeftX + GazeRightX) / 2", range = [-1, 1] }
+EyesY = { number = 2111, formula = "(GazeLeftY + GazeRightY) / 2", range = [-1, 1] }
+EyeWiden = { number = 2112, formula = "(EyeWideLeft + EyeWideRight) / 2" }
+EyesSqueeze = { number = 2113, formula = "(EyeSquintLeft + EyeSquintRight) / 2" }
+CombinedEyeLid = { number = 2114, formula = "1 - (EyeClosedLeft + EyeClosedRight) / 2" }
+LeftEyeLidExpanded = { number = 2115, formula = "(4 - 4 * EyeClosedLeft + EyeWideLeft) / 5", binary = "select(EyeWideLeft > 4 * EyeClosedLeft, EyeWideLeft, 1 - EyeClosedLeft)" }
+RightEyeLidExpanded = { number = 2116, formula = "(4 - 4 * EyeClosedRight + EyeWideRight) / 5", binary = "select(EyeWideRight > 4 * EyeClosedRight, EyeWideRight, 1 - EyeClosedRight)" }
+EyeLidExpanded = { number = 2117, formula = "(8 - 4 * (EyeClosedLeft + EyeClosedRight) + EyeWideLeft + EyeWideRight) / 10" }
+LeftEyeLidExpandedSqueeze = { number = 2118, formula = "(4 - 4 * EyeClosedLeft + EyeWideLeft) / 5 - SqueezeLeftSide", binary = "select(EyeWideLeft - 4 * EyeClosedLeft > 5 * SqueezeLeftSide, EyeWideLeft, select(4 - 4 * EyeClosedLeft + EyeWideLeft >= 5 * SqueezeLeftSide, 1 - EyeClosedLeft, SqueezeLeftSide))", range = [-1, 1] }
+RightEyeLidExpandedSqueeze = { number = 2119, formula = "(4 - 4 * EyeClosedRight + EyeWideRight) / 5 - SqueezeRightSide", binary = "select(EyeWideRight - 4 * EyeClosedRight > 5 * SqueezeRightSide, EyeWideRight, select(4 - 4 * EyeClosedRight + EyeWideRight >= 5 * SqueezeRightSide, 1 - EyeClosedRight, SqueezeRightSide))", range = [-1, 1] }
+EyeLidExpandedSqueeze = { number = 2120, formula = "(8 - 4 * (EyeClosedLeft + EyeClosedRight) + EyeWideLeft + EyeWideRight) / 10 - (SqueezeLeftSide + SqueezeRightSide) / 2", range = [-1, 1] }
+BrowsInnerUp = { number = 2121, formula = "max(BrowInnerUpLeft, BrowInnerUpRight)" }
+BrowsOuterUp = { number = 2122, formula = "max(BrowOuterUpLeft, BrowOuterUpRight)" }
+BrowDownLeft = { number = 2123, formula = "(BrowLowererLeft + BrowPinchLeft) / 2" }
+BrowDownRight = { number = 2124, formula = "(BrowLowererRight + BrowPinchRight) / 2" }
+BrowsDown = { number = 2125, formula = "max(BrowLowererLeft + BrowPinchLeft, BrowLowererRight + BrowPinchRight) / 2" }
+EyesSquint = { number = 2126, formula = "(EyeSquintLeft + EyeSquintRight) / 2" }
+CheeksSquint = { number = 2127, formula = "(CheekSquintLeft + CheekSquintRight) / 2" }
+MouthDimple = { number = 2128, formula = "(MouthDimpleLeft + MouthDimpleRight) / 2" }
+MouthPress = { number = 2129, formula = "(MouthPressLeft + MouthPressRight) / 2" }
+MouthStretch = { number = 2130, formula = "(MouthStretchLeft + MouthStretchRight) / 2" }
+MouthTightener = { number = 2131, formula = "(MouthTightenerLeft + MouthTightenerRight) / 2" }
+NoseSneer = { number = 2132, formula = "(NoseSneerLeft + NoseSneerRight) / 2" }
+EyesPupilDiameter = { number = 2133, formula = "(PupilDiameterLeft + PupilDiameterRight) / 2" }
+LeftEyeX = { number = 2134, formula = "GazeLeftX", range = [-1, 1] }
+LeftEyeY = { number = 2135, formula = "GazeLeftY", range = [-1, 1] }
+RightEyeX = { number = 2136, formula = "GazeRightX", range = [-1, 1] }
+RightEyeY = { number = 2137, formula = "GazeRightY", range = [-1, 1] }
+LeftEyeWiden = { number = 2138, formula = "EyeWideLeft" }
+RightEyeWiden = { number = 2139, formula = "EyeWideRight" }
+LeftEyeSqueeze = { number = 2140, formula = "EyeSquintLeft" }
+RightEyeSqueeze = { number = 2141, formula = "EyeSquintRight" }
+LeftEyeLid = { number = 2142, formula = "1 - EyeClosedLeft" }
+RightEyeLid = { number = 2143, formula = "1 - EyeClosedRight" }
+CombinedEyeLidExpanded = { number = 2144, binary = "select(EyeWideLeft + EyeWideRight > 0, EyeWideLeft + EyeWideRight, 2 - EyeClosedLeft - EyeClosedRight) / 2" }
+CombinedEyeLidExpandedSqueeze = { number = 2145, binary = "select(EyeWideLeft + EyeWideRight - 4 * (EyeClosedLeft + EyeClosedRight) > 5 * (SqueezeLeftSide + SqueezeRightSide), EyeWideLeft + EyeWideRight, select(8 - 4 * (EyeClosedLeft + EyeClosedRight) + EyeWideLeft + EyeWideRight >= 5 * (SqueezeLeftSide + SqueezeRightSide), 2 - EyeClosedLeft - EyeClosedRight, SqueezeLeftSide + SqueezeRightSide)) / 2" }
+LeftEyeWidenToggle = { number = 2146, formula = "EyeWideLeft > 4 * EyeClosedLeft" }
+RightEyeWidenToggle = { number = 2147, formula = "EyeWideRight > 4 * EyeClosedRight" }
+EyesWidenToggle = { number = 2148, formula = "EyeWideLeft + EyeWideRight > 4 * (EyeClosedLeft + EyeClosedRight)" }
+LeftEyeSqueezeToggle = { number = 2149, formula = "4 - 4 * EyeClosedLeft + EyeWideLeft < 5 * SqueezeLeftSide" }
+RightEyeSqueezeToggle = { number = 2150, formula = "4 - 4 * EyeClosedRight + EyeWideRight < 5 * SqueezeRightSide" }
+EyesSqueezeToggle = { number = 2151, formula = "8 - 4 * (EyeClosedLeft + EyeClosedRight) + EyeWideLeft + EyeWideRight < 5 * (SqueezeLeftSide + SqueezeRightSide)" }
+JawRight = { number = 2152, formula = "JawRight" }
+JawLeft = { number = 2153, formula = "JawLeft" }
+JawForward = { number = 2154, formula = "JawForward" }
+MouthUpperRight = { number = 2155, formula = "MouthUpperRight" }
+MouthUpperLeft = { number = 2156, formula = "MouthUpperLeft" }
+MouthLowerRight = { number = 2157, formula = "MouthLowerRight" }
+MouthLowerLeft = { number = 2158, formula = "MouthLowerLeft" }
+CheekPuffRight = { number = 2159, formula = "CheekPuffRight" }
+CheekPuffLeft = { number = 2160, formula = "CheekPuffLeft" }
+TongueUp = { number = 2161, formula = "TongueUp" }
+TongueDown = { number = 2162, formula = "TongueDown" }
+TongueLeft = { number = 2163, formula = "TongueLeft" }
+TongueRight = { number = 2164, formula = "TongueRight" }
+TongueRoll = { number = 2165, formula = "TongueRoll" }
+BrowInnerUpLeft = { number = 2166, formula = "BrowInnerUpLeft" }
+BrowInnerUpRight = { number = 2167, formula = "BrowInnerUpRight" }
+BrowOuterUpLeft = { number = 2168, formula = "BrowOuterUpLeft" }
+BrowOuterUpRight = { number = 2169, formula = "BrowOuterUpRight" }
+EyeSquintLeft = { number = 2170, formula = "EyeSquintLeft" }
+EyeSquintRight = { number = 2171, formula = "EyeSquintRight" }
+CheekSquintLeft = { number = 2172, formula = "CheekSquintLeft" }
+CheekSquintRight = { number = 2173, formula = "CheekSquintRight" }
+MouthDimpleLeft = { number = 2174, formula = "MouthDimpleLeft" }
+MouthDimpleRight = { number = 2175, formula = "MouthDimpleRight" }
+MouthPressLeft = { number = 2176, formula = "MouthPressLeft" }
+MouthPressRight = { number = 2177, formula = "MouthPressRight" }
+MouthStretchLeft = { number = 2178, formula = "MouthStretchLeft" }
+MouthStretchRight = { number = 2179, formula = "MouthStretchRight" }
+MouthTightenerLeft = { number = 2180, formula = "MouthTightenerLeft" }
+MouthTightenerRight = { number = 2181, formula = "MouthTightenerRight" }
+NoseSneerLeft = { number = 2182, formula = "NoseSneerLeft" }
+NoseSneerRight = { number = 2183, formula = "NoseSneerRight" }
+MouthRaiserLower = { number = 2184, formula = "MouthRaiserLower" }
+MouthRaiserUpper = { number = 2185, formula = "MouthRaiserUpper" }
+EyesDilation = { number = 2186, formula = "PupilDilation" }
+
+# Eye tracking of VRChat itself, not avatar parameters.
+NativeEyesClosedAmount = { number = 2900, name = "/tracking/eye/EyesClosedAmount", formula = "(EyeClosedLeft + EyeClosedRight) / 2" }
+# Degrees: pitch (+ is down) and yaw (+ is right) of the left eye, then of the right one. Measured in VRChat.
+NativeLeftRightPitchYaw = { number = 2901, name = "/tracking/eye/LeftRightPitchYaw", formula = ["angle(EyeRotationLeft, zxy, x) * 180 / pi", "angle(EyeRotationLeft, zxy, y) * 180 / pi", "angle(EyeRotationRight, zxy, x) * 180 / pi", "angle(EyeRotationRight, zxy, y) * 180 / pi"], range = [-180, 180] }
+
+# Face tracking of VRChat itself: one message with 102 bytes for all of them. The number is 2400 + the
+# place in the message. VRChat does not say how wide a pupil is, so 1 is the largest or the smallest one that was seen.
+NativeFaceEyeLookOutRight = { number = 2400, name = "/tracking/face/v1/EyeLookOutRight", formula = "EyeLookOutRight" }
+NativeFaceEyeLookInRight = { number = 2401, name = "/tracking/face/v1/EyeLookInRight", formula = "EyeLookInRight" }
+NativeFaceEyeLookUpRight = { number = 2402, name = "/tracking/face/v1/EyeLookUpRight", formula = "EyeLookUpRight" }
+NativeFaceEyeLookDownRight = { number = 2403, name = "/tracking/face/v1/EyeLookDownRight", formula = "EyeLookDownRight" }
+NativeFaceEyeLookOutLeft = { number = 2404, name = "/tracking/face/v1/EyeLookOutLeft", formula = "EyeLookOutLeft" }
+NativeFaceEyeLookInLeft = { number = 2405, name = "/tracking/face/v1/EyeLookInLeft", formula = "EyeLookInLeft" }
+NativeFaceEyeLookUpLeft = { number = 2406, name = "/tracking/face/v1/EyeLookUpLeft", formula = "EyeLookUpLeft" }
+NativeFaceEyeLookDownLeft = { number = 2407, name = "/tracking/face/v1/EyeLookDownLeft", formula = "EyeLookDownLeft" }
+NativeFaceEyeClosedRight = { number = 2408, name = "/tracking/face/v1/EyeClosedRight", formula = "EyeClosedRight" }
+NativeFaceEyeClosedLeft = { number = 2409, name = "/tracking/face/v1/EyeClosedLeft", formula = "EyeClosedLeft" }
+NativeFaceEyeDilationRight = { number = 2410, name = "/tracking/face/v1/EyeDilationRight", formula = "max(0, 2 * PupilDilation - 1)" }
+NativeFaceEyeDilationLeft = { number = 2411, name = "/tracking/face/v1/EyeDilationLeft", formula = "max(0, 2 * PupilDilation - 1)" }
+NativeFaceEyeConstrictRight = { number = 2412, name = "/tracking/face/v1/EyeConstrictRight", formula = "max(0, 1 - 2 * PupilDilation)" }
+NativeFaceEyeConstrictLeft = { number = 2413, name = "/tracking/face/v1/EyeConstrictLeft", formula = "max(0, 1 - 2 * PupilDilation)" }
+NativeFaceEyeSquintRight = { number = 2414, name = "/tracking/face/v1/EyeSquintRight", formula = "EyeSquintRight" }
+NativeFaceEyeSquintLeft = { number = 2415, name = "/tracking/face/v1/EyeSquintLeft", formula = "EyeSquintLeft" }
+NativeFaceEyeWideRight = { number = 2416, name = "/tracking/face/v1/EyeWideRight", formula = "EyeWideRight" }
+NativeFaceEyeWideLeft = { number = 2417, name = "/tracking/face/v1/EyeWideLeft", formula = "EyeWideLeft" }
+NativeFaceBrowPinchRight = { number = 2418, name = "/tracking/face/v1/BrowPinchRight", formula = "BrowPinchRight" }
+NativeFaceBrowPinchLeft = { number = 2419, name = "/tracking/face/v1/BrowPinchLeft", formula = "BrowPinchLeft" }
+NativeFaceBrowLowererRight = { number = 2420, name = "/tracking/face/v1/BrowLowererRight", formula = "BrowLowererRight" }
+NativeFaceBrowLowererLeft = { number = 2421, name = "/tracking/face/v1/BrowLowererLeft", formula = "BrowLowererLeft" }
+NativeFaceBrowInnerUpRight = { number = 2422, name = "/tracking/face/v1/BrowInnerUpRight", formula = "BrowInnerUpRight" }
+NativeFaceBrowInnerUpLeft = { number = 2423, name = "/tracking/face/v1/BrowInnerUpLeft", formula = "BrowInnerUpLeft" }
+NativeFaceBrowOuterUpRight = { number = 2424, name = "/tracking/face/v1/BrowOuterUpRight", formula = "BrowOuterUpRight" }
+NativeFaceBrowOuterUpLeft = { number = 2425, name = "/tracking/face/v1/BrowOuterUpLeft", formula = "BrowOuterUpLeft" }
+NativeFaceNasalDilationRight = { number = 2426, name = "/tracking/face/v1/NasalDilationRight", formula = "NasalDilationRight" }
+NativeFaceNasalDilationLeft = { number = 2427, name = "/tracking/face/v1/NasalDilationLeft", formula = "NasalDilationLeft" }
+NativeFaceNasalConstrictRight = { number = 2428, name = "/tracking/face/v1/NasalConstrictRight", formula = "NasalConstrictRight" }
+NativeFaceNasalConstrictLeft = { number = 2429, name = "/tracking/face/v1/NasalConstrictLeft", formula = "NasalConstrictLeft" }
+NativeFaceCheekSquintRight = { number = 2430, name = "/tracking/face/v1/CheekSquintRight", formula = "CheekSquintRight" }
+NativeFaceCheekSquintLeft = { number = 2431, name = "/tracking/face/v1/CheekSquintLeft", formula = "CheekSquintLeft" }
+NativeFaceCheekPuffRight = { number = 2432, name = "/tracking/face/v1/CheekPuffRight", formula = "CheekPuffRight" }
+NativeFaceCheekPuffLeft = { number = 2433, name = "/tracking/face/v1/CheekPuffLeft", formula = "CheekPuffLeft" }
+NativeFaceCheekSuckRight = { number = 2434, name = "/tracking/face/v1/CheekSuckRight", formula = "CheekSuckRight" }
+NativeFaceCheekSuckLeft = { number = 2435, name = "/tracking/face/v1/CheekSuckLeft", formula = "CheekSuckLeft" }
+NativeFaceJawOpen = { number = 2436, name = "/tracking/face/v1/JawOpen", formula = "JawOpen" }
+NativeFaceJawRight = { number = 2437, name = "/tracking/face/v1/JawRight", formula = "JawRight" }
+NativeFaceJawLeft = { number = 2438, name = "/tracking/face/v1/JawLeft", formula = "JawLeft" }
+NativeFaceJawForward = { number = 2439, name = "/tracking/face/v1/JawForward", formula = "JawForward" }
+NativeFaceJawBackward = { number = 2440, name = "/tracking/face/v1/JawBackward", formula = "JawBackward" }
+NativeFaceJawClench = { number = 2441, name = "/tracking/face/v1/JawClench", formula = "JawClench" }
+NativeFaceJawMandibleRaise = { number = 2442, name = "/tracking/face/v1/JawMandibleRaise", formula = "JawMandibleRaise" }
+NativeFaceMouthClosed = { number = 2443, name = "/tracking/face/v1/MouthClosed", formula = "MouthClosed" }
+NativeFaceLipSuckUpperRight = { number = 2444, name = "/tracking/face/v1/LipSuckUpperRight", formula = "LipSuckUpperRight" }
+NativeFaceLipSuckUpperLeft = { number = 2445, name = "/tracking/face/v1/LipSuckUpperLeft", formula = "LipSuckUpperLeft" }
+NativeFaceLipSuckLowerRight = { number = 2446, name = "/tracking/face/v1/LipSuckLowerRight", formula = "LipSuckLowerRight" }
+NativeFaceLipSuckLowerLeft = { number = 2447, name = "/tracking/face/v1/LipSuckLowerLeft", formula = "LipSuckLowerLeft" }
+NativeFaceLipSuckCornerRight = { number = 2448, name = "/tracking/face/v1/LipSuckCornerRight", formula = "LipSuckCornerRight" }
+NativeFaceLipSuckCornerLeft = { number = 2449, name = "/tracking/face/v1/LipSuckCornerLeft", formula = "LipSuckCornerLeft" }
+NativeFaceLipFunnelUpperRight = { number = 2450, name = "/tracking/face/v1/LipFunnelUpperRight", formula = "LipFunnelUpperRight" }
+NativeFaceLipFunnelUpperLeft = { number = 2451, name = "/tracking/face/v1/LipFunnelUpperLeft", formula = "LipFunnelUpperLeft" }
+NativeFaceLipFunnelLowerRight = { number = 2452, name = "/tracking/face/v1/LipFunnelLowerRight", formula = "LipFunnelLowerRight" }
+NativeFaceLipFunnelLowerLeft = { number = 2453, name = "/tracking/face/v1/LipFunnelLowerLeft", formula = "LipFunnelLowerLeft" }
+NativeFaceLipPuckerUpperRight = { number = 2454, name = "/tracking/face/v1/LipPuckerUpperRight", formula = "LipPuckerUpperRight" }
+NativeFaceLipPuckerUpperLeft = { number = 2455, name = "/tracking/face/v1/LipPuckerUpperLeft", formula = "LipPuckerUpperLeft" }
+NativeFaceLipPuckerLowerRight = { number = 2456, name = "/tracking/face/v1/LipPuckerLowerRight", formula = "LipPuckerLowerRight" }
+NativeFaceLipPuckerLowerLeft = { number = 2457, name = "/tracking/face/v1/LipPuckerLowerLeft", formula = "LipPuckerLowerLeft" }
+NativeFaceMouthUpperUpRight = { number = 2458, name = "/tracking/face/v1/MouthUpperUpRight", formula = "MouthUpperUpRight" }
+NativeFaceMouthUpperUpLeft = { number = 2459, name = "/tracking/face/v1/MouthUpperUpLeft", formula = "MouthUpperUpLeft" }
+NativeFaceMouthUpperDeepenRight = { number = 2460, name = "/tracking/face/v1/MouthUpperDeepenRight", formula = "MouthUpperDeepenRight" }
+NativeFaceMouthUpperDeepenLeft = { number = 2461, name = "/tracking/face/v1/MouthUpperDeepenLeft", formula = "MouthUpperDeepenLeft" }
+NativeFaceNoseSneerRight = { number = 2462, name = "/tracking/face/v1/NoseSneerRight", formula = "NoseSneerRight" }
+NativeFaceNoseSneerLeft = { number = 2463, name = "/tracking/face/v1/NoseSneerLeft", formula = "NoseSneerLeft" }
+NativeFaceMouthLowerDownRight = { number = 2464, name = "/tracking/face/v1/MouthLowerDownRight", formula = "MouthLowerDownRight" }
+NativeFaceMouthLowerDownLeft = { number = 2465, name = "/tracking/face/v1/MouthLowerDownLeft", formula = "MouthLowerDownLeft" }
+NativeFaceMouthUpperRight = { number = 2466, name = "/tracking/face/v1/MouthUpperRight", formula = "MouthUpperRight" }
+NativeFaceMouthUpperLeft = { number = 2467, name = "/tracking/face/v1/MouthUpperLeft", formula = "MouthUpperLeft" }
+NativeFaceMouthLowerRight = { number = 2468, name = "/tracking/face/v1/MouthLowerRight", formula = "MouthLowerRight" }
+NativeFaceMouthLowerLeft = { number = 2469, name = "/tracking/face/v1/MouthLowerLeft", formula = "MouthLowerLeft" }
+NativeFaceMouthCornerPullRight = { number = 2470, name = "/tracking/face/v1/MouthCornerPullRight", formula = "MouthCornerPullRight" }
+NativeFaceMouthCornerPullLeft = { number = 2471, name = "/tracking/face/v1/MouthCornerPullLeft", formula = "MouthCornerPullLeft" }
+NativeFaceMouthCornerSlantRight = { number = 2472, name = "/tracking/face/v1/MouthCornerSlantRight", formula = "MouthCornerSlantRight" }
+NativeFaceMouthCornerSlantLeft = { number = 2473, name = "/tracking/face/v1/MouthCornerSlantLeft", formula = "MouthCornerSlantLeft" }
+NativeFaceMouthFrownRight = { number = 2474, name = "/tracking/face/v1/MouthFrownRight", formula = "MouthFrownRight" }
+NativeFaceMouthFrownLeft = { number = 2475, name = "/tracking/face/v1/MouthFrownLeft", formula = "MouthFrownLeft" }
+NativeFaceMouthStretchRight = { number = 2476, name = "/tracking/face/v1/MouthStretchRight", formula = "MouthStretchRight" }
+NativeFaceMouthStretchLeft = { number = 2477, name = "/tracking/face/v1/MouthStretchLeft", formula = "MouthStretchLeft" }
+NativeFaceMouthDimpleRight = { number = 2478, name = "/tracking/face/v1/MouthDimpleRight", formula = "MouthDimpleRight" }
+NativeFaceMouthDimpleLeft = { number = 2479, name = "/tracking/face/v1/MouthDimpleLeft", formula = "MouthDimpleLeft" }
+NativeFaceMouthRaiserUpper = { number = 2480, name = "/tracking/face/v1/MouthRaiserUpper", formula = "MouthRaiserUpper" }
+NativeFaceMouthRaiserLower = { number = 2481, name = "/tracking/face/v1/MouthRaiserLower", formula = "MouthRaiserLower" }
+NativeFaceMouthPressRight = { number = 2482, name = "/tracking/face/v1/MouthPressRight", formula = "MouthPressRight" }
+NativeFaceMouthPressLeft = { number = 2483, name = "/tracking/face/v1/MouthPressLeft", formula = "MouthPressLeft" }
+NativeFaceMouthTightenerRight = { number = 2484, name = "/tracking/face/v1/MouthTightenerRight", formula = "MouthTightenerRight" }
+NativeFaceMouthTightenerLeft = { number = 2485, name = "/tracking/face/v1/MouthTightenerLeft", formula = "MouthTightenerLeft" }
+NativeFaceTongueOut = { number = 2486, name = "/tracking/face/v1/TongueOut", formula = "TongueOut" }
+NativeFaceTongueUp = { number = 2487, name = "/tracking/face/v1/TongueUp", formula = "TongueUp" }
+NativeFaceTongueDown = { number = 2488, name = "/tracking/face/v1/TongueDown", formula = "TongueDown" }
+NativeFaceTongueRight = { number = 2489, name = "/tracking/face/v1/TongueRight", formula = "TongueRight" }
+NativeFaceTongueLeft = { number = 2490, name = "/tracking/face/v1/TongueLeft", formula = "TongueLeft" }
+NativeFaceTongueRoll = { number = 2491, name = "/tracking/face/v1/TongueRoll", formula = "TongueRoll" }
+NativeFaceTongueBendDown = { number = 2492, name = "/tracking/face/v1/TongueBendDown", formula = "TongueBendDown" }
+NativeFaceTongueCurlUp = { number = 2493, name = "/tracking/face/v1/TongueCurlUp", formula = "TongueCurlUp" }
+NativeFaceTongueSquish = { number = 2494, name = "/tracking/face/v1/TongueSquish", formula = "TongueSquish" }
+NativeFaceTongueFlat = { number = 2495, name = "/tracking/face/v1/TongueFlat", formula = "TongueFlat" }
+NativeFaceTongueTwistRight = { number = 2496, name = "/tracking/face/v1/TongueTwistRight", formula = "TongueTwistRight" }
+NativeFaceTongueTwistLeft = { number = 2497, name = "/tracking/face/v1/TongueTwistLeft", formula = "TongueTwistLeft" }
+NativeFaceSoftPalateClose = { number = 2498, name = "/tracking/face/v1/SoftPalateClose", formula = "SoftPalateClose" }
+NativeFaceThroatSwallow = { number = 2499, name = "/tracking/face/v1/ThroatSwallow", formula = "ThroatSwallow" }
+NativeFaceNeckFlexRight = { number = 2500, name = "/tracking/face/v1/NeckFlexRight", formula = "NeckFlexRight" }
+NativeFaceNeckFlexLeft = { number = 2501, name = "/tracking/face/v1/NeckFlexLeft", formula = "NeckFlexLeft" }

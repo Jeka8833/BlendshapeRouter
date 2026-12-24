@@ -1,0 +1,37 @@
+[package]
+name = "blendshape-router-ffi"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lib]
+name = "blendshape_router_ffi"
+# "staticlib" is what BoltFFI links into the Java library.
+crate-type = ["cdylib", "staticlib"]
+
+[features]
+# Components. What is switched off is absent from the native library and from the bindings.
+default = ["vrcft-network", "general"]
+# VRChat parameters without network: `VrchatCalculator`.
+vrcft = ["dep:blendshape-router-vrcft"]
+# VRChat and ChilloutVR with network, in `Router`.
+vrcft-network = ["vrcft", "blendshape-router-vrcft/network"]
+# iFacialMocap, MeowFace, FoxyFace, Live Link Face and Project Babble, in `Router`.
+general = ["dep:blendshape-router-general"]
+
+[dependencies]
+blendshape-router-core.workspace = true
+blendshape-router-general = { workspace = true, optional = true }
+blendshape-router-vrcft = { workspace = true, optional = true }
+boltffi.workspace = true
+log = "0.4.35"
+
+[dev-dependencies]
+blendshape-router-build.workspace = true
+
+[lints]
+workspace = true

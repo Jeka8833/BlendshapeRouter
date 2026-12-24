@@ -1,0 +1,27 @@
+name: Set up boltffi
+description: Installs boltffi_cli, from the cache if possible
+
+inputs:
+  version:
+    description: The same version as the crate `boltffi` in Cargo.lock, tools/check_release.py looks for it
+    default: "0.33.1"
+
+runs:
+  using: composite
+  steps:
+    # A program that was built on a new Linux does not start in the older container.
+    - id: system
+      shell: bash
+      run: echo "libc=$(ldd --version 2>/dev/null | head -1 | grep -oE '[0-9.]+$' || true)" >> "$GITHUB_OUTPUT"
+
+    - id: cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.cargo/bin/boltffi*
+        key: boltffi-${{ inputs.version }}-${{ runner.os }}-${{ runner.arch }}-${{ steps.system.outputs.libc }}
+
+    - if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+      run: cargo install boltffi_cli --version "$VERSION" --locked

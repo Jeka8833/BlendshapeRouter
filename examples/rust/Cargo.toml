@@ -1,0 +1,22 @@
+[package]
+name = "examples"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+blendshape-router-core.workspace = true
+blendshape-router-general.workspace = true
+blendshape-router-vrcft = { workspace = true, features = ["network"] }
+# Only for `fake_game`.
+serde_json = "1.0.157"
+socket2 = "0.6"
+tokio = { version = "1.55.0", default-features = false, features = ["rt"] }
+vrchat_osc = "3.0.0"
+
+[build-dependencies]
+blendshape-router-build.workspace = true
+
+[lints]
+workspace = true

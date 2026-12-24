@@ -1,0 +1,1439 @@
+AvatarParameter.__init__ argument 1: address: str
+AvatarParameter.__init__ argument 2: value_type: OscType
+AvatarParameter.address: attribute
+AvatarParameter.value_type: attribute
+AvatarRequest.__init__ argument 1: connection: int
+AvatarRequest.__init__ argument 2: avatar_id: str
+AvatarRequest.__init__ argument 3: outputs: list[Output]
+AvatarRequest.avatar_id: attribute
+AvatarRequest.connection: attribute
+AvatarRequest.outputs: attribute
+BabbleOptions.__init__ argument 1: config: ConnectionConfig | None = None
+BabbleOptions.__init__ argument 2: version: BabbleVersion = <BabbleVersion.BOTH: 0>
+BabbleOptions.__init__ argument 3: refresh_ms: int = 1000
+BabbleOptions.config: attribute
+BabbleOptions.refresh_ms: attribute
+BabbleOptions.version: attribute
+BabbleOptions.with_config argument 1: config: ConnectionConfig
+BabbleOptions.with_refresh argument 1: refresh_ms: int
+BabbleOptions.with_version argument 1: version: BabbleVersion
+CalculatedFrame.__init__ argument 1: time_ns: int
+CalculatedFrame.__init__ argument 2: values: list[float]
+CalculatedFrame.time_ns: attribute
+CalculatedFrame.values: attribute
+CalculatedParameter.__init__ argument 1: address: str
+CalculatedParameter.__init__ argument 2: value_type: OscType
+CalculatedParameter.__init__ argument 3: output: Output
+CalculatedParameter.address: attribute
+CalculatedParameter.output: attribute
+CalculatedParameter.value_type: attribute
+ConnectionConfig.__init__ argument 1: disabled: list[DisabledOutput]
+ConnectionConfig.__init__ argument 2: enabled: list[Output]
+ConnectionConfig.__init__ argument 3: mode: SolverMode = <SolverMode.SMOOTH: 0>
+ConnectionConfig.__init__ argument 4: gain: float = 1.5
+ConnectionConfig.__init__ argument 5: drift: float = 2
+ConnectionConfig.disabled: attribute
+ConnectionConfig.drift: attribute
+ConnectionConfig.enabled: attribute
+ConnectionConfig.gain: attribute
+ConnectionConfig.mode: attribute
+ConnectionConfig.with_disabled argument 1: outputs: Sequence[Output]
+ConnectionConfig.with_disabled argument 2: part: OutputPart
+ConnectionConfig.with_disabled argument 3: mode: DisableMode
+ConnectionConfig.with_enabled argument 1: outputs: Sequence[Output]
+ConnectionConfig.with_mode argument 1: mode: SolverMode
+ConnectionConfig.with_smoothing argument 1: gain: float
+ConnectionConfig.with_smoothing argument 2: drift: float
+ConnectionInfo.__init__ argument 1: id: int
+ConnectionInfo.__init__ argument 2: protocol: Protocol
+ConnectionInfo.__init__ argument 3: name: str
+ConnectionInfo.__init__ argument 4: address: str
+ConnectionInfo.__init__ argument 5: state: ConnectionState
+ConnectionInfo.__init__ argument 6: avatar_id: str | None
+ConnectionInfo.address: attribute
+ConnectionInfo.avatar_id: attribute
+ConnectionInfo.id: attribute
+ConnectionInfo.name: attribute
+ConnectionInfo.protocol: attribute
+ConnectionInfo.state: attribute
+ConnectionRequest.__init__ argument 1: protocol: Protocol
+ConnectionRequest.__init__ argument 2: name: str
+ConnectionRequest.__init__ argument 3: address: str
+ConnectionRequest.__init__ argument 4: this_computer: bool
+ConnectionRequest.address: attribute
+ConnectionRequest.name: attribute
+ConnectionRequest.protocol: attribute
+ConnectionRequest.this_computer: attribute
+Diagnostics.frames: attribute
+Diagnostics.packets: attribute
+Diagnostics.send_errors: attribute
+Diagnostics.skipped_frames: attribute
+Diagnostics.solver_failures: attribute
+DisabledOutput.__init__ argument 1: output: Output
+DisabledOutput.__init__ argument 2: part: OutputPart
+DisabledOutput.__init__ argument 3: mode: DisableMode
+DisabledOutput.mode: attribute
+DisabledOutput.output: attribute
+DisabledOutput.part: attribute
+Event.__init__ argument 1: kind: EventKind
+Event.__init__ argument 2: connection: int | None
+Event.__init__ argument 3: protocol: Protocol | None
+Event.__init__ argument 4: name: str
+Event.__init__ argument 5: address: str
+Event.__init__ argument 6: avatar_id: str | None
+Event.__init__ argument 7: error: ErrorCode | None
+Event.__init__ argument 8: message: str
+Event.address: attribute
+Event.avatar_id: attribute
+Event.connection: attribute
+Event.error: attribute
+Event.kind: attribute
+Event.message: attribute
+Event.name: attribute
+Event.protocol: attribute
+FoxyfaceOptions.__init__ argument 1: config: ConnectionConfig | None = None
+FoxyfaceOptions.__init__ argument 2: discovery_port: int = 57130
+FoxyfaceOptions.__init__ argument 3: refresh_ms: int = 250
+FoxyfaceOptions.__init__ argument 4: read_timeout_ms: int = 1000
+FoxyfaceOptions.config: attribute
+FoxyfaceOptions.discovery_port: attribute
+FoxyfaceOptions.read_timeout_ms: attribute
+FoxyfaceOptions.refresh_ms: attribute
+FoxyfaceOptions.with_config argument 1: config: ConnectionConfig
+FoxyfaceOptions.with_discovery_port argument 1: discovery_port: int
+FoxyfaceOptions.with_read_timeout argument 1: read_timeout_ms: int
+FoxyfaceOptions.with_refresh argument 1: refresh_ms: int
+IfacialmocapOptions.__init__ argument 1: config: ConnectionConfig | None = None
+IfacialmocapOptions.__init__ argument 2: facemotion3d: bool = True
+IfacialmocapOptions.__init__ argument 3: discovery_port: int = 49983
+IfacialmocapOptions.__init__ argument 4: refresh_ms: int = 250
+IfacialmocapOptions.config: attribute
+IfacialmocapOptions.discovery_port: attribute
+IfacialmocapOptions.facemotion3d: attribute
+IfacialmocapOptions.refresh_ms: attribute
+IfacialmocapOptions.with_config argument 1: config: ConnectionConfig
+IfacialmocapOptions.with_discovery_port argument 1: discovery_port: int
+IfacialmocapOptions.with_facemotion3d argument 1: facemotion3d: bool
+IfacialmocapOptions.with_refresh argument 1: refresh_ms: int
+LivelinkOptions.__init__ argument 1: config: ConnectionConfig | None = None
+LivelinkOptions.__init__ argument 2: subject: str = 'BlendshapeRouterInterface'
+LivelinkOptions.__init__ argument 3: device_id: str | None = None
+LivelinkOptions.__init__ argument 4: frame_rate_numerator: int = 60
+LivelinkOptions.__init__ argument 5: frame_rate_denominator: int = 1
+LivelinkOptions.__init__ argument 6: refresh_ms: int = 250
+LivelinkOptions.config: attribute
+LivelinkOptions.device_id: attribute
+LivelinkOptions.frame_rate_denominator: attribute
+LivelinkOptions.frame_rate_numerator: attribute
+LivelinkOptions.refresh_ms: attribute
+LivelinkOptions.subject: attribute
+LivelinkOptions.with_config argument 1: config: ConnectionConfig
+LivelinkOptions.with_device_id argument 1: device_id: str
+LivelinkOptions.with_frame_rate argument 1: numerator: int
+LivelinkOptions.with_frame_rate argument 2: denominator: int
+LivelinkOptions.with_refresh argument 1: refresh_ms: int
+LivelinkOptions.with_subject argument 1: subject: str
+LogRecord.__init__ argument 1: unix_time_ns: int
+LogRecord.__init__ argument 2: level: LogLevel
+LogRecord.__init__ argument 3: message: str
+LogRecord.level: attribute
+LogRecord.message: attribute
+LogRecord.unix_time_ns: attribute
+MODULE_NAME = 'blendshape_router'
+MeowfaceOptions.__init__ argument 1: config: ConnectionConfig | None = None
+MeowfaceOptions.__init__ argument 2: discovery_port: int = 21412
+MeowfaceOptions.__init__ argument 3: refresh_ms: int = 250
+MeowfaceOptions.config: attribute
+MeowfaceOptions.discovery_port: attribute
+MeowfaceOptions.refresh_ms: attribute
+MeowfaceOptions.with_config argument 1: config: ConnectionConfig
+MeowfaceOptions.with_discovery_port argument 1: discovery_port: int
+MeowfaceOptions.with_refresh argument 1: refresh_ms: int
+OscNode.__init__ argument 1: address: str
+OscNode.__init__ argument 2: types: list[OscType]
+OscNode.__init__ argument 3: readable: bool
+OscNode.__init__ argument 4: writable: bool
+OscNode.__init__ argument 5: values: list[OscValue]
+OscNode.address: attribute
+OscNode.readable: attribute
+OscNode.types: attribute
+OscNode.values: attribute
+OscNode.writable: attribute
+OscReadResult.__init__ argument 1: status: OscReadStatus
+OscReadResult.__init__ argument 2: values: list[OscValue]
+OscReadResult.status: attribute
+OscReadResult.values: attribute
+OscValueBool.__init__ argument 1: value: bool
+OscValueBool.value: attribute
+OscValueFloat32.__init__ argument 1: value: float
+OscValueFloat32.value: attribute
+OscValueInt32.__init__ argument 1: value: int
+OscValueInt32.value: attribute
+OscValueText.__init__ argument 1: value: str
+OscValueText.value: attribute
+OscWrite.__init__ argument 1: address: str
+OscWrite.__init__ argument 2: values: list[OscValue]
+OscWrite.address: attribute
+OscWrite.values: attribute
+OutputInfo.__init__ argument 1: output: Output
+OutputInfo.__init__ argument 2: name: str
+OutputInfo.__init__ argument 3: minimum: float
+OutputInfo.__init__ argument 4: maximum: float
+OutputInfo.__init__ argument 5: neutral: float
+OutputInfo.__init__ argument 6: upper: list[Parameter]
+OutputInfo.__init__ argument 7: lower: list[Parameter]
+OutputInfo.lower: attribute
+OutputInfo.maximum: attribute
+OutputInfo.minimum: attribute
+OutputInfo.name: attribute
+OutputInfo.neutral: attribute
+OutputInfo.output: attribute
+OutputInfo.upper: attribute
+PACKAGE_NAME = 'blendshape_router'
+Quaternion.w: attribute
+Quaternion.x: attribute
+Quaternion.y: attribute
+Quaternion.z: attribute
+Router.add_source argument 1: parameters: Sequence[Parameter]
+Router.chain argument 1: parameter: Parameter
+Router.clear argument 1: parameters: Sequence[Parameter]
+Router.config argument 1: connection: int
+Router.configure argument 1: connection: int
+Router.configure argument 2: config: ConnectionConfig
+Router.connect_babble argument 1: address: str
+Router.connect_babble argument 2: options: BabbleOptions
+Router.connect_foxyface argument 1: address: str
+Router.connect_foxyface argument 2: options: FoxyfaceOptions
+Router.connect_ifacialmocap argument 1: address: str
+Router.connect_ifacialmocap argument 2: options: IfacialmocapOptions
+Router.connect_livelink argument 1: address: str
+Router.connect_livelink argument 2: options: LivelinkOptions
+Router.connect_meowface argument 1: address: str
+Router.connect_meowface argument 2: options: MeowfaceOptions
+Router.connect_vrchat argument 1: osc_address: str
+Router.connect_vrchat argument 2: oscquery_address: str | None
+Router.connect_vrchat argument 3: options: VrchatOptions
+Router.diagnostics argument 1: connection: int
+Router.disconnect argument 1: connection: int
+Router.discover_foxyface argument 1: options: FoxyfaceOptions
+Router.discover_ifacialmocap argument 1: options: IfacialmocapOptions
+Router.discover_meowface argument 1: options: MeowfaceOptions
+Router.discover_vrchat argument 1: options: VrchatOptions
+Router.osc_nodes argument 1: connection: int
+Router.osc_read argument 1: connection: int
+Router.osc_read argument 2: address: str
+Router.osc_read argument 3: timeout_ms: int
+Router.osc_write argument 1: connection: int
+Router.osc_write argument 2: writes: Sequence[OscWrite]
+Router.osc_write_unchecked argument 1: connection: int
+Router.osc_write_unchecked argument 2: writes: Sequence[OscWrite]
+Router.outputs argument 1: connection: int
+Router.poll_events argument 1: maximum: int
+Router.set_avatar_configurator argument 1: configurator: object
+Router.set_chain argument 1: parameters: Sequence[Parameter]
+Router.set_chain argument 2: steps: Sequence[Step]
+Router.set_connection_filter argument 1: filter: object
+Router.start_test argument 1: connection: int
+Router.start_test argument 2: output: Output
+Router.stop_discovery argument 1: protocol: Protocol
+Router.stop_test argument 1: connection: int
+Router.submit argument 1: source: int
+Router.submit argument 2: values: Sequence[float]
+Router.submit_at argument 1: source: int
+Router.submit_at argument 2: time_ns: int
+Router.submit_at argument 3: values: Sequence[float]
+RouterError.__init__ argument 1: code: ErrorCode
+RouterError.__init__ argument 2: message: str
+RouterError.code: attribute
+RouterError.message: attribute
+RouterErrorException.__init__ argument 1: error: RouterError
+RouterErrorException.error: attribute
+Step.__init__ argument 1: kind: StepKind
+Step.__init__ argument 2: values: list[float]
+Step.calibration argument 1: minimum: float
+Step.calibration argument 2: neutral: float
+Step.calibration argument 3: maximum: float
+Step.curve argument 1: inputs: Sequence[float]
+Step.curve argument 2: outputs: Sequence[float]
+Step.kind: attribute
+Step.noise_filter argument 1: threshold: float
+Step.one_euro argument 1: minimum_cutoff: float
+Step.one_euro argument 2: beta: float
+Step.one_euro argument 3: derivative_cutoff: float
+Step.rotation_calibration argument 1: neutral: Quaternion
+Step.rotation_calibration argument 2: gain: float
+Step.rotation_one_euro argument 1: minimum_cutoff: float
+Step.rotation_one_euro argument 2: beta: float
+Step.rotation_one_euro argument 3: derivative_cutoff: float
+Step.values: attribute
+VrchatCalculator.add_source argument 1: parameters: Sequence[Parameter]
+VrchatCalculator.calculate argument 1: source: int
+VrchatCalculator.calculate argument 2: values: Sequence[float]
+VrchatCalculator.calculate_at argument 1: source: int
+VrchatCalculator.calculate_at argument 2: time_ns: int
+VrchatCalculator.calculate_at argument 3: values: Sequence[float]
+VrchatCalculator.chain argument 1: parameter: Parameter
+VrchatCalculator.clear argument 1: parameters: Sequence[Parameter]
+VrchatCalculator.configure argument 1: config: ConnectionConfig
+VrchatCalculator.set_avatar argument 1: parameters: Sequence[AvatarParameter]
+VrchatCalculator.set_avatar argument 2: config: ConnectionConfig
+VrchatCalculator.set_chain argument 1: parameters: Sequence[Parameter]
+VrchatCalculator.set_chain argument 2: steps: Sequence[Step]
+VrchatOptions.__init__ argument 1: config: ConnectionConfig | None = None
+VrchatOptions.__init__ argument 2: avatar_poll_ms: int = 500
+VrchatOptions.__init__ argument 3: refresh_ms: int = 1000
+VrchatOptions.avatar_poll_ms: attribute
+VrchatOptions.config: attribute
+VrchatOptions.refresh_ms: attribute
+VrchatOptions.with_avatar_poll argument 1: avatar_poll_ms: int
+VrchatOptions.with_config argument 1: config: ConnectionConfig
+VrchatOptions.with_refresh argument 1: refresh_ms: int
+async def Router.osc_read -> OscReadResult, needs 3 arguments
+callback argument 1: function
+class AvatarParameter(object)
+class AvatarRequest(object)
+class BabbleOptions(object)
+class CalculatedFrame(object)
+class CalculatedParameter(object)
+class ConnectionConfig(object)
+class ConnectionInfo(object)
+class ConnectionRequest(object)
+class Diagnostics(object)
+class DisabledOutput(object)
+class Event(object)
+class FoxyfaceOptions(object)
+class IfacialmocapOptions(object)
+class LivelinkOptions(object)
+class LogRecord(object)
+class MeowfaceOptions(object)
+class OscNode(object)
+class OscReadResult(object)
+class OscValue(object)
+class OscValueBool(OscValue)
+class OscValueFloat32(OscValue)
+class OscValueInt32(OscValue)
+class OscValueText(OscValue)
+class OscWrite(object)
+class OutputInfo(object)
+class Quaternion(object)
+class Router(object)
+class RouterError(object)
+class RouterErrorException(RuntimeError)
+class Step(object)
+class VrchatCalculator(object)
+class VrchatOptions(object)
+def AvatarParameter.__init__ -> None, needs 2 arguments
+def AvatarRequest.__init__ -> None, needs 3 arguments
+def BabbleOptions.__init__ -> None, needs 0 arguments
+def BabbleOptions.defaults -> 'BabbleOptions', needs 0 arguments
+def BabbleOptions.with_config -> BabbleOptions, needs 1 arguments
+def BabbleOptions.with_refresh -> BabbleOptions, needs 1 arguments
+def BabbleOptions.with_version -> BabbleOptions, needs 1 arguments
+def CalculatedFrame.__init__ -> None, needs 2 arguments
+def CalculatedParameter.__init__ -> None, needs 3 arguments
+def ConnectionConfig.__init__ -> None, needs 2 arguments
+def ConnectionConfig.defaults -> 'ConnectionConfig', needs 0 arguments
+def ConnectionConfig.with_disabled -> ConnectionConfig, needs 3 arguments
+def ConnectionConfig.with_enabled -> ConnectionConfig, needs 1 arguments
+def ConnectionConfig.with_mode -> ConnectionConfig, needs 1 arguments
+def ConnectionConfig.with_smoothing -> ConnectionConfig, needs 2 arguments
+def ConnectionInfo.__init__ -> None, needs 6 arguments
+def ConnectionRequest.__init__ -> None, needs 4 arguments
+def DisabledOutput.__init__ -> None, needs 3 arguments
+def Event.__init__ -> None, needs 8 arguments
+def FoxyfaceOptions.__init__ -> None, needs 0 arguments
+def FoxyfaceOptions.defaults -> 'FoxyfaceOptions', needs 0 arguments
+def FoxyfaceOptions.with_config -> FoxyfaceOptions, needs 1 arguments
+def FoxyfaceOptions.with_discovery_port -> FoxyfaceOptions, needs 1 arguments
+def FoxyfaceOptions.with_read_timeout -> FoxyfaceOptions, needs 1 arguments
+def FoxyfaceOptions.with_refresh -> FoxyfaceOptions, needs 1 arguments
+def IfacialmocapOptions.__init__ -> None, needs 0 arguments
+def IfacialmocapOptions.defaults -> 'IfacialmocapOptions', needs 0 arguments
+def IfacialmocapOptions.with_config -> IfacialmocapOptions, needs 1 arguments
+def IfacialmocapOptions.with_discovery_port -> IfacialmocapOptions, needs 1 arguments
+def IfacialmocapOptions.with_facemotion3d -> IfacialmocapOptions, needs 1 arguments
+def IfacialmocapOptions.with_refresh -> IfacialmocapOptions, needs 1 arguments
+def LivelinkOptions.__init__ -> None, needs 0 arguments
+def LivelinkOptions.defaults -> 'LivelinkOptions', needs 0 arguments
+def LivelinkOptions.with_config -> LivelinkOptions, needs 1 arguments
+def LivelinkOptions.with_device_id -> LivelinkOptions, needs 1 arguments
+def LivelinkOptions.with_frame_rate -> LivelinkOptions, needs 2 arguments
+def LivelinkOptions.with_refresh -> LivelinkOptions, needs 1 arguments
+def LivelinkOptions.with_subject -> LivelinkOptions, needs 1 arguments
+def LogRecord.__init__ -> None, needs 3 arguments
+def MeowfaceOptions.__init__ -> None, needs 0 arguments
+def MeowfaceOptions.defaults -> 'MeowfaceOptions', needs 0 arguments
+def MeowfaceOptions.with_config -> MeowfaceOptions, needs 1 arguments
+def MeowfaceOptions.with_discovery_port -> MeowfaceOptions, needs 1 arguments
+def MeowfaceOptions.with_refresh -> MeowfaceOptions, needs 1 arguments
+def OscNode.__init__ -> None, needs 5 arguments
+def OscReadResult.__init__ -> None, needs 2 arguments
+def OscValueBool.__init__ -> None, needs 1 arguments
+def OscValueFloat32.__init__ -> None, needs 1 arguments
+def OscValueInt32.__init__ -> None, needs 1 arguments
+def OscValueText.__init__ -> None, needs 1 arguments
+def OscWrite.__init__ -> None, needs 2 arguments
+def OutputInfo.__init__ -> None, needs 7 arguments
+def Router.__init__ -> None, needs 0 arguments
+def Router.add_source -> int, needs 1 arguments
+def Router.chain -> list[Step], needs 1 arguments
+def Router.clear -> None, needs 1 arguments
+def Router.clear_all -> None, needs 0 arguments
+def Router.clear_avatar_configurator -> None, needs 0 arguments
+def Router.clear_connection_filter -> None, needs 0 arguments
+def Router.config -> ConnectionConfig, needs 1 arguments
+def Router.configure -> None, needs 2 arguments
+def Router.connect_babble -> int, needs 2 arguments
+def Router.connect_foxyface -> int, needs 2 arguments
+def Router.connect_ifacialmocap -> int, needs 2 arguments
+def Router.connect_livelink -> int, needs 2 arguments
+def Router.connect_meowface -> int, needs 2 arguments
+def Router.connect_vrchat -> int, needs 3 arguments
+def Router.connections -> list[ConnectionInfo], needs 0 arguments
+def Router.diagnostics -> Diagnostics, needs 1 arguments
+def Router.disconnect -> None, needs 1 arguments
+def Router.discover_foxyface -> None, needs 1 arguments
+def Router.discover_ifacialmocap -> None, needs 1 arguments
+def Router.discover_meowface -> None, needs 1 arguments
+def Router.discover_vrchat -> None, needs 1 arguments
+def Router.osc_nodes -> list[OscNode], needs 1 arguments
+def Router.osc_write -> None, needs 2 arguments
+def Router.osc_write_unchecked -> None, needs 2 arguments
+def Router.outputs -> list[Output], needs 1 arguments
+def Router.poll_events -> list[Event], needs 1 arguments
+def Router.set_avatar_configurator -> None, needs 1 arguments
+def Router.set_chain -> None, needs 2 arguments
+def Router.set_connection_filter -> None, needs 1 arguments
+def Router.shutdown -> None, needs 0 arguments
+def Router.start_test -> None, needs 2 arguments
+def Router.stop_discovery -> None, needs 1 arguments
+def Router.stop_test -> None, needs 1 arguments
+def Router.submit -> None, needs 2 arguments
+def Router.submit_at -> None, needs 3 arguments
+def RouterError.__init__ -> None, needs 2 arguments
+def RouterErrorException.__init__ -> None, needs 1 arguments
+def Step.__init__ -> None, needs 2 arguments
+def Step.calibration -> 'Step', needs 3 arguments
+def Step.curve -> 'Step', needs 2 arguments
+def Step.noise_filter -> 'Step', needs 1 arguments
+def Step.one_euro -> 'Step', needs 3 arguments
+def Step.rotation_calibration -> 'Step', needs 2 arguments
+def Step.rotation_one_euro -> 'Step', needs 3 arguments
+def VrchatCalculator.__init__ -> None, needs 0 arguments
+def VrchatCalculator.add_source -> int, needs 1 arguments
+def VrchatCalculator.calculate -> CalculatedFrame, needs 2 arguments
+def VrchatCalculator.calculate_at -> CalculatedFrame, needs 3 arguments
+def VrchatCalculator.chain -> list[Step], needs 1 arguments
+def VrchatCalculator.clear -> None, needs 1 arguments
+def VrchatCalculator.clear_all -> None, needs 0 arguments
+def VrchatCalculator.config -> ConnectionConfig, needs 0 arguments
+def VrchatCalculator.configure -> None, needs 1 arguments
+def VrchatCalculator.parameters -> list[CalculatedParameter], needs 0 arguments
+def VrchatCalculator.set_avatar -> None, needs 2 arguments
+def VrchatCalculator.set_chain -> None, needs 2 arguments
+def VrchatOptions.__init__ -> None, needs 0 arguments
+def VrchatOptions.defaults -> 'VrchatOptions', needs 0 arguments
+def VrchatOptions.with_avatar_poll -> VrchatOptions, needs 1 arguments
+def VrchatOptions.with_config -> VrchatOptions, needs 1 arguments
+def VrchatOptions.with_refresh -> VrchatOptions, needs 1 arguments
+def callback, needs 1 arguments
+def gaze_to_quaternion -> Quaternion, needs 2 arguments
+def now_ns -> int, needs 0 arguments
+def output_info -> OutputInfo, needs 1 arguments
+def poll_log -> list[LogRecord], needs 1 arguments
+def set_log_level -> None, needs 1 arguments
+def unified_expressions -> list[Parameter], needs 0 arguments
+def version -> str, needs 0 arguments
+enum BabbleVersion.BOTH = 0
+enum BabbleVersion.V1 = 1
+enum BabbleVersion.V2 = 2
+enum ConnectionState.ACTIVE = 0
+enum ConnectionState.PREPARING = 1
+enum Decision.ALLOW = 1
+enum Decision.DENY = 0
+enum DisableMode.REMOVE = 1
+enum DisableMode.REPLACE = 0
+enum ErrorCode.ADDRESS_IN_USE = 7
+enum ErrorCode.ADDRESS_MISMATCH = 6
+enum ErrorCode.CALLBACK = 10
+enum ErrorCode.CLOSED = 3
+enum ErrorCode.INTERNAL = 99
+enum ErrorCode.INVALID_ARGUMENT = 1
+enum ErrorCode.INVALID_TIME = 2
+enum ErrorCode.NETWORK = 9
+enum ErrorCode.NOT_FOUND = 4
+enum ErrorCode.QUEUE_FULL = 8
+enum ErrorCode.UNSUPPORTED = 5
+enum EventKind.AVATAR_CHANGED = 4
+enum EventKind.CONNECTED = 1
+enum EventKind.DENIED = 2
+enum EventKind.DISCONNECTED = 3
+enum EventKind.EVENTS_LOST = 6
+enum EventKind.FAILED = 5
+enum LogLevel.DEBUG = 4
+enum LogLevel.ERROR = 1
+enum LogLevel.INFORMATION = 3
+enum LogLevel.OFF = 0
+enum LogLevel.WARNING = 2
+enum OscReadStatus.NO_ADDRESS = 1
+enum OscReadStatus.NO_CONNECTION = 3
+enum OscReadStatus.NO_VALUE = 2
+enum OscReadStatus.SUCCESS = 0
+enum OscType.BLOB = 5
+enum OscType.BOOL = 1
+enum OscType.FLOAT32 = 3
+enum OscType.INT32 = 2
+enum OscType.TEXT = 4
+enum Output.BABBLE_V1_EYE_LEFT_LID = 7002
+enum Output.BABBLE_V1_EYE_LEFT_LOWER = 7005
+enum Output.BABBLE_V1_EYE_LEFT_SQUINT = 7004
+enum Output.BABBLE_V1_EYE_LEFT_WIDEN = 7003
+enum Output.BABBLE_V1_EYE_LEFT_X = 7000
+enum Output.BABBLE_V1_EYE_LEFT_Y = 7001
+enum Output.BABBLE_V1_EYE_RIGHT_LID = 7008
+enum Output.BABBLE_V1_EYE_RIGHT_LOWER = 7011
+enum Output.BABBLE_V1_EYE_RIGHT_SQUINT = 7010
+enum Output.BABBLE_V1_EYE_RIGHT_WIDEN = 7009
+enum Output.BABBLE_V1_EYE_RIGHT_X = 7006
+enum Output.BABBLE_V1_EYE_RIGHT_Y = 7007
+enum Output.BABBLE_V2_CHEEK_PUFF_LEFT = 7100
+enum Output.BABBLE_V2_CHEEK_PUFF_RIGHT = 7101
+enum Output.BABBLE_V2_CHEEK_SUCK_LEFT = 7102
+enum Output.BABBLE_V2_CHEEK_SUCK_RIGHT = 7103
+enum Output.BABBLE_V2_COMBINED_EYE_BROW = 7159
+enum Output.BABBLE_V2_COMBINED_EYE_SQUINT = 7158
+enum Output.BABBLE_V2_COMBINED_EYE_WIDEN = 7157
+enum Output.BABBLE_V2_EYE_LEFT_BROW = 7150
+enum Output.BABBLE_V2_EYE_LEFT_LID = 7147
+enum Output.BABBLE_V2_EYE_LEFT_SQUINT = 7149
+enum Output.BABBLE_V2_EYE_LEFT_WIDEN = 7148
+enum Output.BABBLE_V2_EYE_LEFT_X = 7145
+enum Output.BABBLE_V2_EYE_LEFT_Y = 7146
+enum Output.BABBLE_V2_EYE_RIGHT_BROW = 7156
+enum Output.BABBLE_V2_EYE_RIGHT_LID = 7153
+enum Output.BABBLE_V2_EYE_RIGHT_SQUINT = 7155
+enum Output.BABBLE_V2_EYE_RIGHT_WIDEN = 7154
+enum Output.BABBLE_V2_EYE_RIGHT_X = 7151
+enum Output.BABBLE_V2_EYE_RIGHT_Y = 7152
+enum Output.BABBLE_V2_JAW_FORWARD = 7105
+enum Output.BABBLE_V2_JAW_LEFT = 7106
+enum Output.BABBLE_V2_JAW_OPEN = 7104
+enum Output.BABBLE_V2_JAW_RIGHT = 7107
+enum Output.BABBLE_V2_MOUTH_CLOSE = 7118
+enum Output.BABBLE_V2_MOUTH_DIMPLE_LEFT = 7123
+enum Output.BABBLE_V2_MOUTH_DIMPLE_RIGHT = 7124
+enum Output.BABBLE_V2_MOUTH_FROWN_LEFT = 7121
+enum Output.BABBLE_V2_MOUTH_FROWN_RIGHT = 7122
+enum Output.BABBLE_V2_MOUTH_FUNNEL = 7110
+enum Output.BABBLE_V2_MOUTH_LEFT = 7112
+enum Output.BABBLE_V2_MOUTH_LOWER_DOWN_LEFT = 7127
+enum Output.BABBLE_V2_MOUTH_LOWER_DOWN_RIGHT = 7128
+enum Output.BABBLE_V2_MOUTH_PRESS_LEFT = 7129
+enum Output.BABBLE_V2_MOUTH_PRESS_RIGHT = 7130
+enum Output.BABBLE_V2_MOUTH_PUCKER = 7111
+enum Output.BABBLE_V2_MOUTH_RIGHT = 7113
+enum Output.BABBLE_V2_MOUTH_ROLL_LOWER = 7115
+enum Output.BABBLE_V2_MOUTH_ROLL_UPPER = 7114
+enum Output.BABBLE_V2_MOUTH_SHRUG_LOWER = 7117
+enum Output.BABBLE_V2_MOUTH_SHRUG_UPPER = 7116
+enum Output.BABBLE_V2_MOUTH_SMILE_LEFT = 7119
+enum Output.BABBLE_V2_MOUTH_SMILE_RIGHT = 7120
+enum Output.BABBLE_V2_MOUTH_STRETCH_LEFT = 7131
+enum Output.BABBLE_V2_MOUTH_STRETCH_RIGHT = 7132
+enum Output.BABBLE_V2_MOUTH_UPPER_UP_LEFT = 7125
+enum Output.BABBLE_V2_MOUTH_UPPER_UP_RIGHT = 7126
+enum Output.BABBLE_V2_NOSE_SNEER_LEFT = 7108
+enum Output.BABBLE_V2_NOSE_SNEER_RIGHT = 7109
+enum Output.BABBLE_V2_TONGUE_BEND_DOWN = 7139
+enum Output.BABBLE_V2_TONGUE_CURL_UP = 7140
+enum Output.BABBLE_V2_TONGUE_DOWN = 7135
+enum Output.BABBLE_V2_TONGUE_FLAT = 7142
+enum Output.BABBLE_V2_TONGUE_LEFT = 7136
+enum Output.BABBLE_V2_TONGUE_OUT = 7133
+enum Output.BABBLE_V2_TONGUE_RIGHT = 7137
+enum Output.BABBLE_V2_TONGUE_ROLL = 7138
+enum Output.BABBLE_V2_TONGUE_SQUISH = 7141
+enum Output.BABBLE_V2_TONGUE_TWIST_LEFT = 7143
+enum Output.BABBLE_V2_TONGUE_TWIST_RIGHT = 7144
+enum Output.BABBLE_V2_TONGUE_UP = 7134
+enum Output.FOXYFACE_BROW_INNER_UP_LEFT = 5009
+enum Output.FOXYFACE_BROW_INNER_UP_RIGHT = 5008
+enum Output.FOXYFACE_BROW_LOWERER_LEFT = 5007
+enum Output.FOXYFACE_BROW_LOWERER_RIGHT = 5006
+enum Output.FOXYFACE_BROW_OUTER_UP_LEFT = 5011
+enum Output.FOXYFACE_BROW_OUTER_UP_RIGHT = 5010
+enum Output.FOXYFACE_BROW_PINCH_LEFT = 5005
+enum Output.FOXYFACE_BROW_PINCH_RIGHT = 5004
+enum Output.FOXYFACE_CHEEK_PUFF_LEFT = 5019
+enum Output.FOXYFACE_CHEEK_PUFF_RIGHT = 5018
+enum Output.FOXYFACE_CHEEK_SQUINT_LEFT = 5017
+enum Output.FOXYFACE_CHEEK_SQUINT_RIGHT = 5016
+enum Output.FOXYFACE_CHEEK_SUCK_LEFT = 5021
+enum Output.FOXYFACE_CHEEK_SUCK_RIGHT = 5020
+enum Output.FOXYFACE_EYE_LEFT_OPENNESS = 5094
+enum Output.FOXYFACE_EYE_LEFT_PUPIL_DIAMETER_MM = 5095
+enum Output.FOXYFACE_EYE_LEFT_X = 5092
+enum Output.FOXYFACE_EYE_LEFT_Y = 5093
+enum Output.FOXYFACE_EYE_RIGHT_OPENNESS = 5090
+enum Output.FOXYFACE_EYE_RIGHT_PUPIL_DIAMETER_MM = 5091
+enum Output.FOXYFACE_EYE_RIGHT_X = 5088
+enum Output.FOXYFACE_EYE_RIGHT_Y = 5089
+enum Output.FOXYFACE_EYE_SQUINT_LEFT = 5001
+enum Output.FOXYFACE_EYE_SQUINT_RIGHT = 5000
+enum Output.FOXYFACE_EYE_WIDE_LEFT = 5003
+enum Output.FOXYFACE_EYE_WIDE_RIGHT = 5002
+enum Output.FOXYFACE_HEAD_PITCH = 5099
+enum Output.FOXYFACE_HEAD_ROLL = 5101
+enum Output.FOXYFACE_HEAD_X = 5096
+enum Output.FOXYFACE_HEAD_Y = 5097
+enum Output.FOXYFACE_HEAD_YAW = 5100
+enum Output.FOXYFACE_HEAD_Z = 5098
+enum Output.FOXYFACE_JAW_BACKWARD = 5026
+enum Output.FOXYFACE_JAW_CLENCH = 5027
+enum Output.FOXYFACE_JAW_FORWARD = 5025
+enum Output.FOXYFACE_JAW_LEFT = 5024
+enum Output.FOXYFACE_JAW_MANDIBLE_RAISE = 5028
+enum Output.FOXYFACE_JAW_OPEN = 5022
+enum Output.FOXYFACE_JAW_RIGHT = 5023
+enum Output.FOXYFACE_LIP_FUNNEL_LOWER_LEFT = 5039
+enum Output.FOXYFACE_LIP_FUNNEL_LOWER_RIGHT = 5038
+enum Output.FOXYFACE_LIP_FUNNEL_UPPER_LEFT = 5037
+enum Output.FOXYFACE_LIP_FUNNEL_UPPER_RIGHT = 5036
+enum Output.FOXYFACE_LIP_PUCKER_LOWER_LEFT = 5043
+enum Output.FOXYFACE_LIP_PUCKER_LOWER_RIGHT = 5042
+enum Output.FOXYFACE_LIP_PUCKER_UPPER_LEFT = 5041
+enum Output.FOXYFACE_LIP_PUCKER_UPPER_RIGHT = 5040
+enum Output.FOXYFACE_LIP_SUCK_CORNER_LEFT = 5035
+enum Output.FOXYFACE_LIP_SUCK_CORNER_RIGHT = 5034
+enum Output.FOXYFACE_LIP_SUCK_LOWER_LEFT = 5033
+enum Output.FOXYFACE_LIP_SUCK_LOWER_RIGHT = 5032
+enum Output.FOXYFACE_LIP_SUCK_UPPER_LEFT = 5031
+enum Output.FOXYFACE_LIP_SUCK_UPPER_RIGHT = 5030
+enum Output.FOXYFACE_MOUTH_CLOSED = 5029
+enum Output.FOXYFACE_MOUTH_CORNER_PULL_LEFT = 5057
+enum Output.FOXYFACE_MOUTH_CORNER_PULL_RIGHT = 5056
+enum Output.FOXYFACE_MOUTH_CORNER_SLANT_LEFT = 5059
+enum Output.FOXYFACE_MOUTH_CORNER_SLANT_RIGHT = 5058
+enum Output.FOXYFACE_MOUTH_DIMPLE_LEFT = 5065
+enum Output.FOXYFACE_MOUTH_DIMPLE_RIGHT = 5064
+enum Output.FOXYFACE_MOUTH_FROWN_LEFT = 5061
+enum Output.FOXYFACE_MOUTH_FROWN_RIGHT = 5060
+enum Output.FOXYFACE_MOUTH_LOWER_DOWN_LEFT = 5051
+enum Output.FOXYFACE_MOUTH_LOWER_DOWN_RIGHT = 5050
+enum Output.FOXYFACE_MOUTH_LOWER_LEFT = 5055
+enum Output.FOXYFACE_MOUTH_LOWER_RIGHT = 5054
+enum Output.FOXYFACE_MOUTH_PRESS_LEFT = 5069
+enum Output.FOXYFACE_MOUTH_PRESS_RIGHT = 5068
+enum Output.FOXYFACE_MOUTH_RAISER_LOWER = 5067
+enum Output.FOXYFACE_MOUTH_RAISER_UPPER = 5066
+enum Output.FOXYFACE_MOUTH_STRETCH_LEFT = 5063
+enum Output.FOXYFACE_MOUTH_STRETCH_RIGHT = 5062
+enum Output.FOXYFACE_MOUTH_TIGHTENER_LEFT = 5071
+enum Output.FOXYFACE_MOUTH_TIGHTENER_RIGHT = 5070
+enum Output.FOXYFACE_MOUTH_UPPER_DEEPEN_LEFT = 5047
+enum Output.FOXYFACE_MOUTH_UPPER_DEEPEN_RIGHT = 5046
+enum Output.FOXYFACE_MOUTH_UPPER_LEFT = 5053
+enum Output.FOXYFACE_MOUTH_UPPER_RIGHT = 5052
+enum Output.FOXYFACE_MOUTH_UPPER_UP_LEFT = 5045
+enum Output.FOXYFACE_MOUTH_UPPER_UP_RIGHT = 5044
+enum Output.FOXYFACE_NASAL_CONSTRICT_LEFT = 5015
+enum Output.FOXYFACE_NASAL_CONSTRICT_RIGHT = 5014
+enum Output.FOXYFACE_NASAL_DILATION_LEFT = 5013
+enum Output.FOXYFACE_NASAL_DILATION_RIGHT = 5012
+enum Output.FOXYFACE_NECK_FLEX_LEFT = 5087
+enum Output.FOXYFACE_NECK_FLEX_RIGHT = 5086
+enum Output.FOXYFACE_NOSE_SNEER_LEFT = 5049
+enum Output.FOXYFACE_NOSE_SNEER_RIGHT = 5048
+enum Output.FOXYFACE_SOFT_PALATE_CLOSE = 5084
+enum Output.FOXYFACE_THROAT_SWALLOW = 5085
+enum Output.FOXYFACE_TONGUE_BEND_DOWN = 5078
+enum Output.FOXYFACE_TONGUE_CURL_UP = 5079
+enum Output.FOXYFACE_TONGUE_DOWN = 5074
+enum Output.FOXYFACE_TONGUE_FLAT = 5081
+enum Output.FOXYFACE_TONGUE_LEFT = 5076
+enum Output.FOXYFACE_TONGUE_OUT = 5072
+enum Output.FOXYFACE_TONGUE_RIGHT = 5075
+enum Output.FOXYFACE_TONGUE_ROLL = 5077
+enum Output.FOXYFACE_TONGUE_SQUISH = 5080
+enum Output.FOXYFACE_TONGUE_TWIST_LEFT = 5083
+enum Output.FOXYFACE_TONGUE_TWIST_RIGHT = 5082
+enum Output.FOXYFACE_TONGUE_UP = 5073
+enum Output.IFACIALMOCAP_BROW_DOWN_LEFT = 3000
+enum Output.IFACIALMOCAP_BROW_DOWN_RIGHT = 3001
+enum Output.IFACIALMOCAP_BROW_INNER_UP = 3002
+enum Output.IFACIALMOCAP_BROW_OUTER_UP_LEFT = 3003
+enum Output.IFACIALMOCAP_BROW_OUTER_UP_RIGHT = 3004
+enum Output.IFACIALMOCAP_CHEEK_PUFF = 3005
+enum Output.IFACIALMOCAP_CHEEK_SQUINT_LEFT = 3006
+enum Output.IFACIALMOCAP_CHEEK_SQUINT_RIGHT = 3007
+enum Output.IFACIALMOCAP_EYE_BLINK_LEFT = 3008
+enum Output.IFACIALMOCAP_EYE_BLINK_RIGHT = 3009
+enum Output.IFACIALMOCAP_EYE_LOOK_DOWN_LEFT = 3010
+enum Output.IFACIALMOCAP_EYE_LOOK_DOWN_RIGHT = 3011
+enum Output.IFACIALMOCAP_EYE_LOOK_IN_LEFT = 3012
+enum Output.IFACIALMOCAP_EYE_LOOK_IN_RIGHT = 3013
+enum Output.IFACIALMOCAP_EYE_LOOK_OUT_LEFT = 3014
+enum Output.IFACIALMOCAP_EYE_LOOK_OUT_RIGHT = 3015
+enum Output.IFACIALMOCAP_EYE_LOOK_UP_LEFT = 3016
+enum Output.IFACIALMOCAP_EYE_LOOK_UP_RIGHT = 3017
+enum Output.IFACIALMOCAP_EYE_SQUINT_LEFT = 3018
+enum Output.IFACIALMOCAP_EYE_SQUINT_RIGHT = 3019
+enum Output.IFACIALMOCAP_EYE_WIDE_LEFT = 3020
+enum Output.IFACIALMOCAP_EYE_WIDE_RIGHT = 3021
+enum Output.IFACIALMOCAP_HEAD_POSITION_X = 3053
+enum Output.IFACIALMOCAP_HEAD_POSITION_Y = 3054
+enum Output.IFACIALMOCAP_HEAD_POSITION_Z = 3055
+enum Output.IFACIALMOCAP_HEAD_ROTATION = 3052
+enum Output.IFACIALMOCAP_JAW_FORWARD = 3022
+enum Output.IFACIALMOCAP_JAW_LEFT = 3023
+enum Output.IFACIALMOCAP_JAW_OPEN = 3024
+enum Output.IFACIALMOCAP_JAW_RIGHT = 3025
+enum Output.IFACIALMOCAP_LEFT_EYE_ROTATION = 3057
+enum Output.IFACIALMOCAP_MOUTH_CLOSE = 3026
+enum Output.IFACIALMOCAP_MOUTH_DIMPLE_LEFT = 3027
+enum Output.IFACIALMOCAP_MOUTH_DIMPLE_RIGHT = 3028
+enum Output.IFACIALMOCAP_MOUTH_FROWN_LEFT = 3029
+enum Output.IFACIALMOCAP_MOUTH_FROWN_RIGHT = 3030
+enum Output.IFACIALMOCAP_MOUTH_FUNNEL = 3031
+enum Output.IFACIALMOCAP_MOUTH_LEFT = 3032
+enum Output.IFACIALMOCAP_MOUTH_LOWER_DOWN_LEFT = 3033
+enum Output.IFACIALMOCAP_MOUTH_LOWER_DOWN_RIGHT = 3034
+enum Output.IFACIALMOCAP_MOUTH_PRESS_LEFT = 3035
+enum Output.IFACIALMOCAP_MOUTH_PRESS_RIGHT = 3036
+enum Output.IFACIALMOCAP_MOUTH_PUCKER = 3037
+enum Output.IFACIALMOCAP_MOUTH_RIGHT = 3038
+enum Output.IFACIALMOCAP_MOUTH_ROLL_LOWER = 3039
+enum Output.IFACIALMOCAP_MOUTH_ROLL_UPPER = 3040
+enum Output.IFACIALMOCAP_MOUTH_SHRUG_LOWER = 3041
+enum Output.IFACIALMOCAP_MOUTH_SHRUG_UPPER = 3042
+enum Output.IFACIALMOCAP_MOUTH_SMILE_LEFT = 3043
+enum Output.IFACIALMOCAP_MOUTH_SMILE_RIGHT = 3044
+enum Output.IFACIALMOCAP_MOUTH_STRETCH_LEFT = 3045
+enum Output.IFACIALMOCAP_MOUTH_STRETCH_RIGHT = 3046
+enum Output.IFACIALMOCAP_MOUTH_UPPER_UP_LEFT = 3047
+enum Output.IFACIALMOCAP_MOUTH_UPPER_UP_RIGHT = 3048
+enum Output.IFACIALMOCAP_NOSE_SNEER_LEFT = 3049
+enum Output.IFACIALMOCAP_NOSE_SNEER_RIGHT = 3050
+enum Output.IFACIALMOCAP_RIGHT_EYE_ROTATION = 3056
+enum Output.IFACIALMOCAP_TONGUE_OUT = 3051
+enum Output.LIVELINK_BROW_DOWN_LEFT = 6041
+enum Output.LIVELINK_BROW_DOWN_RIGHT = 6042
+enum Output.LIVELINK_BROW_INNER_UP = 6043
+enum Output.LIVELINK_BROW_OUTER_UP_LEFT = 6044
+enum Output.LIVELINK_BROW_OUTER_UP_RIGHT = 6045
+enum Output.LIVELINK_CHEEK_PUFF = 6046
+enum Output.LIVELINK_CHEEK_SQUINT_LEFT = 6047
+enum Output.LIVELINK_CHEEK_SQUINT_RIGHT = 6048
+enum Output.LIVELINK_EYE_BLINK_LEFT = 6000
+enum Output.LIVELINK_EYE_BLINK_RIGHT = 6007
+enum Output.LIVELINK_EYE_LOOK_DOWN_LEFT = 6001
+enum Output.LIVELINK_EYE_LOOK_DOWN_RIGHT = 6008
+enum Output.LIVELINK_EYE_LOOK_IN_LEFT = 6002
+enum Output.LIVELINK_EYE_LOOK_IN_RIGHT = 6009
+enum Output.LIVELINK_EYE_LOOK_OUT_LEFT = 6003
+enum Output.LIVELINK_EYE_LOOK_OUT_RIGHT = 6010
+enum Output.LIVELINK_EYE_LOOK_UP_LEFT = 6004
+enum Output.LIVELINK_EYE_LOOK_UP_RIGHT = 6011
+enum Output.LIVELINK_EYE_SQUINT_LEFT = 6005
+enum Output.LIVELINK_EYE_SQUINT_RIGHT = 6012
+enum Output.LIVELINK_EYE_WIDE_LEFT = 6006
+enum Output.LIVELINK_EYE_WIDE_RIGHT = 6013
+enum Output.LIVELINK_HEAD_PITCH = 6053
+enum Output.LIVELINK_HEAD_ROLL = 6054
+enum Output.LIVELINK_HEAD_YAW = 6052
+enum Output.LIVELINK_JAW_FORWARD = 6014
+enum Output.LIVELINK_JAW_LEFT = 6015
+enum Output.LIVELINK_JAW_OPEN = 6017
+enum Output.LIVELINK_JAW_RIGHT = 6016
+enum Output.LIVELINK_LEFT_EYE_PITCH = 6056
+enum Output.LIVELINK_LEFT_EYE_ROLL = 6057
+enum Output.LIVELINK_LEFT_EYE_YAW = 6055
+enum Output.LIVELINK_MOUTH_CLOSE = 6018
+enum Output.LIVELINK_MOUTH_DIMPLE_LEFT = 6027
+enum Output.LIVELINK_MOUTH_DIMPLE_RIGHT = 6028
+enum Output.LIVELINK_MOUTH_FROWN_LEFT = 6025
+enum Output.LIVELINK_MOUTH_FROWN_RIGHT = 6026
+enum Output.LIVELINK_MOUTH_FUNNEL = 6019
+enum Output.LIVELINK_MOUTH_LEFT = 6021
+enum Output.LIVELINK_MOUTH_LOWER_DOWN_LEFT = 6037
+enum Output.LIVELINK_MOUTH_LOWER_DOWN_RIGHT = 6038
+enum Output.LIVELINK_MOUTH_PRESS_LEFT = 6035
+enum Output.LIVELINK_MOUTH_PRESS_RIGHT = 6036
+enum Output.LIVELINK_MOUTH_PUCKER = 6020
+enum Output.LIVELINK_MOUTH_RIGHT = 6022
+enum Output.LIVELINK_MOUTH_ROLL_LOWER = 6031
+enum Output.LIVELINK_MOUTH_ROLL_UPPER = 6032
+enum Output.LIVELINK_MOUTH_SHRUG_LOWER = 6033
+enum Output.LIVELINK_MOUTH_SHRUG_UPPER = 6034
+enum Output.LIVELINK_MOUTH_SMILE_LEFT = 6023
+enum Output.LIVELINK_MOUTH_SMILE_RIGHT = 6024
+enum Output.LIVELINK_MOUTH_STRETCH_LEFT = 6029
+enum Output.LIVELINK_MOUTH_STRETCH_RIGHT = 6030
+enum Output.LIVELINK_MOUTH_UPPER_UP_LEFT = 6039
+enum Output.LIVELINK_MOUTH_UPPER_UP_RIGHT = 6040
+enum Output.LIVELINK_NOSE_SNEER_LEFT = 6049
+enum Output.LIVELINK_NOSE_SNEER_RIGHT = 6050
+enum Output.LIVELINK_RIGHT_EYE_PITCH = 6059
+enum Output.LIVELINK_RIGHT_EYE_ROLL = 6060
+enum Output.LIVELINK_RIGHT_EYE_YAW = 6058
+enum Output.LIVELINK_TONGUE_OUT = 6051
+enum Output.MEOWFACE_BROW_DOWN_LEFT = 4000
+enum Output.MEOWFACE_BROW_DOWN_RIGHT = 4001
+enum Output.MEOWFACE_BROW_INNER_UP = 4002
+enum Output.MEOWFACE_BROW_INNER_UP_LEFT = 4003
+enum Output.MEOWFACE_BROW_INNER_UP_RIGHT = 4004
+enum Output.MEOWFACE_BROW_OUTER_UP_LEFT = 4005
+enum Output.MEOWFACE_BROW_OUTER_UP_RIGHT = 4006
+enum Output.MEOWFACE_CHEEK_PUFF = 4007
+enum Output.MEOWFACE_EYE_BLINK_LEFT = 4008
+enum Output.MEOWFACE_EYE_BLINK_RIGHT = 4009
+enum Output.MEOWFACE_EYE_LOOK_DOWN_LEFT = 4010
+enum Output.MEOWFACE_EYE_LOOK_DOWN_RIGHT = 4011
+enum Output.MEOWFACE_EYE_LOOK_IN_LEFT = 4012
+enum Output.MEOWFACE_EYE_LOOK_IN_RIGHT = 4013
+enum Output.MEOWFACE_EYE_LOOK_OUT_LEFT = 4014
+enum Output.MEOWFACE_EYE_LOOK_OUT_RIGHT = 4015
+enum Output.MEOWFACE_EYE_LOOK_UP_LEFT = 4016
+enum Output.MEOWFACE_EYE_LOOK_UP_RIGHT = 4017
+enum Output.MEOWFACE_EYE_ROTATION_LEFT = 4056
+enum Output.MEOWFACE_EYE_ROTATION_RIGHT = 4057
+enum Output.MEOWFACE_EYE_SQUINT_LEFT = 4018
+enum Output.MEOWFACE_EYE_SQUINT_RIGHT = 4019
+enum Output.MEOWFACE_EYE_WIDE_LEFT = 4020
+enum Output.MEOWFACE_EYE_WIDE_RIGHT = 4021
+enum Output.MEOWFACE_HEAD_DOWN = 4022
+enum Output.MEOWFACE_HEAD_LEFT = 4023
+enum Output.MEOWFACE_HEAD_RIGHT = 4024
+enum Output.MEOWFACE_HEAD_ROLL_LEFT = 4025
+enum Output.MEOWFACE_HEAD_ROLL_RIGHT = 4026
+enum Output.MEOWFACE_HEAD_ROTATION = 4052
+enum Output.MEOWFACE_HEAD_UP = 4027
+enum Output.MEOWFACE_JAW_LEFT = 4028
+enum Output.MEOWFACE_JAW_OPEN = 4029
+enum Output.MEOWFACE_JAW_RIGHT = 4030
+enum Output.MEOWFACE_MOUTH_FROWN_LEFT = 4031
+enum Output.MEOWFACE_MOUTH_FROWN_RIGHT = 4032
+enum Output.MEOWFACE_MOUTH_FUNNEL = 4033
+enum Output.MEOWFACE_MOUTH_LEFT = 4034
+enum Output.MEOWFACE_MOUTH_LOWER_DOWN_LEFT = 4035
+enum Output.MEOWFACE_MOUTH_LOWER_DOWN_RIGHT = 4036
+enum Output.MEOWFACE_MOUTH_PUCKER = 4037
+enum Output.MEOWFACE_MOUTH_RIGHT = 4038
+enum Output.MEOWFACE_MOUTH_ROLL_LOWER = 4039
+enum Output.MEOWFACE_MOUTH_ROLL_UPPER = 4040
+enum Output.MEOWFACE_MOUTH_SHRUG_UPPER = 4041
+enum Output.MEOWFACE_MOUTH_SMILE_LEFT = 4042
+enum Output.MEOWFACE_MOUTH_SMILE_RIGHT = 4043
+enum Output.MEOWFACE_MOUTH_UPPER_UP_LEFT = 4044
+enum Output.MEOWFACE_MOUTH_UPPER_UP_RIGHT = 4045
+enum Output.MEOWFACE_NOSE_SNEER_LEFT = 4046
+enum Output.MEOWFACE_NOSE_SNEER_RIGHT = 4047
+enum Output.MEOWFACE_POSITION_X = 4049
+enum Output.MEOWFACE_POSITION_Y = 4050
+enum Output.MEOWFACE_POSITION_Z = 4051
+enum Output.MEOWFACE_TONGUE_OUT = 4048
+enum Output.MEOWFACE_V_NYAN_POS_X = 4053
+enum Output.MEOWFACE_V_NYAN_POS_Y = 4054
+enum Output.MEOWFACE_V_NYAN_POS_Z = 4055
+enum Output.VRC_BROWS_DOWN = 2125
+enum Output.VRC_BROWS_INNER_UP = 2121
+enum Output.VRC_BROWS_OUTER_UP = 2122
+enum Output.VRC_BROW_DOWN_LEFT = 2123
+enum Output.VRC_BROW_DOWN_RIGHT = 2124
+enum Output.VRC_BROW_INNER_UP_LEFT = 2166
+enum Output.VRC_BROW_INNER_UP_RIGHT = 2167
+enum Output.VRC_BROW_OUTER_UP_LEFT = 2168
+enum Output.VRC_BROW_OUTER_UP_RIGHT = 2169
+enum Output.VRC_CHEEKS_SQUINT = 2127
+enum Output.VRC_CHEEK_PUFF_LEFT = 2160
+enum Output.VRC_CHEEK_PUFF_RIGHT = 2159
+enum Output.VRC_CHEEK_SQUINT_LEFT = 2172
+enum Output.VRC_CHEEK_SQUINT_RIGHT = 2173
+enum Output.VRC_CHEEK_SUCK = 2009
+enum Output.VRC_COMBINED_EYE_LID = 2114
+enum Output.VRC_COMBINED_EYE_LID_EXPANDED = 2144
+enum Output.VRC_COMBINED_EYE_LID_EXPANDED_SQUEEZE = 2145
+enum Output.VRC_EYES_DILATION = 2186
+enum Output.VRC_EYES_PUPIL_DIAMETER = 2133
+enum Output.VRC_EYES_SQUEEZE = 2113
+enum Output.VRC_EYES_SQUEEZE_TOGGLE = 2151
+enum Output.VRC_EYES_SQUINT = 2126
+enum Output.VRC_EYES_WIDEN_TOGGLE = 2148
+enum Output.VRC_EYES_X = 2110
+enum Output.VRC_EYES_Y = 2111
+enum Output.VRC_EYE_LID_EXPANDED = 2117
+enum Output.VRC_EYE_LID_EXPANDED_SQUEEZE = 2120
+enum Output.VRC_EYE_SQUINT_LEFT = 2170
+enum Output.VRC_EYE_SQUINT_RIGHT = 2171
+enum Output.VRC_EYE_WIDEN = 2112
+enum Output.VRC_JAW_FORWARD = 2154
+enum Output.VRC_JAW_LEFT = 2153
+enum Output.VRC_JAW_OPEN = 2000
+enum Output.VRC_JAW_OPEN_APE = 2032
+enum Output.VRC_JAW_OPEN_FORWARD = 2037
+enum Output.VRC_JAW_OPEN_OVERLAY = 2038
+enum Output.VRC_JAW_OPEN_PUFF = 2033
+enum Output.VRC_JAW_OPEN_PUFF_LEFT = 2034
+enum Output.VRC_JAW_OPEN_PUFF_RIGHT = 2035
+enum Output.VRC_JAW_OPEN_SUCK = 2036
+enum Output.VRC_JAW_RIGHT = 2152
+enum Output.VRC_JAW_X = 2019
+enum Output.VRC_LEFT_EYE_LID = 2142
+enum Output.VRC_LEFT_EYE_LID_EXPANDED = 2115
+enum Output.VRC_LEFT_EYE_LID_EXPANDED_SQUEEZE = 2118
+enum Output.VRC_LEFT_EYE_SQUEEZE = 2140
+enum Output.VRC_LEFT_EYE_SQUEEZE_TOGGLE = 2149
+enum Output.VRC_LEFT_EYE_WIDEN = 2138
+enum Output.VRC_LEFT_EYE_WIDEN_TOGGLE = 2146
+enum Output.VRC_LEFT_EYE_X = 2134
+enum Output.VRC_LEFT_EYE_Y = 2135
+enum Output.VRC_MOUTH_APE_SHAPE = 2001
+enum Output.VRC_MOUTH_DIMPLE = 2128
+enum Output.VRC_MOUTH_DIMPLE_LEFT = 2174
+enum Output.VRC_MOUTH_DIMPLE_RIGHT = 2175
+enum Output.VRC_MOUTH_LOWER = 2021
+enum Output.VRC_MOUTH_LOWER_DOWN_APE = 2077
+enum Output.VRC_MOUTH_LOWER_DOWN_INSIDE = 2073
+enum Output.VRC_MOUTH_LOWER_DOWN_LEFT = 2012
+enum Output.VRC_MOUTH_LOWER_DOWN_LEFT_APE = 2062
+enum Output.VRC_MOUTH_LOWER_DOWN_LEFT_LOWER_INSIDE = 2060
+enum Output.VRC_MOUTH_LOWER_DOWN_LEFT_OVERLAY = 2064
+enum Output.VRC_MOUTH_LOWER_DOWN_LEFT_POUT = 2063
+enum Output.VRC_MOUTH_LOWER_DOWN_LEFT_PUFF_LEFT = 2061
+enum Output.VRC_MOUTH_LOWER_DOWN_LEFT_SUCK = 2065
+enum Output.VRC_MOUTH_LOWER_DOWN_LOWER_INSIDE = 2072
+enum Output.VRC_MOUTH_LOWER_DOWN_OVERLAY = 2079
+enum Output.VRC_MOUTH_LOWER_DOWN_POUT = 2078
+enum Output.VRC_MOUTH_LOWER_DOWN_PUFF = 2074
+enum Output.VRC_MOUTH_LOWER_DOWN_PUFF_LEFT = 2075
+enum Output.VRC_MOUTH_LOWER_DOWN_PUFF_RIGHT = 2076
+enum Output.VRC_MOUTH_LOWER_DOWN_RIGHT = 2013
+enum Output.VRC_MOUTH_LOWER_DOWN_RIGHT_APE = 2068
+enum Output.VRC_MOUTH_LOWER_DOWN_RIGHT_LOWER_INSIDE = 2066
+enum Output.VRC_MOUTH_LOWER_DOWN_RIGHT_OVERLAY = 2070
+enum Output.VRC_MOUTH_LOWER_DOWN_RIGHT_POUT = 2069
+enum Output.VRC_MOUTH_LOWER_DOWN_RIGHT_PUFF_RIGHT = 2067
+enum Output.VRC_MOUTH_LOWER_DOWN_RIGHT_SUCK = 2071
+enum Output.VRC_MOUTH_LOWER_DOWN_SUCK = 2080
+enum Output.VRC_MOUTH_LOWER_INSIDE = 2015
+enum Output.VRC_MOUTH_LOWER_INSIDE_OVERTURN = 2082
+enum Output.VRC_MOUTH_LOWER_LEFT = 2158
+enum Output.VRC_MOUTH_LOWER_OVERLAY = 2016
+enum Output.VRC_MOUTH_LOWER_OVERTURN = 2003
+enum Output.VRC_MOUTH_LOWER_RIGHT = 2157
+enum Output.VRC_MOUTH_POUT = 2004
+enum Output.VRC_MOUTH_PRESS = 2129
+enum Output.VRC_MOUTH_PRESS_LEFT = 2176
+enum Output.VRC_MOUTH_PRESS_RIGHT = 2177
+enum Output.VRC_MOUTH_RAISER_LOWER = 2184
+enum Output.VRC_MOUTH_RAISER_UPPER = 2185
+enum Output.VRC_MOUTH_SAD_LEFT = 2007
+enum Output.VRC_MOUTH_SAD_RIGHT = 2008
+enum Output.VRC_MOUTH_SMILE_LEFT = 2005
+enum Output.VRC_MOUTH_SMILE_RIGHT = 2006
+enum Output.VRC_MOUTH_STRETCH = 2130
+enum Output.VRC_MOUTH_STRETCH_LEFT = 2178
+enum Output.VRC_MOUTH_STRETCH_RIGHT = 2179
+enum Output.VRC_MOUTH_TIGHTENER = 2131
+enum Output.VRC_MOUTH_TIGHTENER_LEFT = 2180
+enum Output.VRC_MOUTH_TIGHTENER_RIGHT = 2181
+enum Output.VRC_MOUTH_UPPER = 2020
+enum Output.VRC_MOUTH_UPPER_INSIDE = 2014
+enum Output.VRC_MOUTH_UPPER_INSIDE_OVERTURN = 2081
+enum Output.VRC_MOUTH_UPPER_LEFT = 2156
+enum Output.VRC_MOUTH_UPPER_OVERTURN = 2002
+enum Output.VRC_MOUTH_UPPER_RIGHT = 2155
+enum Output.VRC_MOUTH_UPPER_UP_APE = 2056
+enum Output.VRC_MOUTH_UPPER_UP_INSIDE = 2052
+enum Output.VRC_MOUTH_UPPER_UP_LEFT = 2010
+enum Output.VRC_MOUTH_UPPER_UP_LEFT_APE = 2041
+enum Output.VRC_MOUTH_UPPER_UP_LEFT_OVERLAY = 2043
+enum Output.VRC_MOUTH_UPPER_UP_LEFT_POUT = 2042
+enum Output.VRC_MOUTH_UPPER_UP_LEFT_PUFF_LEFT = 2040
+enum Output.VRC_MOUTH_UPPER_UP_LEFT_SUCK = 2044
+enum Output.VRC_MOUTH_UPPER_UP_LEFT_UPPER_INSIDE = 2039
+enum Output.VRC_MOUTH_UPPER_UP_OVERLAY = 2058
+enum Output.VRC_MOUTH_UPPER_UP_POUT = 2057
+enum Output.VRC_MOUTH_UPPER_UP_PUFF = 2053
+enum Output.VRC_MOUTH_UPPER_UP_PUFF_LEFT = 2054
+enum Output.VRC_MOUTH_UPPER_UP_PUFF_RIGHT = 2055
+enum Output.VRC_MOUTH_UPPER_UP_RIGHT = 2011
+enum Output.VRC_MOUTH_UPPER_UP_RIGHT_APE = 2047
+enum Output.VRC_MOUTH_UPPER_UP_RIGHT_OVERLAY = 2049
+enum Output.VRC_MOUTH_UPPER_UP_RIGHT_POUT = 2048
+enum Output.VRC_MOUTH_UPPER_UP_RIGHT_PUFF_RIGHT = 2046
+enum Output.VRC_MOUTH_UPPER_UP_RIGHT_SUCK = 2050
+enum Output.VRC_MOUTH_UPPER_UP_RIGHT_UPPER_INSIDE = 2045
+enum Output.VRC_MOUTH_UPPER_UP_SUCK = 2059
+enum Output.VRC_MOUTH_UPPER_UP_UPPER_INSIDE = 2051
+enum Output.VRC_MOUTH_X = 2022
+enum Output.VRC_NATIVE_EYES_CLOSED_AMOUNT = 2900
+enum Output.VRC_NATIVE_FACE_BROW_INNER_UP_LEFT = 2423
+enum Output.VRC_NATIVE_FACE_BROW_INNER_UP_RIGHT = 2422
+enum Output.VRC_NATIVE_FACE_BROW_LOWERER_LEFT = 2421
+enum Output.VRC_NATIVE_FACE_BROW_LOWERER_RIGHT = 2420
+enum Output.VRC_NATIVE_FACE_BROW_OUTER_UP_LEFT = 2425
+enum Output.VRC_NATIVE_FACE_BROW_OUTER_UP_RIGHT = 2424
+enum Output.VRC_NATIVE_FACE_BROW_PINCH_LEFT = 2419
+enum Output.VRC_NATIVE_FACE_BROW_PINCH_RIGHT = 2418
+enum Output.VRC_NATIVE_FACE_CHEEK_PUFF_LEFT = 2433
+enum Output.VRC_NATIVE_FACE_CHEEK_PUFF_RIGHT = 2432
+enum Output.VRC_NATIVE_FACE_CHEEK_SQUINT_LEFT = 2431
+enum Output.VRC_NATIVE_FACE_CHEEK_SQUINT_RIGHT = 2430
+enum Output.VRC_NATIVE_FACE_CHEEK_SUCK_LEFT = 2435
+enum Output.VRC_NATIVE_FACE_CHEEK_SUCK_RIGHT = 2434
+enum Output.VRC_NATIVE_FACE_EYE_CLOSED_LEFT = 2409
+enum Output.VRC_NATIVE_FACE_EYE_CLOSED_RIGHT = 2408
+enum Output.VRC_NATIVE_FACE_EYE_CONSTRICT_LEFT = 2413
+enum Output.VRC_NATIVE_FACE_EYE_CONSTRICT_RIGHT = 2412
+enum Output.VRC_NATIVE_FACE_EYE_DILATION_LEFT = 2411
+enum Output.VRC_NATIVE_FACE_EYE_DILATION_RIGHT = 2410
+enum Output.VRC_NATIVE_FACE_EYE_LOOK_DOWN_LEFT = 2407
+enum Output.VRC_NATIVE_FACE_EYE_LOOK_DOWN_RIGHT = 2403
+enum Output.VRC_NATIVE_FACE_EYE_LOOK_IN_LEFT = 2405
+enum Output.VRC_NATIVE_FACE_EYE_LOOK_IN_RIGHT = 2401
+enum Output.VRC_NATIVE_FACE_EYE_LOOK_OUT_LEFT = 2404
+enum Output.VRC_NATIVE_FACE_EYE_LOOK_OUT_RIGHT = 2400
+enum Output.VRC_NATIVE_FACE_EYE_LOOK_UP_LEFT = 2406
+enum Output.VRC_NATIVE_FACE_EYE_LOOK_UP_RIGHT = 2402
+enum Output.VRC_NATIVE_FACE_EYE_SQUINT_LEFT = 2415
+enum Output.VRC_NATIVE_FACE_EYE_SQUINT_RIGHT = 2414
+enum Output.VRC_NATIVE_FACE_EYE_WIDE_LEFT = 2417
+enum Output.VRC_NATIVE_FACE_EYE_WIDE_RIGHT = 2416
+enum Output.VRC_NATIVE_FACE_JAW_BACKWARD = 2440
+enum Output.VRC_NATIVE_FACE_JAW_CLENCH = 2441
+enum Output.VRC_NATIVE_FACE_JAW_FORWARD = 2439
+enum Output.VRC_NATIVE_FACE_JAW_LEFT = 2438
+enum Output.VRC_NATIVE_FACE_JAW_MANDIBLE_RAISE = 2442
+enum Output.VRC_NATIVE_FACE_JAW_OPEN = 2436
+enum Output.VRC_NATIVE_FACE_JAW_RIGHT = 2437
+enum Output.VRC_NATIVE_FACE_LIP_FUNNEL_LOWER_LEFT = 2453
+enum Output.VRC_NATIVE_FACE_LIP_FUNNEL_LOWER_RIGHT = 2452
+enum Output.VRC_NATIVE_FACE_LIP_FUNNEL_UPPER_LEFT = 2451
+enum Output.VRC_NATIVE_FACE_LIP_FUNNEL_UPPER_RIGHT = 2450
+enum Output.VRC_NATIVE_FACE_LIP_PUCKER_LOWER_LEFT = 2457
+enum Output.VRC_NATIVE_FACE_LIP_PUCKER_LOWER_RIGHT = 2456
+enum Output.VRC_NATIVE_FACE_LIP_PUCKER_UPPER_LEFT = 2455
+enum Output.VRC_NATIVE_FACE_LIP_PUCKER_UPPER_RIGHT = 2454
+enum Output.VRC_NATIVE_FACE_LIP_SUCK_CORNER_LEFT = 2449
+enum Output.VRC_NATIVE_FACE_LIP_SUCK_CORNER_RIGHT = 2448
+enum Output.VRC_NATIVE_FACE_LIP_SUCK_LOWER_LEFT = 2447
+enum Output.VRC_NATIVE_FACE_LIP_SUCK_LOWER_RIGHT = 2446
+enum Output.VRC_NATIVE_FACE_LIP_SUCK_UPPER_LEFT = 2445
+enum Output.VRC_NATIVE_FACE_LIP_SUCK_UPPER_RIGHT = 2444
+enum Output.VRC_NATIVE_FACE_MOUTH_CLOSED = 2443
+enum Output.VRC_NATIVE_FACE_MOUTH_CORNER_PULL_LEFT = 2471
+enum Output.VRC_NATIVE_FACE_MOUTH_CORNER_PULL_RIGHT = 2470
+enum Output.VRC_NATIVE_FACE_MOUTH_CORNER_SLANT_LEFT = 2473
+enum Output.VRC_NATIVE_FACE_MOUTH_CORNER_SLANT_RIGHT = 2472
+enum Output.VRC_NATIVE_FACE_MOUTH_DIMPLE_LEFT = 2479
+enum Output.VRC_NATIVE_FACE_MOUTH_DIMPLE_RIGHT = 2478
+enum Output.VRC_NATIVE_FACE_MOUTH_FROWN_LEFT = 2475
+enum Output.VRC_NATIVE_FACE_MOUTH_FROWN_RIGHT = 2474
+enum Output.VRC_NATIVE_FACE_MOUTH_LOWER_DOWN_LEFT = 2465
+enum Output.VRC_NATIVE_FACE_MOUTH_LOWER_DOWN_RIGHT = 2464
+enum Output.VRC_NATIVE_FACE_MOUTH_LOWER_LEFT = 2469
+enum Output.VRC_NATIVE_FACE_MOUTH_LOWER_RIGHT = 2468
+enum Output.VRC_NATIVE_FACE_MOUTH_PRESS_LEFT = 2483
+enum Output.VRC_NATIVE_FACE_MOUTH_PRESS_RIGHT = 2482
+enum Output.VRC_NATIVE_FACE_MOUTH_RAISER_LOWER = 2481
+enum Output.VRC_NATIVE_FACE_MOUTH_RAISER_UPPER = 2480
+enum Output.VRC_NATIVE_FACE_MOUTH_STRETCH_LEFT = 2477
+enum Output.VRC_NATIVE_FACE_MOUTH_STRETCH_RIGHT = 2476
+enum Output.VRC_NATIVE_FACE_MOUTH_TIGHTENER_LEFT = 2485
+enum Output.VRC_NATIVE_FACE_MOUTH_TIGHTENER_RIGHT = 2484
+enum Output.VRC_NATIVE_FACE_MOUTH_UPPER_DEEPEN_LEFT = 2461
+enum Output.VRC_NATIVE_FACE_MOUTH_UPPER_DEEPEN_RIGHT = 2460
+enum Output.VRC_NATIVE_FACE_MOUTH_UPPER_LEFT = 2467
+enum Output.VRC_NATIVE_FACE_MOUTH_UPPER_RIGHT = 2466
+enum Output.VRC_NATIVE_FACE_MOUTH_UPPER_UP_LEFT = 2459
+enum Output.VRC_NATIVE_FACE_MOUTH_UPPER_UP_RIGHT = 2458
+enum Output.VRC_NATIVE_FACE_NASAL_CONSTRICT_LEFT = 2429
+enum Output.VRC_NATIVE_FACE_NASAL_CONSTRICT_RIGHT = 2428
+enum Output.VRC_NATIVE_FACE_NASAL_DILATION_LEFT = 2427
+enum Output.VRC_NATIVE_FACE_NASAL_DILATION_RIGHT = 2426
+enum Output.VRC_NATIVE_FACE_NECK_FLEX_LEFT = 2501
+enum Output.VRC_NATIVE_FACE_NECK_FLEX_RIGHT = 2500
+enum Output.VRC_NATIVE_FACE_NOSE_SNEER_LEFT = 2463
+enum Output.VRC_NATIVE_FACE_NOSE_SNEER_RIGHT = 2462
+enum Output.VRC_NATIVE_FACE_SOFT_PALATE_CLOSE = 2498
+enum Output.VRC_NATIVE_FACE_THROAT_SWALLOW = 2499
+enum Output.VRC_NATIVE_FACE_TONGUE_BEND_DOWN = 2492
+enum Output.VRC_NATIVE_FACE_TONGUE_CURL_UP = 2493
+enum Output.VRC_NATIVE_FACE_TONGUE_DOWN = 2488
+enum Output.VRC_NATIVE_FACE_TONGUE_FLAT = 2495
+enum Output.VRC_NATIVE_FACE_TONGUE_LEFT = 2490
+enum Output.VRC_NATIVE_FACE_TONGUE_OUT = 2486
+enum Output.VRC_NATIVE_FACE_TONGUE_RIGHT = 2489
+enum Output.VRC_NATIVE_FACE_TONGUE_ROLL = 2491
+enum Output.VRC_NATIVE_FACE_TONGUE_SQUISH = 2494
+enum Output.VRC_NATIVE_FACE_TONGUE_TWIST_LEFT = 2497
+enum Output.VRC_NATIVE_FACE_TONGUE_TWIST_RIGHT = 2496
+enum Output.VRC_NATIVE_FACE_TONGUE_UP = 2487
+enum Output.VRC_NATIVE_LEFT_RIGHT_PITCH_YAW = 2901
+enum Output.VRC_NOSE_SNEER = 2132
+enum Output.VRC_NOSE_SNEER_LEFT = 2182
+enum Output.VRC_NOSE_SNEER_RIGHT = 2183
+enum Output.VRC_PUFF_LEFT_LOWER_OVERTURN = 2102
+enum Output.VRC_PUFF_LEFT_OVERTURN = 2103
+enum Output.VRC_PUFF_LEFT_UPPER_OVERTURN = 2101
+enum Output.VRC_PUFF_LOWER_OVERTURN = 2108
+enum Output.VRC_PUFF_OVERTURN = 2109
+enum Output.VRC_PUFF_RIGHT_LOWER_OVERTURN = 2105
+enum Output.VRC_PUFF_RIGHT_OVERTURN = 2106
+enum Output.VRC_PUFF_RIGHT_UPPER_OVERTURN = 2104
+enum Output.VRC_PUFF_SUCK = 2031
+enum Output.VRC_PUFF_SUCK_LEFT = 2029
+enum Output.VRC_PUFF_SUCK_RIGHT = 2030
+enum Output.VRC_PUFF_UPPER_OVERTURN = 2107
+enum Output.VRC_RIGHT_EYE_LID = 2143
+enum Output.VRC_RIGHT_EYE_LID_EXPANDED = 2116
+enum Output.VRC_RIGHT_EYE_LID_EXPANDED_SQUEEZE = 2119
+enum Output.VRC_RIGHT_EYE_SQUEEZE = 2141
+enum Output.VRC_RIGHT_EYE_SQUEEZE_TOGGLE = 2150
+enum Output.VRC_RIGHT_EYE_WIDEN = 2139
+enum Output.VRC_RIGHT_EYE_WIDEN_TOGGLE = 2147
+enum Output.VRC_RIGHT_EYE_X = 2136
+enum Output.VRC_RIGHT_EYE_Y = 2137
+enum Output.VRC_SMILE_APE = 2098
+enum Output.VRC_SMILE_LEFT_APE = 2086
+enum Output.VRC_SMILE_LEFT_LOWER_OVERTURN = 2084
+enum Output.VRC_SMILE_LEFT_OVERLAY = 2087
+enum Output.VRC_SMILE_LEFT_OVERTURN = 2085
+enum Output.VRC_SMILE_LEFT_POUT = 2088
+enum Output.VRC_SMILE_LEFT_UPPER_OVERTURN = 2083
+enum Output.VRC_SMILE_LOWER_OVERTURN = 2096
+enum Output.VRC_SMILE_OVERLAY = 2099
+enum Output.VRC_SMILE_OVERTURN = 2097
+enum Output.VRC_SMILE_POUT = 2100
+enum Output.VRC_SMILE_RIGHT_APE = 2092
+enum Output.VRC_SMILE_RIGHT_LOWER_OVERTURN = 2090
+enum Output.VRC_SMILE_RIGHT_OVERLAY = 2093
+enum Output.VRC_SMILE_RIGHT_OVERTURN = 2091
+enum Output.VRC_SMILE_RIGHT_POUT = 2094
+enum Output.VRC_SMILE_RIGHT_UPPER_OVERTURN = 2089
+enum Output.VRC_SMILE_SAD = 2025
+enum Output.VRC_SMILE_SAD_LEFT = 2023
+enum Output.VRC_SMILE_SAD_RIGHT = 2024
+enum Output.VRC_SMILE_UPPER_OVERTURN = 2095
+enum Output.VRC_TONGUE_DOWN = 2162
+enum Output.VRC_TONGUE_LEFT = 2163
+enum Output.VRC_TONGUE_LONG_STEP1 = 2017
+enum Output.VRC_TONGUE_LONG_STEP2 = 2018
+enum Output.VRC_TONGUE_RIGHT = 2164
+enum Output.VRC_TONGUE_ROLL = 2165
+enum Output.VRC_TONGUE_STEPS = 2028
+enum Output.VRC_TONGUE_UP = 2161
+enum Output.VRC_TONGUE_X = 2026
+enum Output.VRC_TONGUE_Y = 2027
+enum Output.VRC_V2_BROW_DOWN = 1118
+enum Output.VRC_V2_BROW_DOWN_LEFT = 1090
+enum Output.VRC_V2_BROW_DOWN_RIGHT = 1091
+enum Output.VRC_V2_BROW_EXPRESSION = 1123
+enum Output.VRC_V2_BROW_EXPRESSION_LEFT = 1121
+enum Output.VRC_V2_BROW_EXPRESSION_RIGHT = 1122
+enum Output.VRC_V2_BROW_INNER_UP = 1119
+enum Output.VRC_V2_BROW_INNER_UP_LEFT = 1009
+enum Output.VRC_V2_BROW_INNER_UP_RIGHT = 1008
+enum Output.VRC_V2_BROW_LOWERER_LEFT = 1007
+enum Output.VRC_V2_BROW_LOWERER_RIGHT = 1006
+enum Output.VRC_V2_BROW_OUTER_UP = 1120
+enum Output.VRC_V2_BROW_OUTER_UP_LEFT = 1011
+enum Output.VRC_V2_BROW_OUTER_UP_RIGHT = 1010
+enum Output.VRC_V2_BROW_PINCH_LEFT = 1005
+enum Output.VRC_V2_BROW_PINCH_RIGHT = 1004
+enum Output.VRC_V2_BROW_UP = 1117
+enum Output.VRC_V2_BROW_UP_LEFT = 1088
+enum Output.VRC_V2_BROW_UP_RIGHT = 1089
+enum Output.VRC_V2_CHEEK_PUFF_LEFT = 1019
+enum Output.VRC_V2_CHEEK_PUFF_RIGHT = 1018
+enum Output.VRC_V2_CHEEK_PUFF_SUCK = 1129
+enum Output.VRC_V2_CHEEK_PUFF_SUCK_LEFT = 1127
+enum Output.VRC_V2_CHEEK_PUFF_SUCK_RIGHT = 1128
+enum Output.VRC_V2_CHEEK_SQUINT = 1126
+enum Output.VRC_V2_CHEEK_SQUINT_LEFT = 1017
+enum Output.VRC_V2_CHEEK_SQUINT_RIGHT = 1016
+enum Output.VRC_V2_CHEEK_SUCK = 1130
+enum Output.VRC_V2_CHEEK_SUCK_LEFT = 1021
+enum Output.VRC_V2_CHEEK_SUCK_RIGHT = 1020
+enum Output.VRC_V2_EYES_SQUINT = 1113
+enum Output.VRC_V2_EYE_CLOSED = 1107
+enum Output.VRC_V2_EYE_CLOSED_LEFT = 1105
+enum Output.VRC_V2_EYE_CLOSED_RIGHT = 1106
+enum Output.VRC_V2_EYE_LEFT_X = 1098
+enum Output.VRC_V2_EYE_LEFT_Y = 1099
+enum Output.VRC_V2_EYE_LID = 1111
+enum Output.VRC_V2_EYE_LID_LEFT = 1109
+enum Output.VRC_V2_EYE_LID_RIGHT = 1110
+enum Output.VRC_V2_EYE_OPEN = 1104
+enum Output.VRC_V2_EYE_OPEN_LEFT = 1102
+enum Output.VRC_V2_EYE_OPEN_RIGHT = 1103
+enum Output.VRC_V2_EYE_RIGHT_X = 1100
+enum Output.VRC_V2_EYE_RIGHT_Y = 1101
+enum Output.VRC_V2_EYE_SQUINT = 1112
+enum Output.VRC_V2_EYE_SQUINT_LEFT = 1001
+enum Output.VRC_V2_EYE_SQUINT_RIGHT = 1000
+enum Output.VRC_V2_EYE_WIDE = 1108
+enum Output.VRC_V2_EYE_WIDE_LEFT = 1003
+enum Output.VRC_V2_EYE_WIDE_RIGHT = 1002
+enum Output.VRC_V2_EYE_X = 1096
+enum Output.VRC_V2_EYE_Y = 1097
+enum Output.VRC_V2_HEAD_PITCH = 1176
+enum Output.VRC_V2_HEAD_POS_X = 1178
+enum Output.VRC_V2_HEAD_POS_Y = 1179
+enum Output.VRC_V2_HEAD_POS_Z = 1180
+enum Output.VRC_V2_HEAD_ROLL = 1177
+enum Output.VRC_V2_HEAD_YAW = 1175
+enum Output.VRC_V2_JAW_BACKWARD = 1026
+enum Output.VRC_V2_JAW_CLENCH = 1027
+enum Output.VRC_V2_JAW_FORWARD = 1025
+enum Output.VRC_V2_JAW_LEFT = 1024
+enum Output.VRC_V2_JAW_MANDIBLE_RAISE = 1028
+enum Output.VRC_V2_JAW_OPEN = 1022
+enum Output.VRC_V2_JAW_RIGHT = 1023
+enum Output.VRC_V2_JAW_X = 1124
+enum Output.VRC_V2_JAW_Z = 1125
+enum Output.VRC_V2_LIP_FUNNEL = 1136
+enum Output.VRC_V2_LIP_FUNNEL_LOWER = 1135
+enum Output.VRC_V2_LIP_FUNNEL_LOWER_LEFT = 1039
+enum Output.VRC_V2_LIP_FUNNEL_LOWER_RIGHT = 1038
+enum Output.VRC_V2_LIP_FUNNEL_UPPER = 1134
+enum Output.VRC_V2_LIP_FUNNEL_UPPER_LEFT = 1037
+enum Output.VRC_V2_LIP_FUNNEL_UPPER_RIGHT = 1036
+enum Output.VRC_V2_LIP_PUCKER = 1141
+enum Output.VRC_V2_LIP_PUCKER_LEFT = 1139
+enum Output.VRC_V2_LIP_PUCKER_LOWER = 1138
+enum Output.VRC_V2_LIP_PUCKER_LOWER_LEFT = 1043
+enum Output.VRC_V2_LIP_PUCKER_LOWER_RIGHT = 1042
+enum Output.VRC_V2_LIP_PUCKER_RIGHT = 1140
+enum Output.VRC_V2_LIP_PUCKER_UPPER = 1137
+enum Output.VRC_V2_LIP_PUCKER_UPPER_LEFT = 1041
+enum Output.VRC_V2_LIP_PUCKER_UPPER_RIGHT = 1040
+enum Output.VRC_V2_LIP_SUCK = 1133
+enum Output.VRC_V2_LIP_SUCK_CORNER_LEFT = 1035
+enum Output.VRC_V2_LIP_SUCK_CORNER_RIGHT = 1034
+enum Output.VRC_V2_LIP_SUCK_FUNNEL_LOWER = 1145
+enum Output.VRC_V2_LIP_SUCK_FUNNEL_LOWER_LEFT = 1146
+enum Output.VRC_V2_LIP_SUCK_FUNNEL_LOWER_RIGHT = 1147
+enum Output.VRC_V2_LIP_SUCK_FUNNEL_UPPER = 1142
+enum Output.VRC_V2_LIP_SUCK_FUNNEL_UPPER_LEFT = 1143
+enum Output.VRC_V2_LIP_SUCK_FUNNEL_UPPER_RIGHT = 1144
+enum Output.VRC_V2_LIP_SUCK_LOWER = 1132
+enum Output.VRC_V2_LIP_SUCK_LOWER_LEFT = 1033
+enum Output.VRC_V2_LIP_SUCK_LOWER_RIGHT = 1032
+enum Output.VRC_V2_LIP_SUCK_UPPER = 1131
+enum Output.VRC_V2_LIP_SUCK_UPPER_LEFT = 1031
+enum Output.VRC_V2_LIP_SUCK_UPPER_RIGHT = 1030
+enum Output.VRC_V2_MOUTH_CLOSED = 1029
+enum Output.VRC_V2_MOUTH_CORNER_PULL_LEFT = 1057
+enum Output.VRC_V2_MOUTH_CORNER_PULL_RIGHT = 1056
+enum Output.VRC_V2_MOUTH_CORNER_SLANT_LEFT = 1059
+enum Output.VRC_V2_MOUTH_CORNER_SLANT_RIGHT = 1058
+enum Output.VRC_V2_MOUTH_CORNER_Y = 1164
+enum Output.VRC_V2_MOUTH_CORNER_Y_LEFT = 1162
+enum Output.VRC_V2_MOUTH_CORNER_Y_RIGHT = 1163
+enum Output.VRC_V2_MOUTH_DIMPLE = 1157
+enum Output.VRC_V2_MOUTH_DIMPLE_LEFT = 1065
+enum Output.VRC_V2_MOUTH_DIMPLE_RIGHT = 1064
+enum Output.VRC_V2_MOUTH_FROWN_LEFT = 1061
+enum Output.VRC_V2_MOUTH_FROWN_RIGHT = 1060
+enum Output.VRC_V2_MOUTH_LOWER_DOWN = 1152
+enum Output.VRC_V2_MOUTH_LOWER_DOWN_LEFT = 1051
+enum Output.VRC_V2_MOUTH_LOWER_DOWN_RIGHT = 1050
+enum Output.VRC_V2_MOUTH_LOWER_LEFT = 1055
+enum Output.VRC_V2_MOUTH_LOWER_RIGHT = 1054
+enum Output.VRC_V2_MOUTH_LOWER_X = 1149
+enum Output.VRC_V2_MOUTH_OPEN = 1153
+enum Output.VRC_V2_MOUTH_PRESS = 1156
+enum Output.VRC_V2_MOUTH_PRESS_LEFT = 1069
+enum Output.VRC_V2_MOUTH_PRESS_RIGHT = 1068
+enum Output.VRC_V2_MOUTH_RAISER_LOWER = 1067
+enum Output.VRC_V2_MOUTH_RAISER_UPPER = 1066
+enum Output.VRC_V2_MOUTH_SAD_LEFT = 1094
+enum Output.VRC_V2_MOUTH_SAD_RIGHT = 1095
+enum Output.VRC_V2_MOUTH_SMILE_LEFT = 1092
+enum Output.VRC_V2_MOUTH_SMILE_RIGHT = 1093
+enum Output.VRC_V2_MOUTH_STRETCH = 1154
+enum Output.VRC_V2_MOUTH_STRETCH_LEFT = 1063
+enum Output.VRC_V2_MOUTH_STRETCH_RIGHT = 1062
+enum Output.VRC_V2_MOUTH_TIGHTENER = 1155
+enum Output.VRC_V2_MOUTH_TIGHTENER_LEFT = 1071
+enum Output.VRC_V2_MOUTH_TIGHTENER_RIGHT = 1070
+enum Output.VRC_V2_MOUTH_TIGHTENER_STRETCH = 1159
+enum Output.VRC_V2_MOUTH_TIGHTENER_STRETCH_LEFT = 1160
+enum Output.VRC_V2_MOUTH_TIGHTENER_STRETCH_RIGHT = 1161
+enum Output.VRC_V2_MOUTH_UPPER_DEEPEN_LEFT = 1047
+enum Output.VRC_V2_MOUTH_UPPER_DEEPEN_RIGHT = 1046
+enum Output.VRC_V2_MOUTH_UPPER_LEFT = 1053
+enum Output.VRC_V2_MOUTH_UPPER_RIGHT = 1052
+enum Output.VRC_V2_MOUTH_UPPER_UP = 1151
+enum Output.VRC_V2_MOUTH_UPPER_UP_LEFT = 1045
+enum Output.VRC_V2_MOUTH_UPPER_UP_RIGHT = 1044
+enum Output.VRC_V2_MOUTH_UPPER_X = 1148
+enum Output.VRC_V2_MOUTH_X = 1150
+enum Output.VRC_V2_NASAL_CONSTRICT_LEFT = 1015
+enum Output.VRC_V2_NASAL_CONSTRICT_RIGHT = 1014
+enum Output.VRC_V2_NASAL_DILATION_LEFT = 1013
+enum Output.VRC_V2_NASAL_DILATION_RIGHT = 1012
+enum Output.VRC_V2_NECK_FLEX_LEFT = 1087
+enum Output.VRC_V2_NECK_FLEX_RIGHT = 1086
+enum Output.VRC_V2_NOSE_SNEER = 1158
+enum Output.VRC_V2_NOSE_SNEER_LEFT = 1049
+enum Output.VRC_V2_NOSE_SNEER_RIGHT = 1048
+enum Output.VRC_V2_PUPIL_DIAMETER = 1116
+enum Output.VRC_V2_PUPIL_DIAMETER_LEFT = 1114
+enum Output.VRC_V2_PUPIL_DIAMETER_RIGHT = 1115
+enum Output.VRC_V2_PUPIL_DILATION = 1181
+enum Output.VRC_V2_SMILE_FROWN = 1167
+enum Output.VRC_V2_SMILE_FROWN_LEFT = 1165
+enum Output.VRC_V2_SMILE_FROWN_RIGHT = 1166
+enum Output.VRC_V2_SMILE_SAD = 1170
+enum Output.VRC_V2_SMILE_SAD_LEFT = 1168
+enum Output.VRC_V2_SMILE_SAD_RIGHT = 1169
+enum Output.VRC_V2_SOFT_PALATE_CLOSE = 1084
+enum Output.VRC_V2_THROAT_SWALLOW = 1085
+enum Output.VRC_V2_TONGUE_ARCH_Y = 1173
+enum Output.VRC_V2_TONGUE_BEND_DOWN = 1078
+enum Output.VRC_V2_TONGUE_CURL_UP = 1079
+enum Output.VRC_V2_TONGUE_DOWN = 1074
+enum Output.VRC_V2_TONGUE_FLAT = 1081
+enum Output.VRC_V2_TONGUE_LEFT = 1076
+enum Output.VRC_V2_TONGUE_OUT = 1072
+enum Output.VRC_V2_TONGUE_RIGHT = 1075
+enum Output.VRC_V2_TONGUE_ROLL = 1077
+enum Output.VRC_V2_TONGUE_SHAPE = 1174
+enum Output.VRC_V2_TONGUE_SQUISH = 1080
+enum Output.VRC_V2_TONGUE_TWIST_LEFT = 1083
+enum Output.VRC_V2_TONGUE_TWIST_RIGHT = 1082
+enum Output.VRC_V2_TONGUE_UP = 1073
+enum Output.VRC_V2_TONGUE_X = 1171
+enum Output.VRC_V2_TONGUE_Y = 1172
+enum OutputPart.LOWER = 2
+enum OutputPart.UPPER = 1
+enum OutputPart.WHOLE = 0
+enum Parameter.BROW_INNER_UP_LEFT = 9
+enum Parameter.BROW_INNER_UP_RIGHT = 8
+enum Parameter.BROW_LOWERER_LEFT = 7
+enum Parameter.BROW_LOWERER_RIGHT = 6
+enum Parameter.BROW_OUTER_UP_LEFT = 11
+enum Parameter.BROW_OUTER_UP_RIGHT = 10
+enum Parameter.BROW_PINCH_LEFT = 5
+enum Parameter.BROW_PINCH_RIGHT = 4
+enum Parameter.CHEEK_PUFF_LEFT = 19
+enum Parameter.CHEEK_PUFF_RIGHT = 18
+enum Parameter.CHEEK_SQUINT_LEFT = 17
+enum Parameter.CHEEK_SQUINT_RIGHT = 16
+enum Parameter.CHEEK_SUCK_LEFT = 21
+enum Parameter.CHEEK_SUCK_RIGHT = 20
+enum Parameter.EYE_CLOSED_LEFT = 89
+enum Parameter.EYE_CLOSED_RIGHT = 88
+enum Parameter.EYE_LOOK_DOWN_LEFT = 95
+enum Parameter.EYE_LOOK_DOWN_RIGHT = 91
+enum Parameter.EYE_LOOK_IN_LEFT = 96
+enum Parameter.EYE_LOOK_IN_RIGHT = 92
+enum Parameter.EYE_LOOK_OUT_LEFT = 97
+enum Parameter.EYE_LOOK_OUT_RIGHT = 93
+enum Parameter.EYE_LOOK_UP_LEFT = 94
+enum Parameter.EYE_LOOK_UP_RIGHT = 90
+enum Parameter.EYE_ROTATION_LEFT = 105
+enum Parameter.EYE_ROTATION_RIGHT = 104
+enum Parameter.EYE_SQUINT_LEFT = 1
+enum Parameter.EYE_SQUINT_RIGHT = 0
+enum Parameter.EYE_WIDE_LEFT = 3
+enum Parameter.EYE_WIDE_RIGHT = 2
+enum Parameter.HEAD_POSITION_X = 100
+enum Parameter.HEAD_POSITION_Y = 101
+enum Parameter.HEAD_POSITION_Z = 102
+enum Parameter.HEAD_ROTATION = 103
+enum Parameter.JAW_BACKWARD = 26
+enum Parameter.JAW_CLENCH = 27
+enum Parameter.JAW_FORWARD = 25
+enum Parameter.JAW_LEFT = 24
+enum Parameter.JAW_MANDIBLE_RAISE = 28
+enum Parameter.JAW_OPEN = 22
+enum Parameter.JAW_RIGHT = 23
+enum Parameter.LIP_FUNNEL_LOWER_LEFT = 39
+enum Parameter.LIP_FUNNEL_LOWER_RIGHT = 38
+enum Parameter.LIP_FUNNEL_UPPER_LEFT = 37
+enum Parameter.LIP_FUNNEL_UPPER_RIGHT = 36
+enum Parameter.LIP_PUCKER_LOWER_LEFT = 43
+enum Parameter.LIP_PUCKER_LOWER_RIGHT = 42
+enum Parameter.LIP_PUCKER_UPPER_LEFT = 41
+enum Parameter.LIP_PUCKER_UPPER_RIGHT = 40
+enum Parameter.LIP_SUCK_CORNER_LEFT = 35
+enum Parameter.LIP_SUCK_CORNER_RIGHT = 34
+enum Parameter.LIP_SUCK_LOWER_LEFT = 33
+enum Parameter.LIP_SUCK_LOWER_RIGHT = 32
+enum Parameter.LIP_SUCK_UPPER_LEFT = 31
+enum Parameter.LIP_SUCK_UPPER_RIGHT = 30
+enum Parameter.MOUTH_CLOSED = 29
+enum Parameter.MOUTH_CORNER_PULL_LEFT = 57
+enum Parameter.MOUTH_CORNER_PULL_RIGHT = 56
+enum Parameter.MOUTH_CORNER_SLANT_LEFT = 59
+enum Parameter.MOUTH_CORNER_SLANT_RIGHT = 58
+enum Parameter.MOUTH_DIMPLE_LEFT = 65
+enum Parameter.MOUTH_DIMPLE_RIGHT = 64
+enum Parameter.MOUTH_FROWN_LEFT = 61
+enum Parameter.MOUTH_FROWN_RIGHT = 60
+enum Parameter.MOUTH_LOWER_DOWN_LEFT = 51
+enum Parameter.MOUTH_LOWER_DOWN_RIGHT = 50
+enum Parameter.MOUTH_LOWER_LEFT = 55
+enum Parameter.MOUTH_LOWER_RIGHT = 54
+enum Parameter.MOUTH_PRESS_LEFT = 69
+enum Parameter.MOUTH_PRESS_RIGHT = 68
+enum Parameter.MOUTH_RAISER_LOWER = 67
+enum Parameter.MOUTH_RAISER_UPPER = 66
+enum Parameter.MOUTH_STRETCH_LEFT = 63
+enum Parameter.MOUTH_STRETCH_RIGHT = 62
+enum Parameter.MOUTH_TIGHTENER_LEFT = 71
+enum Parameter.MOUTH_TIGHTENER_RIGHT = 70
+enum Parameter.MOUTH_UPPER_DEEPEN_LEFT = 47
+enum Parameter.MOUTH_UPPER_DEEPEN_RIGHT = 46
+enum Parameter.MOUTH_UPPER_LEFT = 53
+enum Parameter.MOUTH_UPPER_RIGHT = 52
+enum Parameter.MOUTH_UPPER_UP_LEFT = 45
+enum Parameter.MOUTH_UPPER_UP_RIGHT = 44
+enum Parameter.NASAL_CONSTRICT_LEFT = 15
+enum Parameter.NASAL_CONSTRICT_RIGHT = 14
+enum Parameter.NASAL_DILATION_LEFT = 13
+enum Parameter.NASAL_DILATION_RIGHT = 12
+enum Parameter.NECK_FLEX_LEFT = 87
+enum Parameter.NECK_FLEX_RIGHT = 86
+enum Parameter.NOSE_SNEER_LEFT = 49
+enum Parameter.NOSE_SNEER_RIGHT = 48
+enum Parameter.PUPIL_DIAMETER_LEFT = 99
+enum Parameter.PUPIL_DIAMETER_RIGHT = 98
+enum Parameter.SOFT_PALATE_CLOSE = 84
+enum Parameter.THROAT_SWALLOW = 85
+enum Parameter.TONGUE_BEND_DOWN = 78
+enum Parameter.TONGUE_CURL_UP = 79
+enum Parameter.TONGUE_DOWN = 74
+enum Parameter.TONGUE_FLAT = 81
+enum Parameter.TONGUE_LEFT = 76
+enum Parameter.TONGUE_OUT = 72
+enum Parameter.TONGUE_RIGHT = 75
+enum Parameter.TONGUE_ROLL = 77
+enum Parameter.TONGUE_SQUISH = 80
+enum Parameter.TONGUE_TWIST_LEFT = 83
+enum Parameter.TONGUE_TWIST_RIGHT = 82
+enum Parameter.TONGUE_UP = 73
+enum Protocol.BABBLE = 6
+enum Protocol.FOXYFACE = 4
+enum Protocol.IFACIALMOCAP = 2
+enum Protocol.LIVELINK = 5
+enum Protocol.MEOWFACE = 3
+enum Protocol.VRCHAT = 1
+enum SolverMode.EXACT = 1
+enum SolverMode.GRAPH = 2
+enum SolverMode.SMOOTH = 0
+enum StepKind.CALIBRATION = 1
+enum StepKind.CURVE = 2
+enum StepKind.NOISE_FILTER = 4
+enum StepKind.ONE_EURO = 3
+enum StepKind.ROTATION_CALIBRATION = 5
+enum StepKind.ROTATION_ONE_EURO = 6
+gaze_to_quaternion argument 1: x: float
+gaze_to_quaternion argument 2: y: float
+output_info argument 1: output: Output
+poll_log argument 1: maximum: int
+set_log_level argument 1: level: LogLevel

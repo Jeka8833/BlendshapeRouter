@@ -1,0 +1,24 @@
+[package]
+name = "blendshape-router-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+log = "0.4.35"
+
+[lints]
+workspace = true
+
+[target."cfg(windows)".dependencies]
+windows-sys = { version = "0.101.0", features = ["Win32_System_Performance"] }
+
+[target."cfg(unix)".dependencies]
+libc = "0.2.192"
+
+[dev-dependencies]
+rand = "0.10.5"

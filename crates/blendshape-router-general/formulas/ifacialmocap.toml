@@ -1,0 +1,68 @@
+# iFacialMocap and Facemotion3D. Rotations are x, y, z in degrees.
+# The format is described in the crate `blendshape-router-build`. Numbers are part of the public API: never change or reuse them.
+format = 1
+enum = "IfacialmocapOutput"
+prefix = "Ifacialmocap"
+about = "Outputs of iFacialMocap and Facemotion3D."
+
+[outputs]
+BrowDownLeft = { number = 3000, name = "browDown_L", formula = "(3 * BrowLowererLeft + BrowPinchLeft) / 4" }
+BrowDownRight = { number = 3001, name = "browDown_R", formula = "(3 * BrowLowererRight + BrowPinchRight) / 4" }
+BrowInnerUp = { number = 3002, name = "browInnerUp", formula = "(BrowInnerUpLeft + BrowInnerUpRight) / 2" }
+BrowOuterUpLeft = { number = 3003, name = "browOuterUp_L", formula = "BrowOuterUpLeft" }
+BrowOuterUpRight = { number = 3004, name = "browOuterUp_R", formula = "BrowOuterUpRight" }
+CheekPuff = { number = 3005, name = "cheekPuff", formula = "(CheekPuffLeft + CheekPuffRight) / 2" }
+CheekSquintLeft = { number = 3006, name = "cheekSquint_L", formula = "CheekSquintLeft" }
+CheekSquintRight = { number = 3007, name = "cheekSquint_R", formula = "CheekSquintRight" }
+EyeBlinkLeft = { number = 3008, name = "eyeBlink_L", formula = "EyeClosedLeft" }
+EyeBlinkRight = { number = 3009, name = "eyeBlink_R", formula = "EyeClosedRight" }
+EyeLookDownLeft = { number = 3010, name = "eyeLookDown_L", formula = "EyeLookDownLeft" }
+EyeLookDownRight = { number = 3011, name = "eyeLookDown_R", formula = "EyeLookDownRight" }
+EyeLookInLeft = { number = 3012, name = "eyeLookIn_L", formula = "EyeLookInLeft" }
+EyeLookInRight = { number = 3013, name = "eyeLookIn_R", formula = "EyeLookInRight" }
+EyeLookOutLeft = { number = 3014, name = "eyeLookOut_L", formula = "EyeLookOutLeft" }
+EyeLookOutRight = { number = 3015, name = "eyeLookOut_R", formula = "EyeLookOutRight" }
+EyeLookUpLeft = { number = 3016, name = "eyeLookUp_L", formula = "EyeLookUpLeft" }
+EyeLookUpRight = { number = 3017, name = "eyeLookUp_R", formula = "EyeLookUpRight" }
+EyeSquintLeft = { number = 3018, name = "eyeSquint_L", formula = "EyeSquintLeft" }
+EyeSquintRight = { number = 3019, name = "eyeSquint_R", formula = "EyeSquintRight" }
+EyeWideLeft = { number = 3020, name = "eyeWide_L", formula = "EyeWideLeft" }
+EyeWideRight = { number = 3021, name = "eyeWide_R", formula = "EyeWideRight" }
+JawForward = { number = 3022, name = "jawForward", formula = "JawForward" }
+JawLeft = { number = 3023, name = "jawLeft", formula = "JawLeft" }
+JawOpen = { number = 3024, name = "jawOpen", formula = "JawOpen" }
+JawRight = { number = 3025, name = "jawRight", formula = "JawRight" }
+MouthClose = { number = 3026, name = "mouthClose", formula = "MouthClosed" }
+MouthDimpleLeft = { number = 3027, name = "mouthDimple_L", formula = "MouthDimpleLeft" }
+MouthDimpleRight = { number = 3028, name = "mouthDimple_R", formula = "MouthDimpleRight" }
+MouthFrownLeft = { number = 3029, name = "mouthFrown_L", formula = "MouthFrownLeft" }
+MouthFrownRight = { number = 3030, name = "mouthFrown_R", formula = "MouthFrownRight" }
+MouthFunnel = { number = 3031, name = "mouthFunnel", formula = "(LipFunnelUpperLeft + LipFunnelUpperRight + LipFunnelLowerLeft + LipFunnelLowerRight) / 4" }
+MouthLeft = { number = 3032, name = "mouthLeft", formula = "(MouthUpperLeft + MouthLowerLeft) / 2" }
+MouthLowerDownLeft = { number = 3033, name = "mouthLowerDown_L", formula = "MouthLowerDownLeft" }
+MouthLowerDownRight = { number = 3034, name = "mouthLowerDown_R", formula = "MouthLowerDownRight" }
+MouthPressLeft = { number = 3035, name = "mouthPress_L", formula = "MouthPressLeft" }
+MouthPressRight = { number = 3036, name = "mouthPress_R", formula = "MouthPressRight" }
+MouthPucker = { number = 3037, name = "mouthPucker", formula = "(LipPuckerUpperLeft + LipPuckerUpperRight + LipPuckerLowerLeft + LipPuckerLowerRight) / 4" }
+MouthRight = { number = 3038, name = "mouthRight", formula = "(MouthUpperRight + MouthLowerRight) / 2" }
+MouthRollLower = { number = 3039, name = "mouthRollLower", formula = "(LipSuckLowerLeft + LipSuckLowerRight) / 2" }
+MouthRollUpper = { number = 3040, name = "mouthRollUpper", formula = "(LipSuckUpperLeft + LipSuckUpperRight) / 2" }
+MouthShrugLower = { number = 3041, name = "mouthShrugLower", formula = "MouthRaiserLower" }
+MouthShrugUpper = { number = 3042, name = "mouthShrugUpper", formula = "MouthRaiserUpper" }
+MouthSmileLeft = { number = 3043, name = "mouthSmile_L", formula = "MouthCornerPullLeft" }
+MouthSmileRight = { number = 3044, name = "mouthSmile_R", formula = "MouthCornerPullRight" }
+MouthStretchLeft = { number = 3045, name = "mouthStretch_L", formula = "MouthStretchLeft" }
+MouthStretchRight = { number = 3046, name = "mouthStretch_R", formula = "MouthStretchRight" }
+MouthUpperUpLeft = { number = 3047, name = "mouthUpperUp_L", formula = "MouthUpperUpLeft" }
+MouthUpperUpRight = { number = 3048, name = "mouthUpperUp_R", formula = "MouthUpperUpRight" }
+NoseSneerLeft = { number = 3049, name = "noseSneer_L", formula = "NoseSneerLeft" }
+NoseSneerRight = { number = 3050, name = "noseSneer_R", formula = "NoseSneerRight" }
+TongueOut = { number = 3051, name = "tongueOut", formula = "TongueOut" }
+# The axes of ARKit: X to the own left, Y up, Z forward, so a turn to the left and a tilt to the right are positive. Unity puts the angles
+# together again in the order `zxy`. The position is in metres. Tried in Warudo.
+HeadRotation = { number = 3052, name = "headrotation", formula = ["angle(HeadRotation, zxy, x) * 180 / pi", "-angle(HeadRotation, zxy, y) * 180 / pi", "-angle(HeadRotation, zxy, z) * 180 / pi"], range = [-180, 180] }
+HeadPositionX = { number = 3053, name = "headPositionX", formula = "-HeadPositionX / 2", range = [-0.5, 0.5] }
+HeadPositionY = { number = 3054, name = "headPositionY", formula = "HeadPositionY / 2", range = [-0.5, 0.5] }
+HeadPositionZ = { number = 3055, name = "headPositionZ", formula = "HeadPositionZ / 2", range = [-0.5, 0.5] }
+RightEyeRotation = { number = 3056, name = "rightEye", formula = ["angle(EyeRotationRight, zxy, x) * 180 / pi", "-angle(EyeRotationRight, zxy, y) * 180 / pi", "-angle(EyeRotationRight, zxy, z) * 180 / pi"], range = [-180, 180] }
+LeftEyeRotation = { number = 3057, name = "leftEye", formula = ["angle(EyeRotationLeft, zxy, x) * 180 / pi", "-angle(EyeRotationLeft, zxy, y) * 180 / pi", "-angle(EyeRotationLeft, zxy, z) * 180 / pi"], range = [-180, 180] }

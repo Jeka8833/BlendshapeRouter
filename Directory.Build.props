@@ -1,0 +1,7 @@
+<!-- For the examples and tests in C#. The project of the package has its own file in crates/blendshape-router-ffi. -->
+<Project>
+  <PropertyGroup>
+    <!-- .NET asks git for the commit and stops at repositories with SHA-256. Nothing here needs the answer. -->
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+  </PropertyGroup>
+</Project>

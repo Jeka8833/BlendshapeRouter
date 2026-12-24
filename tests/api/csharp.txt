@@ -1,0 +1,1316 @@
+AvatarConfigurator: ConnectionConfig OnAvatar(AvatarRequest request)
+AvatarConfiguratorProxy: ConnectionConfig OnAvatar(AvatarRequest request)
+AvatarConfiguratorProxy: Void Dispose()
+AvatarParameter: OscType ValueType
+AvatarParameter: String Address
+AvatarParameter: new(String Address, OscType ValueType)
+AvatarRequest: Output[] Outputs
+AvatarRequest: String AvatarId
+AvatarRequest: UInt64 Connection
+AvatarRequest: new(UInt64 Connection, String AvatarId, Output[] Outputs)
+BabbleOptions: BabbleOptions WithConfig(ConnectionConfig config)
+BabbleOptions: BabbleOptions WithRefresh(UInt32 refreshMs)
+BabbleOptions: BabbleOptions WithVersion(BabbleVersion version)
+BabbleOptions: BabbleVersion Version
+BabbleOptions: ConnectionConfig? Config
+BabbleOptions: UInt32 RefreshMs
+BabbleOptions: new()
+BabbleOptions: new(ConnectionConfig? Config)
+BabbleOptions: new(ConnectionConfig? Config, BabbleVersion Version)
+BabbleOptions: new(ConnectionConfig? Config, BabbleVersion Version, UInt32 RefreshMs)
+BabbleOptions: static BabbleOptions Defaults()
+BlendshapeRouterLibrary: static Int64 NowNs()
+BlendshapeRouterLibrary: static LogRecord[] PollLog(UInt32 maximum)
+BlendshapeRouterLibrary: static OutputInfo OutputInfo(Output output)
+BlendshapeRouterLibrary: static Parameter[] UnifiedExpressions()
+BlendshapeRouterLibrary: static Quaternion GazeToQuaternion(Single x, Single y)
+BlendshapeRouterLibrary: static String Version()
+BlendshapeRouterLibrary: static Void SetLogLevel(LogLevel level)
+BoltException: new(String message)
+BoltFFIResult<TOk, TErr>: Boolean IsErr
+BoltFFIResult<TOk, TErr>: Boolean IsOk
+BoltFFIResult<TOk, TErr>: TErr? ErrValue
+BoltFFIResult<TOk, TErr>: TOk? OkValue
+BoltFFIResult<TOk, TErr>: static BoltFFIResult<TOk, TErr> Err(TErr? value)
+BoltFFIResult<TOk, TErr>: static BoltFFIResult<TOk, TErr> Ok(TOk? value)
+CalculatedFrame: Int64 TimeNs
+CalculatedFrame: Single[] Values
+CalculatedFrame: new(Int64 TimeNs, Single[] Values)
+CalculatedParameter: OscType ValueType
+CalculatedParameter: Output Output
+CalculatedParameter: String Address
+CalculatedParameter: new(String Address, OscType ValueType, Output Output)
+ConnectionConfig: ConnectionConfig WithDisabled(Output[] outputs, OutputPart part, DisableMode mode)
+ConnectionConfig: ConnectionConfig WithEnabled(Output[] outputs)
+ConnectionConfig: ConnectionConfig WithMode(SolverMode mode)
+ConnectionConfig: ConnectionConfig WithSmoothing(Double gain, Double drift)
+ConnectionConfig: DisabledOutput[] Disabled
+ConnectionConfig: Double Drift
+ConnectionConfig: Double Gain
+ConnectionConfig: Output[] Enabled
+ConnectionConfig: SolverMode Mode
+ConnectionConfig: new(DisabledOutput[] Disabled, Output[] Enabled)
+ConnectionConfig: new(DisabledOutput[] Disabled, Output[] Enabled, SolverMode Mode)
+ConnectionConfig: new(DisabledOutput[] Disabled, Output[] Enabled, SolverMode Mode, Double Gain)
+ConnectionConfig: new(DisabledOutput[] Disabled, Output[] Enabled, SolverMode Mode, Double Gain, Double Drift)
+ConnectionConfig: static ConnectionConfig Defaults()
+ConnectionFilter: Decision OnConnection(ConnectionRequest request)
+ConnectionFilterProxy: Decision OnConnection(ConnectionRequest request)
+ConnectionFilterProxy: Void Dispose()
+ConnectionInfo: ConnectionState State
+ConnectionInfo: Protocol Protocol
+ConnectionInfo: String Address
+ConnectionInfo: String Name
+ConnectionInfo: String? AvatarId
+ConnectionInfo: UInt64 Id
+ConnectionInfo: new(UInt64 Id, Protocol Protocol, String Name, String Address, ConnectionState State, String? AvatarId)
+ConnectionRequest: Boolean ThisComputer
+ConnectionRequest: Protocol Protocol
+ConnectionRequest: String Address
+ConnectionRequest: String Name
+ConnectionRequest: new(Protocol Protocol, String Name, String Address, Boolean ThisComputer)
+Diagnostics: UInt64 Frames
+Diagnostics: UInt64 Packets
+Diagnostics: UInt64 SendErrors
+Diagnostics: UInt64 SkippedFrames
+Diagnostics: UInt64 SolverFailures
+Diagnostics: new(UInt64 Frames, UInt64 SkippedFrames, UInt64 Packets, UInt64 SendErrors, UInt64 SolverFailures)
+DisabledOutput: DisableMode Mode
+DisabledOutput: Output Output
+DisabledOutput: OutputPart Part
+DisabledOutput: new(Output Output, OutputPart Part, DisableMode Mode)
+Event: ErrorCode? Error
+Event: EventKind Kind
+Event: Protocol? Protocol
+Event: String Address
+Event: String Message
+Event: String Name
+Event: String? AvatarId
+Event: UInt64? Connection
+Event: new(EventKind Kind, UInt64? Connection, Protocol? Protocol, String Name, String Address, String? AvatarId, ErrorCode? Error, String Message)
+FoxyfaceOptions: ConnectionConfig? Config
+FoxyfaceOptions: FoxyfaceOptions WithConfig(ConnectionConfig config)
+FoxyfaceOptions: FoxyfaceOptions WithDiscoveryPort(UInt16 discoveryPort)
+FoxyfaceOptions: FoxyfaceOptions WithReadTimeout(UInt32 readTimeoutMs)
+FoxyfaceOptions: FoxyfaceOptions WithRefresh(UInt32 refreshMs)
+FoxyfaceOptions: UInt16 DiscoveryPort
+FoxyfaceOptions: UInt32 ReadTimeoutMs
+FoxyfaceOptions: UInt32 RefreshMs
+FoxyfaceOptions: new()
+FoxyfaceOptions: new(ConnectionConfig? Config)
+FoxyfaceOptions: new(ConnectionConfig? Config, UInt16 DiscoveryPort)
+FoxyfaceOptions: new(ConnectionConfig? Config, UInt16 DiscoveryPort, UInt32 RefreshMs)
+FoxyfaceOptions: new(ConnectionConfig? Config, UInt16 DiscoveryPort, UInt32 RefreshMs, UInt32 ReadTimeoutMs)
+FoxyfaceOptions: static FoxyfaceOptions Defaults()
+IfacialmocapOptions: Boolean Facemotion3d
+IfacialmocapOptions: ConnectionConfig? Config
+IfacialmocapOptions: IfacialmocapOptions WithConfig(ConnectionConfig config)
+IfacialmocapOptions: IfacialmocapOptions WithDiscoveryPort(UInt16 discoveryPort)
+IfacialmocapOptions: IfacialmocapOptions WithFacemotion3d(Boolean facemotion3d)
+IfacialmocapOptions: IfacialmocapOptions WithRefresh(UInt32 refreshMs)
+IfacialmocapOptions: UInt16 DiscoveryPort
+IfacialmocapOptions: UInt32 RefreshMs
+IfacialmocapOptions: new()
+IfacialmocapOptions: new(ConnectionConfig? Config)
+IfacialmocapOptions: new(ConnectionConfig? Config, Boolean Facemotion3d)
+IfacialmocapOptions: new(ConnectionConfig? Config, Boolean Facemotion3d, UInt16 DiscoveryPort)
+IfacialmocapOptions: new(ConnectionConfig? Config, Boolean Facemotion3d, UInt16 DiscoveryPort, UInt32 RefreshMs)
+IfacialmocapOptions: static IfacialmocapOptions Defaults()
+LivelinkOptions: ConnectionConfig? Config
+LivelinkOptions: LivelinkOptions WithConfig(ConnectionConfig config)
+LivelinkOptions: LivelinkOptions WithDeviceId(String deviceId)
+LivelinkOptions: LivelinkOptions WithFrameRate(UInt32 numerator, UInt32 denominator)
+LivelinkOptions: LivelinkOptions WithRefresh(UInt32 refreshMs)
+LivelinkOptions: LivelinkOptions WithSubject(String subject)
+LivelinkOptions: String Subject
+LivelinkOptions: String? DeviceId
+LivelinkOptions: UInt32 FrameRateDenominator
+LivelinkOptions: UInt32 FrameRateNumerator
+LivelinkOptions: UInt32 RefreshMs
+LivelinkOptions: new()
+LivelinkOptions: new(ConnectionConfig? Config)
+LivelinkOptions: new(ConnectionConfig? Config, String Subject)
+LivelinkOptions: new(ConnectionConfig? Config, String Subject, String? DeviceId)
+LivelinkOptions: new(ConnectionConfig? Config, String Subject, String? DeviceId, UInt32 FrameRateNumerator)
+LivelinkOptions: new(ConnectionConfig? Config, String Subject, String? DeviceId, UInt32 FrameRateNumerator, UInt32 FrameRateDenominator)
+LivelinkOptions: new(ConnectionConfig? Config, String Subject, String? DeviceId, UInt32 FrameRateNumerator, UInt32 FrameRateDenominator, UInt32 RefreshMs)
+LivelinkOptions: static LivelinkOptions Defaults()
+LogRecord: Int64 UnixTimeNs
+LogRecord: LogLevel Level
+LogRecord: String Message
+LogRecord: new(Int64 UnixTimeNs, LogLevel Level, String Message)
+MeowfaceOptions: ConnectionConfig? Config
+MeowfaceOptions: MeowfaceOptions WithConfig(ConnectionConfig config)
+MeowfaceOptions: MeowfaceOptions WithDiscoveryPort(UInt16 discoveryPort)
+MeowfaceOptions: MeowfaceOptions WithRefresh(UInt32 refreshMs)
+MeowfaceOptions: UInt16 DiscoveryPort
+MeowfaceOptions: UInt32 RefreshMs
+MeowfaceOptions: new()
+MeowfaceOptions: new(ConnectionConfig? Config)
+MeowfaceOptions: new(ConnectionConfig? Config, UInt16 DiscoveryPort)
+MeowfaceOptions: new(ConnectionConfig? Config, UInt16 DiscoveryPort, UInt32 RefreshMs)
+MeowfaceOptions: static MeowfaceOptions Defaults()
+OscNode: Boolean Readable
+OscNode: Boolean Writable
+OscNode: OscType[] Types
+OscNode: OscValue[] Values
+OscNode: String Address
+OscNode: new(String Address, OscType[] Types, Boolean Readable, Boolean Writable, OscValue[] Values)
+OscReadResult: OscReadStatus Status
+OscReadResult: OscValue[] Values
+OscReadResult: new(OscReadStatus Status, OscValue[] Values)
+OscValue.Bool: Boolean Value
+OscValue.Bool: new(Boolean Value)
+OscValue.Float32: Single Value
+OscValue.Float32: new(Single Value)
+OscValue.Int32: Int32 Value
+OscValue.Int32: new(Int32 Value)
+OscValue.Text: String Value
+OscValue.Text: new(String Value)
+OscWrite: OscValue[] Values
+OscWrite: String Address
+OscWrite: new(String Address, OscValue[] Values)
+OutputInfo: Output Output
+OutputInfo: Parameter[] Lower
+OutputInfo: Parameter[] Upper
+OutputInfo: Single Maximum
+OutputInfo: Single Minimum
+OutputInfo: Single Neutral
+OutputInfo: String Name
+OutputInfo: new(Output Output, String Name, Single Minimum, Single Maximum, Single Neutral, Parameter[] Upper, Parameter[] Lower)
+Quaternion: Single W
+Quaternion: Single X
+Quaternion: Single Y
+Quaternion: Single Z
+Quaternion: new(Single X, Single Y, Single Z, Single W)
+Router: ConnectionConfig Config(UInt64 connection)
+Router: ConnectionInfo[] Connections()
+Router: Diagnostics Diagnostics(UInt64 connection)
+Router: Event[] PollEvents(UInt32 maximum)
+Router: OscNode[] OscNodes(UInt64 connection)
+Router: Output[] Outputs(UInt64 connection)
+Router: Step[] Chain(Parameter parameter)
+Router: Task<OscReadResult> OscRead(UInt64 connection, String address, UInt32 timeoutMs, CancellationToken cancellationToken = null)
+Router: UInt32 AddSource(Parameter[] parameters)
+Router: UInt64 ConnectBabble(String address, BabbleOptions options)
+Router: UInt64 ConnectFoxyface(String address, FoxyfaceOptions options)
+Router: UInt64 ConnectIfacialmocap(String address, IfacialmocapOptions options)
+Router: UInt64 ConnectLivelink(String address, LivelinkOptions options)
+Router: UInt64 ConnectMeowface(String address, MeowfaceOptions options)
+Router: UInt64 ConnectVrchat(String oscAddress, String? oscqueryAddress, VrchatOptions options)
+Router: Void Clear(Parameter[] parameters)
+Router: Void ClearAll()
+Router: Void ClearAvatarConfigurator()
+Router: Void ClearConnectionFilter()
+Router: Void Configure(UInt64 connection, ConnectionConfig config)
+Router: Void Disconnect(UInt64 connection)
+Router: Void DiscoverFoxyface(FoxyfaceOptions options)
+Router: Void DiscoverIfacialmocap(IfacialmocapOptions options)
+Router: Void DiscoverMeowface(MeowfaceOptions options)
+Router: Void DiscoverVrchat(VrchatOptions options)
+Router: Void Dispose()
+Router: Void OscWrite(UInt64 connection, OscWrite[] writes)
+Router: Void OscWriteUnchecked(UInt64 connection, OscWrite[] writes)
+Router: Void SetAvatarConfigurator(AvatarConfigurator configurator)
+Router: Void SetChain(Parameter[] parameters, Step[] steps)
+Router: Void SetConnectionFilter(ConnectionFilter filter)
+Router: Void Shutdown()
+Router: Void StartTest(UInt64 connection, Output output)
+Router: Void StopDiscovery(Protocol protocol)
+Router: Void StopTest(UInt64 connection)
+Router: Void Submit(UInt32 source, Single[] values)
+Router: Void SubmitAt(UInt32 source, Int64 timeNs, Single[] values)
+Router: new()
+RouterError: ErrorCode Code
+RouterError: String Message
+RouterError: new(ErrorCode Code, String Message)
+RouterErrorException: RouterError Error
+RouterErrorException: new(RouterError error)
+Step: Double[] Values
+Step: StepKind Kind
+Step: new(StepKind Kind, Double[] Values)
+Step: static Step Calibration(Double minimum, Double neutral, Double maximum)
+Step: static Step Curve(Double[] inputs, Double[] outputs)
+Step: static Step NoiseFilter(Double threshold)
+Step: static Step OneEuro(Double minimumCutoff, Double beta, Double derivativeCutoff)
+Step: static Step RotationCalibration(Quaternion neutral, Double gain)
+Step: static Step RotationOneEuro(Double minimumCutoff, Double beta, Double derivativeCutoff)
+VrchatCalculator: CalculatedFrame Calculate(UInt32 source, Single[] values)
+VrchatCalculator: CalculatedFrame CalculateAt(UInt32 source, Int64 timeNs, Single[] values)
+VrchatCalculator: CalculatedParameter[] Parameters()
+VrchatCalculator: ConnectionConfig Config()
+VrchatCalculator: Step[] Chain(Parameter parameter)
+VrchatCalculator: UInt32 AddSource(Parameter[] parameters)
+VrchatCalculator: Void Clear(Parameter[] parameters)
+VrchatCalculator: Void ClearAll()
+VrchatCalculator: Void Configure(ConnectionConfig config)
+VrchatCalculator: Void Dispose()
+VrchatCalculator: Void SetAvatar(AvatarParameter[] parameters, ConnectionConfig config)
+VrchatCalculator: Void SetChain(Parameter[] parameters, Step[] steps)
+VrchatCalculator: new()
+VrchatOptions: ConnectionConfig? Config
+VrchatOptions: UInt32 AvatarPollMs
+VrchatOptions: UInt32 RefreshMs
+VrchatOptions: VrchatOptions WithAvatarPoll(UInt32 avatarPollMs)
+VrchatOptions: VrchatOptions WithConfig(ConnectionConfig config)
+VrchatOptions: VrchatOptions WithRefresh(UInt32 refreshMs)
+VrchatOptions: new()
+VrchatOptions: new(ConnectionConfig? Config)
+VrchatOptions: new(ConnectionConfig? Config, UInt32 AvatarPollMs)
+VrchatOptions: new(ConnectionConfig? Config, UInt32 AvatarPollMs, UInt32 RefreshMs)
+VrchatOptions: static VrchatOptions Defaults()
+class AvatarConfiguratorProxy : AvatarConfigurator, IDisposable
+class BoltException : Exception, ISerializable
+class ConnectionFilterProxy : ConnectionFilter, IDisposable
+class OscValue
+class OscValue.Bool : OscValue
+class OscValue.Float32 : OscValue
+class OscValue.Int32 : OscValue
+class OscValue.Text : OscValue
+class Router : IDisposable
+class RouterErrorException : Exception, ISerializable
+class VrchatCalculator : IDisposable
+default BabbleOptions.Config = null
+default BabbleOptions.RefreshMs = 1000
+default BabbleOptions.Version = Both
+default ConnectionConfig.Disabled = []
+default ConnectionConfig.Drift = 2
+default ConnectionConfig.Enabled = []
+default ConnectionConfig.Gain = 1.5
+default ConnectionConfig.Mode = Smooth
+default FoxyfaceOptions.Config = null
+default FoxyfaceOptions.DiscoveryPort = 57130
+default FoxyfaceOptions.ReadTimeoutMs = 1000
+default FoxyfaceOptions.RefreshMs = 250
+default IfacialmocapOptions.Config = null
+default IfacialmocapOptions.DiscoveryPort = 49983
+default IfacialmocapOptions.Facemotion3d = True
+default IfacialmocapOptions.RefreshMs = 250
+default LivelinkOptions.Config = null
+default LivelinkOptions.DeviceId = null
+default LivelinkOptions.FrameRateDenominator = 1
+default LivelinkOptions.FrameRateNumerator = 60
+default LivelinkOptions.RefreshMs = 250
+default LivelinkOptions.Subject = "BlendshapeRouterInterface"
+default MeowfaceOptions.Config = null
+default MeowfaceOptions.DiscoveryPort = 21412
+default MeowfaceOptions.RefreshMs = 250
+default VrchatOptions.AvatarPollMs = 500
+default VrchatOptions.Config = null
+default VrchatOptions.RefreshMs = 1000
+enum BabbleVersion.Both = 0
+enum BabbleVersion.V1 = 1
+enum BabbleVersion.V2 = 2
+enum ConnectionState.Active = 0
+enum ConnectionState.Preparing = 1
+enum Decision.Allow = 1
+enum Decision.Deny = 0
+enum DisableMode.Remove = 1
+enum DisableMode.Replace = 0
+enum ErrorCode.AddressInUse = 7
+enum ErrorCode.AddressMismatch = 6
+enum ErrorCode.Callback = 10
+enum ErrorCode.Closed = 3
+enum ErrorCode.Internal = 99
+enum ErrorCode.InvalidArgument = 1
+enum ErrorCode.InvalidTime = 2
+enum ErrorCode.Network = 9
+enum ErrorCode.NotFound = 4
+enum ErrorCode.QueueFull = 8
+enum ErrorCode.Unsupported = 5
+enum EventKind.AvatarChanged = 4
+enum EventKind.Connected = 1
+enum EventKind.Denied = 2
+enum EventKind.Disconnected = 3
+enum EventKind.EventsLost = 6
+enum EventKind.Failed = 5
+enum LogLevel.Debug = 4
+enum LogLevel.Error = 1
+enum LogLevel.Information = 3
+enum LogLevel.Off = 0
+enum LogLevel.Warning = 2
+enum OscReadStatus.NoAddress = 1
+enum OscReadStatus.NoConnection = 3
+enum OscReadStatus.NoValue = 2
+enum OscReadStatus.Success = 0
+enum OscType.Blob = 5
+enum OscType.Bool = 1
+enum OscType.Float32 = 3
+enum OscType.Int32 = 2
+enum OscType.Text = 4
+enum Output.BabbleV1EyeLeftLid = 7002
+enum Output.BabbleV1EyeLeftLower = 7005
+enum Output.BabbleV1EyeLeftSquint = 7004
+enum Output.BabbleV1EyeLeftWiden = 7003
+enum Output.BabbleV1EyeLeftX = 7000
+enum Output.BabbleV1EyeLeftY = 7001
+enum Output.BabbleV1EyeRightLid = 7008
+enum Output.BabbleV1EyeRightLower = 7011
+enum Output.BabbleV1EyeRightSquint = 7010
+enum Output.BabbleV1EyeRightWiden = 7009
+enum Output.BabbleV1EyeRightX = 7006
+enum Output.BabbleV1EyeRightY = 7007
+enum Output.BabbleV2CheekPuffLeft = 7100
+enum Output.BabbleV2CheekPuffRight = 7101
+enum Output.BabbleV2CheekSuckLeft = 7102
+enum Output.BabbleV2CheekSuckRight = 7103
+enum Output.BabbleV2CombinedEyeBrow = 7159
+enum Output.BabbleV2CombinedEyeSquint = 7158
+enum Output.BabbleV2CombinedEyeWiden = 7157
+enum Output.BabbleV2EyeLeftBrow = 7150
+enum Output.BabbleV2EyeLeftLid = 7147
+enum Output.BabbleV2EyeLeftSquint = 7149
+enum Output.BabbleV2EyeLeftWiden = 7148
+enum Output.BabbleV2EyeLeftX = 7145
+enum Output.BabbleV2EyeLeftY = 7146
+enum Output.BabbleV2EyeRightBrow = 7156
+enum Output.BabbleV2EyeRightLid = 7153
+enum Output.BabbleV2EyeRightSquint = 7155
+enum Output.BabbleV2EyeRightWiden = 7154
+enum Output.BabbleV2EyeRightX = 7151
+enum Output.BabbleV2EyeRightY = 7152
+enum Output.BabbleV2JawForward = 7105
+enum Output.BabbleV2JawLeft = 7106
+enum Output.BabbleV2JawOpen = 7104
+enum Output.BabbleV2JawRight = 7107
+enum Output.BabbleV2MouthClose = 7118
+enum Output.BabbleV2MouthDimpleLeft = 7123
+enum Output.BabbleV2MouthDimpleRight = 7124
+enum Output.BabbleV2MouthFrownLeft = 7121
+enum Output.BabbleV2MouthFrownRight = 7122
+enum Output.BabbleV2MouthFunnel = 7110
+enum Output.BabbleV2MouthLeft = 7112
+enum Output.BabbleV2MouthLowerDownLeft = 7127
+enum Output.BabbleV2MouthLowerDownRight = 7128
+enum Output.BabbleV2MouthPressLeft = 7129
+enum Output.BabbleV2MouthPressRight = 7130
+enum Output.BabbleV2MouthPucker = 7111
+enum Output.BabbleV2MouthRight = 7113
+enum Output.BabbleV2MouthRollLower = 7115
+enum Output.BabbleV2MouthRollUpper = 7114
+enum Output.BabbleV2MouthShrugLower = 7117
+enum Output.BabbleV2MouthShrugUpper = 7116
+enum Output.BabbleV2MouthSmileLeft = 7119
+enum Output.BabbleV2MouthSmileRight = 7120
+enum Output.BabbleV2MouthStretchLeft = 7131
+enum Output.BabbleV2MouthStretchRight = 7132
+enum Output.BabbleV2MouthUpperUpLeft = 7125
+enum Output.BabbleV2MouthUpperUpRight = 7126
+enum Output.BabbleV2NoseSneerLeft = 7108
+enum Output.BabbleV2NoseSneerRight = 7109
+enum Output.BabbleV2TongueBendDown = 7139
+enum Output.BabbleV2TongueCurlUp = 7140
+enum Output.BabbleV2TongueDown = 7135
+enum Output.BabbleV2TongueFlat = 7142
+enum Output.BabbleV2TongueLeft = 7136
+enum Output.BabbleV2TongueOut = 7133
+enum Output.BabbleV2TongueRight = 7137
+enum Output.BabbleV2TongueRoll = 7138
+enum Output.BabbleV2TongueSquish = 7141
+enum Output.BabbleV2TongueTwistLeft = 7143
+enum Output.BabbleV2TongueTwistRight = 7144
+enum Output.BabbleV2TongueUp = 7134
+enum Output.FoxyfaceBrowInnerUpLeft = 5009
+enum Output.FoxyfaceBrowInnerUpRight = 5008
+enum Output.FoxyfaceBrowLowererLeft = 5007
+enum Output.FoxyfaceBrowLowererRight = 5006
+enum Output.FoxyfaceBrowOuterUpLeft = 5011
+enum Output.FoxyfaceBrowOuterUpRight = 5010
+enum Output.FoxyfaceBrowPinchLeft = 5005
+enum Output.FoxyfaceBrowPinchRight = 5004
+enum Output.FoxyfaceCheekPuffLeft = 5019
+enum Output.FoxyfaceCheekPuffRight = 5018
+enum Output.FoxyfaceCheekSquintLeft = 5017
+enum Output.FoxyfaceCheekSquintRight = 5016
+enum Output.FoxyfaceCheekSuckLeft = 5021
+enum Output.FoxyfaceCheekSuckRight = 5020
+enum Output.FoxyfaceEyeLeftOpenness = 5094
+enum Output.FoxyfaceEyeLeftPupilDiameterMm = 5095
+enum Output.FoxyfaceEyeLeftX = 5092
+enum Output.FoxyfaceEyeLeftY = 5093
+enum Output.FoxyfaceEyeRightOpenness = 5090
+enum Output.FoxyfaceEyeRightPupilDiameterMm = 5091
+enum Output.FoxyfaceEyeRightX = 5088
+enum Output.FoxyfaceEyeRightY = 5089
+enum Output.FoxyfaceEyeSquintLeft = 5001
+enum Output.FoxyfaceEyeSquintRight = 5000
+enum Output.FoxyfaceEyeWideLeft = 5003
+enum Output.FoxyfaceEyeWideRight = 5002
+enum Output.FoxyfaceHeadPitch = 5099
+enum Output.FoxyfaceHeadRoll = 5101
+enum Output.FoxyfaceHeadX = 5096
+enum Output.FoxyfaceHeadY = 5097
+enum Output.FoxyfaceHeadYaw = 5100
+enum Output.FoxyfaceHeadZ = 5098
+enum Output.FoxyfaceJawBackward = 5026
+enum Output.FoxyfaceJawClench = 5027
+enum Output.FoxyfaceJawForward = 5025
+enum Output.FoxyfaceJawLeft = 5024
+enum Output.FoxyfaceJawMandibleRaise = 5028
+enum Output.FoxyfaceJawOpen = 5022
+enum Output.FoxyfaceJawRight = 5023
+enum Output.FoxyfaceLipFunnelLowerLeft = 5039
+enum Output.FoxyfaceLipFunnelLowerRight = 5038
+enum Output.FoxyfaceLipFunnelUpperLeft = 5037
+enum Output.FoxyfaceLipFunnelUpperRight = 5036
+enum Output.FoxyfaceLipPuckerLowerLeft = 5043
+enum Output.FoxyfaceLipPuckerLowerRight = 5042
+enum Output.FoxyfaceLipPuckerUpperLeft = 5041
+enum Output.FoxyfaceLipPuckerUpperRight = 5040
+enum Output.FoxyfaceLipSuckCornerLeft = 5035
+enum Output.FoxyfaceLipSuckCornerRight = 5034
+enum Output.FoxyfaceLipSuckLowerLeft = 5033
+enum Output.FoxyfaceLipSuckLowerRight = 5032
+enum Output.FoxyfaceLipSuckUpperLeft = 5031
+enum Output.FoxyfaceLipSuckUpperRight = 5030
+enum Output.FoxyfaceMouthClosed = 5029
+enum Output.FoxyfaceMouthCornerPullLeft = 5057
+enum Output.FoxyfaceMouthCornerPullRight = 5056
+enum Output.FoxyfaceMouthCornerSlantLeft = 5059
+enum Output.FoxyfaceMouthCornerSlantRight = 5058
+enum Output.FoxyfaceMouthDimpleLeft = 5065
+enum Output.FoxyfaceMouthDimpleRight = 5064
+enum Output.FoxyfaceMouthFrownLeft = 5061
+enum Output.FoxyfaceMouthFrownRight = 5060
+enum Output.FoxyfaceMouthLowerDownLeft = 5051
+enum Output.FoxyfaceMouthLowerDownRight = 5050
+enum Output.FoxyfaceMouthLowerLeft = 5055
+enum Output.FoxyfaceMouthLowerRight = 5054
+enum Output.FoxyfaceMouthPressLeft = 5069
+enum Output.FoxyfaceMouthPressRight = 5068
+enum Output.FoxyfaceMouthRaiserLower = 5067
+enum Output.FoxyfaceMouthRaiserUpper = 5066
+enum Output.FoxyfaceMouthStretchLeft = 5063
+enum Output.FoxyfaceMouthStretchRight = 5062
+enum Output.FoxyfaceMouthTightenerLeft = 5071
+enum Output.FoxyfaceMouthTightenerRight = 5070
+enum Output.FoxyfaceMouthUpperDeepenLeft = 5047
+enum Output.FoxyfaceMouthUpperDeepenRight = 5046
+enum Output.FoxyfaceMouthUpperLeft = 5053
+enum Output.FoxyfaceMouthUpperRight = 5052
+enum Output.FoxyfaceMouthUpperUpLeft = 5045
+enum Output.FoxyfaceMouthUpperUpRight = 5044
+enum Output.FoxyfaceNasalConstrictLeft = 5015
+enum Output.FoxyfaceNasalConstrictRight = 5014
+enum Output.FoxyfaceNasalDilationLeft = 5013
+enum Output.FoxyfaceNasalDilationRight = 5012
+enum Output.FoxyfaceNeckFlexLeft = 5087
+enum Output.FoxyfaceNeckFlexRight = 5086
+enum Output.FoxyfaceNoseSneerLeft = 5049
+enum Output.FoxyfaceNoseSneerRight = 5048
+enum Output.FoxyfaceSoftPalateClose = 5084
+enum Output.FoxyfaceThroatSwallow = 5085
+enum Output.FoxyfaceTongueBendDown = 5078
+enum Output.FoxyfaceTongueCurlUp = 5079
+enum Output.FoxyfaceTongueDown = 5074
+enum Output.FoxyfaceTongueFlat = 5081
+enum Output.FoxyfaceTongueLeft = 5076
+enum Output.FoxyfaceTongueOut = 5072
+enum Output.FoxyfaceTongueRight = 5075
+enum Output.FoxyfaceTongueRoll = 5077
+enum Output.FoxyfaceTongueSquish = 5080
+enum Output.FoxyfaceTongueTwistLeft = 5083
+enum Output.FoxyfaceTongueTwistRight = 5082
+enum Output.FoxyfaceTongueUp = 5073
+enum Output.IfacialmocapBrowDownLeft = 3000
+enum Output.IfacialmocapBrowDownRight = 3001
+enum Output.IfacialmocapBrowInnerUp = 3002
+enum Output.IfacialmocapBrowOuterUpLeft = 3003
+enum Output.IfacialmocapBrowOuterUpRight = 3004
+enum Output.IfacialmocapCheekPuff = 3005
+enum Output.IfacialmocapCheekSquintLeft = 3006
+enum Output.IfacialmocapCheekSquintRight = 3007
+enum Output.IfacialmocapEyeBlinkLeft = 3008
+enum Output.IfacialmocapEyeBlinkRight = 3009
+enum Output.IfacialmocapEyeLookDownLeft = 3010
+enum Output.IfacialmocapEyeLookDownRight = 3011
+enum Output.IfacialmocapEyeLookInLeft = 3012
+enum Output.IfacialmocapEyeLookInRight = 3013
+enum Output.IfacialmocapEyeLookOutLeft = 3014
+enum Output.IfacialmocapEyeLookOutRight = 3015
+enum Output.IfacialmocapEyeLookUpLeft = 3016
+enum Output.IfacialmocapEyeLookUpRight = 3017
+enum Output.IfacialmocapEyeSquintLeft = 3018
+enum Output.IfacialmocapEyeSquintRight = 3019
+enum Output.IfacialmocapEyeWideLeft = 3020
+enum Output.IfacialmocapEyeWideRight = 3021
+enum Output.IfacialmocapHeadPositionX = 3053
+enum Output.IfacialmocapHeadPositionY = 3054
+enum Output.IfacialmocapHeadPositionZ = 3055
+enum Output.IfacialmocapHeadRotation = 3052
+enum Output.IfacialmocapJawForward = 3022
+enum Output.IfacialmocapJawLeft = 3023
+enum Output.IfacialmocapJawOpen = 3024
+enum Output.IfacialmocapJawRight = 3025
+enum Output.IfacialmocapLeftEyeRotation = 3057
+enum Output.IfacialmocapMouthClose = 3026
+enum Output.IfacialmocapMouthDimpleLeft = 3027
+enum Output.IfacialmocapMouthDimpleRight = 3028
+enum Output.IfacialmocapMouthFrownLeft = 3029
+enum Output.IfacialmocapMouthFrownRight = 3030
+enum Output.IfacialmocapMouthFunnel = 3031
+enum Output.IfacialmocapMouthLeft = 3032
+enum Output.IfacialmocapMouthLowerDownLeft = 3033
+enum Output.IfacialmocapMouthLowerDownRight = 3034
+enum Output.IfacialmocapMouthPressLeft = 3035
+enum Output.IfacialmocapMouthPressRight = 3036
+enum Output.IfacialmocapMouthPucker = 3037
+enum Output.IfacialmocapMouthRight = 3038
+enum Output.IfacialmocapMouthRollLower = 3039
+enum Output.IfacialmocapMouthRollUpper = 3040
+enum Output.IfacialmocapMouthShrugLower = 3041
+enum Output.IfacialmocapMouthShrugUpper = 3042
+enum Output.IfacialmocapMouthSmileLeft = 3043
+enum Output.IfacialmocapMouthSmileRight = 3044
+enum Output.IfacialmocapMouthStretchLeft = 3045
+enum Output.IfacialmocapMouthStretchRight = 3046
+enum Output.IfacialmocapMouthUpperUpLeft = 3047
+enum Output.IfacialmocapMouthUpperUpRight = 3048
+enum Output.IfacialmocapNoseSneerLeft = 3049
+enum Output.IfacialmocapNoseSneerRight = 3050
+enum Output.IfacialmocapRightEyeRotation = 3056
+enum Output.IfacialmocapTongueOut = 3051
+enum Output.LivelinkBrowDownLeft = 6041
+enum Output.LivelinkBrowDownRight = 6042
+enum Output.LivelinkBrowInnerUp = 6043
+enum Output.LivelinkBrowOuterUpLeft = 6044
+enum Output.LivelinkBrowOuterUpRight = 6045
+enum Output.LivelinkCheekPuff = 6046
+enum Output.LivelinkCheekSquintLeft = 6047
+enum Output.LivelinkCheekSquintRight = 6048
+enum Output.LivelinkEyeBlinkLeft = 6000
+enum Output.LivelinkEyeBlinkRight = 6007
+enum Output.LivelinkEyeLookDownLeft = 6001
+enum Output.LivelinkEyeLookDownRight = 6008
+enum Output.LivelinkEyeLookInLeft = 6002
+enum Output.LivelinkEyeLookInRight = 6009
+enum Output.LivelinkEyeLookOutLeft = 6003
+enum Output.LivelinkEyeLookOutRight = 6010
+enum Output.LivelinkEyeLookUpLeft = 6004
+enum Output.LivelinkEyeLookUpRight = 6011
+enum Output.LivelinkEyeSquintLeft = 6005
+enum Output.LivelinkEyeSquintRight = 6012
+enum Output.LivelinkEyeWideLeft = 6006
+enum Output.LivelinkEyeWideRight = 6013
+enum Output.LivelinkHeadPitch = 6053
+enum Output.LivelinkHeadRoll = 6054
+enum Output.LivelinkHeadYaw = 6052
+enum Output.LivelinkJawForward = 6014
+enum Output.LivelinkJawLeft = 6015
+enum Output.LivelinkJawOpen = 6017
+enum Output.LivelinkJawRight = 6016
+enum Output.LivelinkLeftEyePitch = 6056
+enum Output.LivelinkLeftEyeRoll = 6057
+enum Output.LivelinkLeftEyeYaw = 6055
+enum Output.LivelinkMouthClose = 6018
+enum Output.LivelinkMouthDimpleLeft = 6027
+enum Output.LivelinkMouthDimpleRight = 6028
+enum Output.LivelinkMouthFrownLeft = 6025
+enum Output.LivelinkMouthFrownRight = 6026
+enum Output.LivelinkMouthFunnel = 6019
+enum Output.LivelinkMouthLeft = 6021
+enum Output.LivelinkMouthLowerDownLeft = 6037
+enum Output.LivelinkMouthLowerDownRight = 6038
+enum Output.LivelinkMouthPressLeft = 6035
+enum Output.LivelinkMouthPressRight = 6036
+enum Output.LivelinkMouthPucker = 6020
+enum Output.LivelinkMouthRight = 6022
+enum Output.LivelinkMouthRollLower = 6031
+enum Output.LivelinkMouthRollUpper = 6032
+enum Output.LivelinkMouthShrugLower = 6033
+enum Output.LivelinkMouthShrugUpper = 6034
+enum Output.LivelinkMouthSmileLeft = 6023
+enum Output.LivelinkMouthSmileRight = 6024
+enum Output.LivelinkMouthStretchLeft = 6029
+enum Output.LivelinkMouthStretchRight = 6030
+enum Output.LivelinkMouthUpperUpLeft = 6039
+enum Output.LivelinkMouthUpperUpRight = 6040
+enum Output.LivelinkNoseSneerLeft = 6049
+enum Output.LivelinkNoseSneerRight = 6050
+enum Output.LivelinkRightEyePitch = 6059
+enum Output.LivelinkRightEyeRoll = 6060
+enum Output.LivelinkRightEyeYaw = 6058
+enum Output.LivelinkTongueOut = 6051
+enum Output.MeowfaceBrowDownLeft = 4000
+enum Output.MeowfaceBrowDownRight = 4001
+enum Output.MeowfaceBrowInnerUp = 4002
+enum Output.MeowfaceBrowInnerUpLeft = 4003
+enum Output.MeowfaceBrowInnerUpRight = 4004
+enum Output.MeowfaceBrowOuterUpLeft = 4005
+enum Output.MeowfaceBrowOuterUpRight = 4006
+enum Output.MeowfaceCheekPuff = 4007
+enum Output.MeowfaceEyeBlinkLeft = 4008
+enum Output.MeowfaceEyeBlinkRight = 4009
+enum Output.MeowfaceEyeLookDownLeft = 4010
+enum Output.MeowfaceEyeLookDownRight = 4011
+enum Output.MeowfaceEyeLookInLeft = 4012
+enum Output.MeowfaceEyeLookInRight = 4013
+enum Output.MeowfaceEyeLookOutLeft = 4014
+enum Output.MeowfaceEyeLookOutRight = 4015
+enum Output.MeowfaceEyeLookUpLeft = 4016
+enum Output.MeowfaceEyeLookUpRight = 4017
+enum Output.MeowfaceEyeRotationLeft = 4056
+enum Output.MeowfaceEyeRotationRight = 4057
+enum Output.MeowfaceEyeSquintLeft = 4018
+enum Output.MeowfaceEyeSquintRight = 4019
+enum Output.MeowfaceEyeWideLeft = 4020
+enum Output.MeowfaceEyeWideRight = 4021
+enum Output.MeowfaceHeadDown = 4022
+enum Output.MeowfaceHeadLeft = 4023
+enum Output.MeowfaceHeadRight = 4024
+enum Output.MeowfaceHeadRollLeft = 4025
+enum Output.MeowfaceHeadRollRight = 4026
+enum Output.MeowfaceHeadRotation = 4052
+enum Output.MeowfaceHeadUp = 4027
+enum Output.MeowfaceJawLeft = 4028
+enum Output.MeowfaceJawOpen = 4029
+enum Output.MeowfaceJawRight = 4030
+enum Output.MeowfaceMouthFrownLeft = 4031
+enum Output.MeowfaceMouthFrownRight = 4032
+enum Output.MeowfaceMouthFunnel = 4033
+enum Output.MeowfaceMouthLeft = 4034
+enum Output.MeowfaceMouthLowerDownLeft = 4035
+enum Output.MeowfaceMouthLowerDownRight = 4036
+enum Output.MeowfaceMouthPucker = 4037
+enum Output.MeowfaceMouthRight = 4038
+enum Output.MeowfaceMouthRollLower = 4039
+enum Output.MeowfaceMouthRollUpper = 4040
+enum Output.MeowfaceMouthShrugUpper = 4041
+enum Output.MeowfaceMouthSmileLeft = 4042
+enum Output.MeowfaceMouthSmileRight = 4043
+enum Output.MeowfaceMouthUpperUpLeft = 4044
+enum Output.MeowfaceMouthUpperUpRight = 4045
+enum Output.MeowfaceNoseSneerLeft = 4046
+enum Output.MeowfaceNoseSneerRight = 4047
+enum Output.MeowfacePositionX = 4049
+enum Output.MeowfacePositionY = 4050
+enum Output.MeowfacePositionZ = 4051
+enum Output.MeowfaceTongueOut = 4048
+enum Output.MeowfaceVNyanPosX = 4053
+enum Output.MeowfaceVNyanPosY = 4054
+enum Output.MeowfaceVNyanPosZ = 4055
+enum Output.VrcBrowDownLeft = 2123
+enum Output.VrcBrowDownRight = 2124
+enum Output.VrcBrowInnerUpLeft = 2166
+enum Output.VrcBrowInnerUpRight = 2167
+enum Output.VrcBrowOuterUpLeft = 2168
+enum Output.VrcBrowOuterUpRight = 2169
+enum Output.VrcBrowsDown = 2125
+enum Output.VrcBrowsInnerUp = 2121
+enum Output.VrcBrowsOuterUp = 2122
+enum Output.VrcCheekPuffLeft = 2160
+enum Output.VrcCheekPuffRight = 2159
+enum Output.VrcCheekSquintLeft = 2172
+enum Output.VrcCheekSquintRight = 2173
+enum Output.VrcCheekSuck = 2009
+enum Output.VrcCheeksSquint = 2127
+enum Output.VrcCombinedEyeLid = 2114
+enum Output.VrcCombinedEyeLidExpanded = 2144
+enum Output.VrcCombinedEyeLidExpandedSqueeze = 2145
+enum Output.VrcEyeLidExpanded = 2117
+enum Output.VrcEyeLidExpandedSqueeze = 2120
+enum Output.VrcEyeSquintLeft = 2170
+enum Output.VrcEyeSquintRight = 2171
+enum Output.VrcEyeWiden = 2112
+enum Output.VrcEyesDilation = 2186
+enum Output.VrcEyesPupilDiameter = 2133
+enum Output.VrcEyesSqueeze = 2113
+enum Output.VrcEyesSqueezeToggle = 2151
+enum Output.VrcEyesSquint = 2126
+enum Output.VrcEyesWidenToggle = 2148
+enum Output.VrcEyesX = 2110
+enum Output.VrcEyesY = 2111
+enum Output.VrcJawForward = 2154
+enum Output.VrcJawLeft = 2153
+enum Output.VrcJawOpen = 2000
+enum Output.VrcJawOpenApe = 2032
+enum Output.VrcJawOpenForward = 2037
+enum Output.VrcJawOpenOverlay = 2038
+enum Output.VrcJawOpenPuff = 2033
+enum Output.VrcJawOpenPuffLeft = 2034
+enum Output.VrcJawOpenPuffRight = 2035
+enum Output.VrcJawOpenSuck = 2036
+enum Output.VrcJawRight = 2152
+enum Output.VrcJawX = 2019
+enum Output.VrcLeftEyeLid = 2142
+enum Output.VrcLeftEyeLidExpanded = 2115
+enum Output.VrcLeftEyeLidExpandedSqueeze = 2118
+enum Output.VrcLeftEyeSqueeze = 2140
+enum Output.VrcLeftEyeSqueezeToggle = 2149
+enum Output.VrcLeftEyeWiden = 2138
+enum Output.VrcLeftEyeWidenToggle = 2146
+enum Output.VrcLeftEyeX = 2134
+enum Output.VrcLeftEyeY = 2135
+enum Output.VrcMouthApeShape = 2001
+enum Output.VrcMouthDimple = 2128
+enum Output.VrcMouthDimpleLeft = 2174
+enum Output.VrcMouthDimpleRight = 2175
+enum Output.VrcMouthLower = 2021
+enum Output.VrcMouthLowerDownApe = 2077
+enum Output.VrcMouthLowerDownInside = 2073
+enum Output.VrcMouthLowerDownLeft = 2012
+enum Output.VrcMouthLowerDownLeftApe = 2062
+enum Output.VrcMouthLowerDownLeftLowerInside = 2060
+enum Output.VrcMouthLowerDownLeftOverlay = 2064
+enum Output.VrcMouthLowerDownLeftPout = 2063
+enum Output.VrcMouthLowerDownLeftPuffLeft = 2061
+enum Output.VrcMouthLowerDownLeftSuck = 2065
+enum Output.VrcMouthLowerDownLowerInside = 2072
+enum Output.VrcMouthLowerDownOverlay = 2079
+enum Output.VrcMouthLowerDownPout = 2078
+enum Output.VrcMouthLowerDownPuff = 2074
+enum Output.VrcMouthLowerDownPuffLeft = 2075
+enum Output.VrcMouthLowerDownPuffRight = 2076
+enum Output.VrcMouthLowerDownRight = 2013
+enum Output.VrcMouthLowerDownRightApe = 2068
+enum Output.VrcMouthLowerDownRightLowerInside = 2066
+enum Output.VrcMouthLowerDownRightOverlay = 2070
+enum Output.VrcMouthLowerDownRightPout = 2069
+enum Output.VrcMouthLowerDownRightPuffRight = 2067
+enum Output.VrcMouthLowerDownRightSuck = 2071
+enum Output.VrcMouthLowerDownSuck = 2080
+enum Output.VrcMouthLowerInside = 2015
+enum Output.VrcMouthLowerInsideOverturn = 2082
+enum Output.VrcMouthLowerLeft = 2158
+enum Output.VrcMouthLowerOverlay = 2016
+enum Output.VrcMouthLowerOverturn = 2003
+enum Output.VrcMouthLowerRight = 2157
+enum Output.VrcMouthPout = 2004
+enum Output.VrcMouthPress = 2129
+enum Output.VrcMouthPressLeft = 2176
+enum Output.VrcMouthPressRight = 2177
+enum Output.VrcMouthRaiserLower = 2184
+enum Output.VrcMouthRaiserUpper = 2185
+enum Output.VrcMouthSadLeft = 2007
+enum Output.VrcMouthSadRight = 2008
+enum Output.VrcMouthSmileLeft = 2005
+enum Output.VrcMouthSmileRight = 2006
+enum Output.VrcMouthStretch = 2130
+enum Output.VrcMouthStretchLeft = 2178
+enum Output.VrcMouthStretchRight = 2179
+enum Output.VrcMouthTightener = 2131
+enum Output.VrcMouthTightenerLeft = 2180
+enum Output.VrcMouthTightenerRight = 2181
+enum Output.VrcMouthUpper = 2020
+enum Output.VrcMouthUpperInside = 2014
+enum Output.VrcMouthUpperInsideOverturn = 2081
+enum Output.VrcMouthUpperLeft = 2156
+enum Output.VrcMouthUpperOverturn = 2002
+enum Output.VrcMouthUpperRight = 2155
+enum Output.VrcMouthUpperUpApe = 2056
+enum Output.VrcMouthUpperUpInside = 2052
+enum Output.VrcMouthUpperUpLeft = 2010
+enum Output.VrcMouthUpperUpLeftApe = 2041
+enum Output.VrcMouthUpperUpLeftOverlay = 2043
+enum Output.VrcMouthUpperUpLeftPout = 2042
+enum Output.VrcMouthUpperUpLeftPuffLeft = 2040
+enum Output.VrcMouthUpperUpLeftSuck = 2044
+enum Output.VrcMouthUpperUpLeftUpperInside = 2039
+enum Output.VrcMouthUpperUpOverlay = 2058
+enum Output.VrcMouthUpperUpPout = 2057
+enum Output.VrcMouthUpperUpPuff = 2053
+enum Output.VrcMouthUpperUpPuffLeft = 2054
+enum Output.VrcMouthUpperUpPuffRight = 2055
+enum Output.VrcMouthUpperUpRight = 2011
+enum Output.VrcMouthUpperUpRightApe = 2047
+enum Output.VrcMouthUpperUpRightOverlay = 2049
+enum Output.VrcMouthUpperUpRightPout = 2048
+enum Output.VrcMouthUpperUpRightPuffRight = 2046
+enum Output.VrcMouthUpperUpRightSuck = 2050
+enum Output.VrcMouthUpperUpRightUpperInside = 2045
+enum Output.VrcMouthUpperUpSuck = 2059
+enum Output.VrcMouthUpperUpUpperInside = 2051
+enum Output.VrcMouthX = 2022
+enum Output.VrcNativeEyesClosedAmount = 2900
+enum Output.VrcNativeFaceBrowInnerUpLeft = 2423
+enum Output.VrcNativeFaceBrowInnerUpRight = 2422
+enum Output.VrcNativeFaceBrowLowererLeft = 2421
+enum Output.VrcNativeFaceBrowLowererRight = 2420
+enum Output.VrcNativeFaceBrowOuterUpLeft = 2425
+enum Output.VrcNativeFaceBrowOuterUpRight = 2424
+enum Output.VrcNativeFaceBrowPinchLeft = 2419
+enum Output.VrcNativeFaceBrowPinchRight = 2418
+enum Output.VrcNativeFaceCheekPuffLeft = 2433
+enum Output.VrcNativeFaceCheekPuffRight = 2432
+enum Output.VrcNativeFaceCheekSquintLeft = 2431
+enum Output.VrcNativeFaceCheekSquintRight = 2430
+enum Output.VrcNativeFaceCheekSuckLeft = 2435
+enum Output.VrcNativeFaceCheekSuckRight = 2434
+enum Output.VrcNativeFaceEyeClosedLeft = 2409
+enum Output.VrcNativeFaceEyeClosedRight = 2408
+enum Output.VrcNativeFaceEyeConstrictLeft = 2413
+enum Output.VrcNativeFaceEyeConstrictRight = 2412
+enum Output.VrcNativeFaceEyeDilationLeft = 2411
+enum Output.VrcNativeFaceEyeDilationRight = 2410
+enum Output.VrcNativeFaceEyeLookDownLeft = 2407
+enum Output.VrcNativeFaceEyeLookDownRight = 2403
+enum Output.VrcNativeFaceEyeLookInLeft = 2405
+enum Output.VrcNativeFaceEyeLookInRight = 2401
+enum Output.VrcNativeFaceEyeLookOutLeft = 2404
+enum Output.VrcNativeFaceEyeLookOutRight = 2400
+enum Output.VrcNativeFaceEyeLookUpLeft = 2406
+enum Output.VrcNativeFaceEyeLookUpRight = 2402
+enum Output.VrcNativeFaceEyeSquintLeft = 2415
+enum Output.VrcNativeFaceEyeSquintRight = 2414
+enum Output.VrcNativeFaceEyeWideLeft = 2417
+enum Output.VrcNativeFaceEyeWideRight = 2416
+enum Output.VrcNativeFaceJawBackward = 2440
+enum Output.VrcNativeFaceJawClench = 2441
+enum Output.VrcNativeFaceJawForward = 2439
+enum Output.VrcNativeFaceJawLeft = 2438
+enum Output.VrcNativeFaceJawMandibleRaise = 2442
+enum Output.VrcNativeFaceJawOpen = 2436
+enum Output.VrcNativeFaceJawRight = 2437
+enum Output.VrcNativeFaceLipFunnelLowerLeft = 2453
+enum Output.VrcNativeFaceLipFunnelLowerRight = 2452
+enum Output.VrcNativeFaceLipFunnelUpperLeft = 2451
+enum Output.VrcNativeFaceLipFunnelUpperRight = 2450
+enum Output.VrcNativeFaceLipPuckerLowerLeft = 2457
+enum Output.VrcNativeFaceLipPuckerLowerRight = 2456
+enum Output.VrcNativeFaceLipPuckerUpperLeft = 2455
+enum Output.VrcNativeFaceLipPuckerUpperRight = 2454
+enum Output.VrcNativeFaceLipSuckCornerLeft = 2449
+enum Output.VrcNativeFaceLipSuckCornerRight = 2448
+enum Output.VrcNativeFaceLipSuckLowerLeft = 2447
+enum Output.VrcNativeFaceLipSuckLowerRight = 2446
+enum Output.VrcNativeFaceLipSuckUpperLeft = 2445
+enum Output.VrcNativeFaceLipSuckUpperRight = 2444
+enum Output.VrcNativeFaceMouthClosed = 2443
+enum Output.VrcNativeFaceMouthCornerPullLeft = 2471
+enum Output.VrcNativeFaceMouthCornerPullRight = 2470
+enum Output.VrcNativeFaceMouthCornerSlantLeft = 2473
+enum Output.VrcNativeFaceMouthCornerSlantRight = 2472
+enum Output.VrcNativeFaceMouthDimpleLeft = 2479
+enum Output.VrcNativeFaceMouthDimpleRight = 2478
+enum Output.VrcNativeFaceMouthFrownLeft = 2475
+enum Output.VrcNativeFaceMouthFrownRight = 2474
+enum Output.VrcNativeFaceMouthLowerDownLeft = 2465
+enum Output.VrcNativeFaceMouthLowerDownRight = 2464
+enum Output.VrcNativeFaceMouthLowerLeft = 2469
+enum Output.VrcNativeFaceMouthLowerRight = 2468
+enum Output.VrcNativeFaceMouthPressLeft = 2483
+enum Output.VrcNativeFaceMouthPressRight = 2482
+enum Output.VrcNativeFaceMouthRaiserLower = 2481
+enum Output.VrcNativeFaceMouthRaiserUpper = 2480
+enum Output.VrcNativeFaceMouthStretchLeft = 2477
+enum Output.VrcNativeFaceMouthStretchRight = 2476
+enum Output.VrcNativeFaceMouthTightenerLeft = 2485
+enum Output.VrcNativeFaceMouthTightenerRight = 2484
+enum Output.VrcNativeFaceMouthUpperDeepenLeft = 2461
+enum Output.VrcNativeFaceMouthUpperDeepenRight = 2460
+enum Output.VrcNativeFaceMouthUpperLeft = 2467
+enum Output.VrcNativeFaceMouthUpperRight = 2466
+enum Output.VrcNativeFaceMouthUpperUpLeft = 2459
+enum Output.VrcNativeFaceMouthUpperUpRight = 2458
+enum Output.VrcNativeFaceNasalConstrictLeft = 2429
+enum Output.VrcNativeFaceNasalConstrictRight = 2428
+enum Output.VrcNativeFaceNasalDilationLeft = 2427
+enum Output.VrcNativeFaceNasalDilationRight = 2426
+enum Output.VrcNativeFaceNeckFlexLeft = 2501
+enum Output.VrcNativeFaceNeckFlexRight = 2500
+enum Output.VrcNativeFaceNoseSneerLeft = 2463
+enum Output.VrcNativeFaceNoseSneerRight = 2462
+enum Output.VrcNativeFaceSoftPalateClose = 2498
+enum Output.VrcNativeFaceThroatSwallow = 2499
+enum Output.VrcNativeFaceTongueBendDown = 2492
+enum Output.VrcNativeFaceTongueCurlUp = 2493
+enum Output.VrcNativeFaceTongueDown = 2488
+enum Output.VrcNativeFaceTongueFlat = 2495
+enum Output.VrcNativeFaceTongueLeft = 2490
+enum Output.VrcNativeFaceTongueOut = 2486
+enum Output.VrcNativeFaceTongueRight = 2489
+enum Output.VrcNativeFaceTongueRoll = 2491
+enum Output.VrcNativeFaceTongueSquish = 2494
+enum Output.VrcNativeFaceTongueTwistLeft = 2497
+enum Output.VrcNativeFaceTongueTwistRight = 2496
+enum Output.VrcNativeFaceTongueUp = 2487
+enum Output.VrcNativeLeftRightPitchYaw = 2901
+enum Output.VrcNoseSneer = 2132
+enum Output.VrcNoseSneerLeft = 2182
+enum Output.VrcNoseSneerRight = 2183
+enum Output.VrcPuffLeftLowerOverturn = 2102
+enum Output.VrcPuffLeftOverturn = 2103
+enum Output.VrcPuffLeftUpperOverturn = 2101
+enum Output.VrcPuffLowerOverturn = 2108
+enum Output.VrcPuffOverturn = 2109
+enum Output.VrcPuffRightLowerOverturn = 2105
+enum Output.VrcPuffRightOverturn = 2106
+enum Output.VrcPuffRightUpperOverturn = 2104
+enum Output.VrcPuffSuck = 2031
+enum Output.VrcPuffSuckLeft = 2029
+enum Output.VrcPuffSuckRight = 2030
+enum Output.VrcPuffUpperOverturn = 2107
+enum Output.VrcRightEyeLid = 2143
+enum Output.VrcRightEyeLidExpanded = 2116
+enum Output.VrcRightEyeLidExpandedSqueeze = 2119
+enum Output.VrcRightEyeSqueeze = 2141
+enum Output.VrcRightEyeSqueezeToggle = 2150
+enum Output.VrcRightEyeWiden = 2139
+enum Output.VrcRightEyeWidenToggle = 2147
+enum Output.VrcRightEyeX = 2136
+enum Output.VrcRightEyeY = 2137
+enum Output.VrcSmileApe = 2098
+enum Output.VrcSmileLeftApe = 2086
+enum Output.VrcSmileLeftLowerOverturn = 2084
+enum Output.VrcSmileLeftOverlay = 2087
+enum Output.VrcSmileLeftOverturn = 2085
+enum Output.VrcSmileLeftPout = 2088
+enum Output.VrcSmileLeftUpperOverturn = 2083
+enum Output.VrcSmileLowerOverturn = 2096
+enum Output.VrcSmileOverlay = 2099
+enum Output.VrcSmileOverturn = 2097
+enum Output.VrcSmilePout = 2100
+enum Output.VrcSmileRightApe = 2092
+enum Output.VrcSmileRightLowerOverturn = 2090
+enum Output.VrcSmileRightOverlay = 2093
+enum Output.VrcSmileRightOverturn = 2091
+enum Output.VrcSmileRightPout = 2094
+enum Output.VrcSmileRightUpperOverturn = 2089
+enum Output.VrcSmileSad = 2025
+enum Output.VrcSmileSadLeft = 2023
+enum Output.VrcSmileSadRight = 2024
+enum Output.VrcSmileUpperOverturn = 2095
+enum Output.VrcTongueDown = 2162
+enum Output.VrcTongueLeft = 2163
+enum Output.VrcTongueLongStep1 = 2017
+enum Output.VrcTongueLongStep2 = 2018
+enum Output.VrcTongueRight = 2164
+enum Output.VrcTongueRoll = 2165
+enum Output.VrcTongueSteps = 2028
+enum Output.VrcTongueUp = 2161
+enum Output.VrcTongueX = 2026
+enum Output.VrcTongueY = 2027
+enum Output.VrcV2BrowDown = 1118
+enum Output.VrcV2BrowDownLeft = 1090
+enum Output.VrcV2BrowDownRight = 1091
+enum Output.VrcV2BrowExpression = 1123
+enum Output.VrcV2BrowExpressionLeft = 1121
+enum Output.VrcV2BrowExpressionRight = 1122
+enum Output.VrcV2BrowInnerUp = 1119
+enum Output.VrcV2BrowInnerUpLeft = 1009
+enum Output.VrcV2BrowInnerUpRight = 1008
+enum Output.VrcV2BrowLowererLeft = 1007
+enum Output.VrcV2BrowLowererRight = 1006
+enum Output.VrcV2BrowOuterUp = 1120
+enum Output.VrcV2BrowOuterUpLeft = 1011
+enum Output.VrcV2BrowOuterUpRight = 1010
+enum Output.VrcV2BrowPinchLeft = 1005
+enum Output.VrcV2BrowPinchRight = 1004
+enum Output.VrcV2BrowUp = 1117
+enum Output.VrcV2BrowUpLeft = 1088
+enum Output.VrcV2BrowUpRight = 1089
+enum Output.VrcV2CheekPuffLeft = 1019
+enum Output.VrcV2CheekPuffRight = 1018
+enum Output.VrcV2CheekPuffSuck = 1129
+enum Output.VrcV2CheekPuffSuckLeft = 1127
+enum Output.VrcV2CheekPuffSuckRight = 1128
+enum Output.VrcV2CheekSquint = 1126
+enum Output.VrcV2CheekSquintLeft = 1017
+enum Output.VrcV2CheekSquintRight = 1016
+enum Output.VrcV2CheekSuck = 1130
+enum Output.VrcV2CheekSuckLeft = 1021
+enum Output.VrcV2CheekSuckRight = 1020
+enum Output.VrcV2EyeClosed = 1107
+enum Output.VrcV2EyeClosedLeft = 1105
+enum Output.VrcV2EyeClosedRight = 1106
+enum Output.VrcV2EyeLeftX = 1098
+enum Output.VrcV2EyeLeftY = 1099
+enum Output.VrcV2EyeLid = 1111
+enum Output.VrcV2EyeLidLeft = 1109
+enum Output.VrcV2EyeLidRight = 1110
+enum Output.VrcV2EyeOpen = 1104
+enum Output.VrcV2EyeOpenLeft = 1102
+enum Output.VrcV2EyeOpenRight = 1103
+enum Output.VrcV2EyeRightX = 1100
+enum Output.VrcV2EyeRightY = 1101
+enum Output.VrcV2EyeSquint = 1112
+enum Output.VrcV2EyeSquintLeft = 1001
+enum Output.VrcV2EyeSquintRight = 1000
+enum Output.VrcV2EyeWide = 1108
+enum Output.VrcV2EyeWideLeft = 1003
+enum Output.VrcV2EyeWideRight = 1002
+enum Output.VrcV2EyeX = 1096
+enum Output.VrcV2EyeY = 1097
+enum Output.VrcV2EyesSquint = 1113
+enum Output.VrcV2HeadPitch = 1176
+enum Output.VrcV2HeadPosX = 1178
+enum Output.VrcV2HeadPosY = 1179
+enum Output.VrcV2HeadPosZ = 1180
+enum Output.VrcV2HeadRoll = 1177
+enum Output.VrcV2HeadYaw = 1175
+enum Output.VrcV2JawBackward = 1026
+enum Output.VrcV2JawClench = 1027
+enum Output.VrcV2JawForward = 1025
+enum Output.VrcV2JawLeft = 1024
+enum Output.VrcV2JawMandibleRaise = 1028
+enum Output.VrcV2JawOpen = 1022
+enum Output.VrcV2JawRight = 1023
+enum Output.VrcV2JawX = 1124
+enum Output.VrcV2JawZ = 1125
+enum Output.VrcV2LipFunnel = 1136
+enum Output.VrcV2LipFunnelLower = 1135
+enum Output.VrcV2LipFunnelLowerLeft = 1039
+enum Output.VrcV2LipFunnelLowerRight = 1038
+enum Output.VrcV2LipFunnelUpper = 1134
+enum Output.VrcV2LipFunnelUpperLeft = 1037
+enum Output.VrcV2LipFunnelUpperRight = 1036
+enum Output.VrcV2LipPucker = 1141
+enum Output.VrcV2LipPuckerLeft = 1139
+enum Output.VrcV2LipPuckerLower = 1138
+enum Output.VrcV2LipPuckerLowerLeft = 1043
+enum Output.VrcV2LipPuckerLowerRight = 1042
+enum Output.VrcV2LipPuckerRight = 1140
+enum Output.VrcV2LipPuckerUpper = 1137
+enum Output.VrcV2LipPuckerUpperLeft = 1041
+enum Output.VrcV2LipPuckerUpperRight = 1040
+enum Output.VrcV2LipSuck = 1133
+enum Output.VrcV2LipSuckCornerLeft = 1035
+enum Output.VrcV2LipSuckCornerRight = 1034
+enum Output.VrcV2LipSuckFunnelLower = 1145
+enum Output.VrcV2LipSuckFunnelLowerLeft = 1146
+enum Output.VrcV2LipSuckFunnelLowerRight = 1147
+enum Output.VrcV2LipSuckFunnelUpper = 1142
+enum Output.VrcV2LipSuckFunnelUpperLeft = 1143
+enum Output.VrcV2LipSuckFunnelUpperRight = 1144
+enum Output.VrcV2LipSuckLower = 1132
+enum Output.VrcV2LipSuckLowerLeft = 1033
+enum Output.VrcV2LipSuckLowerRight = 1032
+enum Output.VrcV2LipSuckUpper = 1131
+enum Output.VrcV2LipSuckUpperLeft = 1031
+enum Output.VrcV2LipSuckUpperRight = 1030
+enum Output.VrcV2MouthClosed = 1029
+enum Output.VrcV2MouthCornerPullLeft = 1057
+enum Output.VrcV2MouthCornerPullRight = 1056
+enum Output.VrcV2MouthCornerSlantLeft = 1059
+enum Output.VrcV2MouthCornerSlantRight = 1058
+enum Output.VrcV2MouthCornerY = 1164
+enum Output.VrcV2MouthCornerYLeft = 1162
+enum Output.VrcV2MouthCornerYRight = 1163
+enum Output.VrcV2MouthDimple = 1157
+enum Output.VrcV2MouthDimpleLeft = 1065
+enum Output.VrcV2MouthDimpleRight = 1064
+enum Output.VrcV2MouthFrownLeft = 1061
+enum Output.VrcV2MouthFrownRight = 1060
+enum Output.VrcV2MouthLowerDown = 1152
+enum Output.VrcV2MouthLowerDownLeft = 1051
+enum Output.VrcV2MouthLowerDownRight = 1050
+enum Output.VrcV2MouthLowerLeft = 1055
+enum Output.VrcV2MouthLowerRight = 1054
+enum Output.VrcV2MouthLowerX = 1149
+enum Output.VrcV2MouthOpen = 1153
+enum Output.VrcV2MouthPress = 1156
+enum Output.VrcV2MouthPressLeft = 1069
+enum Output.VrcV2MouthPressRight = 1068
+enum Output.VrcV2MouthRaiserLower = 1067
+enum Output.VrcV2MouthRaiserUpper = 1066
+enum Output.VrcV2MouthSadLeft = 1094
+enum Output.VrcV2MouthSadRight = 1095
+enum Output.VrcV2MouthSmileLeft = 1092
+enum Output.VrcV2MouthSmileRight = 1093
+enum Output.VrcV2MouthStretch = 1154
+enum Output.VrcV2MouthStretchLeft = 1063
+enum Output.VrcV2MouthStretchRight = 1062
+enum Output.VrcV2MouthTightener = 1155
+enum Output.VrcV2MouthTightenerLeft = 1071
+enum Output.VrcV2MouthTightenerRight = 1070
+enum Output.VrcV2MouthTightenerStretch = 1159
+enum Output.VrcV2MouthTightenerStretchLeft = 1160
+enum Output.VrcV2MouthTightenerStretchRight = 1161
+enum Output.VrcV2MouthUpperDeepenLeft = 1047
+enum Output.VrcV2MouthUpperDeepenRight = 1046
+enum Output.VrcV2MouthUpperLeft = 1053
+enum Output.VrcV2MouthUpperRight = 1052
+enum Output.VrcV2MouthUpperUp = 1151
+enum Output.VrcV2MouthUpperUpLeft = 1045
+enum Output.VrcV2MouthUpperUpRight = 1044
+enum Output.VrcV2MouthUpperX = 1148
+enum Output.VrcV2MouthX = 1150
+enum Output.VrcV2NasalConstrictLeft = 1015
+enum Output.VrcV2NasalConstrictRight = 1014
+enum Output.VrcV2NasalDilationLeft = 1013
+enum Output.VrcV2NasalDilationRight = 1012
+enum Output.VrcV2NeckFlexLeft = 1087
+enum Output.VrcV2NeckFlexRight = 1086
+enum Output.VrcV2NoseSneer = 1158
+enum Output.VrcV2NoseSneerLeft = 1049
+enum Output.VrcV2NoseSneerRight = 1048
+enum Output.VrcV2PupilDiameter = 1116
+enum Output.VrcV2PupilDiameterLeft = 1114
+enum Output.VrcV2PupilDiameterRight = 1115
+enum Output.VrcV2PupilDilation = 1181
+enum Output.VrcV2SmileFrown = 1167
+enum Output.VrcV2SmileFrownLeft = 1165
+enum Output.VrcV2SmileFrownRight = 1166
+enum Output.VrcV2SmileSad = 1170
+enum Output.VrcV2SmileSadLeft = 1168
+enum Output.VrcV2SmileSadRight = 1169
+enum Output.VrcV2SoftPalateClose = 1084
+enum Output.VrcV2ThroatSwallow = 1085
+enum Output.VrcV2TongueArchY = 1173
+enum Output.VrcV2TongueBendDown = 1078
+enum Output.VrcV2TongueCurlUp = 1079
+enum Output.VrcV2TongueDown = 1074
+enum Output.VrcV2TongueFlat = 1081
+enum Output.VrcV2TongueLeft = 1076
+enum Output.VrcV2TongueOut = 1072
+enum Output.VrcV2TongueRight = 1075
+enum Output.VrcV2TongueRoll = 1077
+enum Output.VrcV2TongueShape = 1174
+enum Output.VrcV2TongueSquish = 1080
+enum Output.VrcV2TongueTwistLeft = 1083
+enum Output.VrcV2TongueTwistRight = 1082
+enum Output.VrcV2TongueUp = 1073
+enum Output.VrcV2TongueX = 1171
+enum Output.VrcV2TongueY = 1172
+enum OutputPart.Lower = 2
+enum OutputPart.Upper = 1
+enum OutputPart.Whole = 0
+enum Parameter.BrowInnerUpLeft = 9
+enum Parameter.BrowInnerUpRight = 8
+enum Parameter.BrowLowererLeft = 7
+enum Parameter.BrowLowererRight = 6
+enum Parameter.BrowOuterUpLeft = 11
+enum Parameter.BrowOuterUpRight = 10
+enum Parameter.BrowPinchLeft = 5
+enum Parameter.BrowPinchRight = 4
+enum Parameter.CheekPuffLeft = 19
+enum Parameter.CheekPuffRight = 18
+enum Parameter.CheekSquintLeft = 17
+enum Parameter.CheekSquintRight = 16
+enum Parameter.CheekSuckLeft = 21
+enum Parameter.CheekSuckRight = 20
+enum Parameter.EyeClosedLeft = 89
+enum Parameter.EyeClosedRight = 88
+enum Parameter.EyeLookDownLeft = 95
+enum Parameter.EyeLookDownRight = 91
+enum Parameter.EyeLookInLeft = 96
+enum Parameter.EyeLookInRight = 92
+enum Parameter.EyeLookOutLeft = 97
+enum Parameter.EyeLookOutRight = 93
+enum Parameter.EyeLookUpLeft = 94
+enum Parameter.EyeLookUpRight = 90
+enum Parameter.EyeRotationLeft = 105
+enum Parameter.EyeRotationRight = 104
+enum Parameter.EyeSquintLeft = 1
+enum Parameter.EyeSquintRight = 0
+enum Parameter.EyeWideLeft = 3
+enum Parameter.EyeWideRight = 2
+enum Parameter.HeadPositionX = 100
+enum Parameter.HeadPositionY = 101
+enum Parameter.HeadPositionZ = 102
+enum Parameter.HeadRotation = 103
+enum Parameter.JawBackward = 26
+enum Parameter.JawClench = 27
+enum Parameter.JawForward = 25
+enum Parameter.JawLeft = 24
+enum Parameter.JawMandibleRaise = 28
+enum Parameter.JawOpen = 22
+enum Parameter.JawRight = 23
+enum Parameter.LipFunnelLowerLeft = 39
+enum Parameter.LipFunnelLowerRight = 38
+enum Parameter.LipFunnelUpperLeft = 37
+enum Parameter.LipFunnelUpperRight = 36
+enum Parameter.LipPuckerLowerLeft = 43
+enum Parameter.LipPuckerLowerRight = 42
+enum Parameter.LipPuckerUpperLeft = 41
+enum Parameter.LipPuckerUpperRight = 40
+enum Parameter.LipSuckCornerLeft = 35
+enum Parameter.LipSuckCornerRight = 34
+enum Parameter.LipSuckLowerLeft = 33
+enum Parameter.LipSuckLowerRight = 32
+enum Parameter.LipSuckUpperLeft = 31
+enum Parameter.LipSuckUpperRight = 30
+enum Parameter.MouthClosed = 29
+enum Parameter.MouthCornerPullLeft = 57
+enum Parameter.MouthCornerPullRight = 56
+enum Parameter.MouthCornerSlantLeft = 59
+enum Parameter.MouthCornerSlantRight = 58
+enum Parameter.MouthDimpleLeft = 65
+enum Parameter.MouthDimpleRight = 64
+enum Parameter.MouthFrownLeft = 61
+enum Parameter.MouthFrownRight = 60
+enum Parameter.MouthLowerDownLeft = 51
+enum Parameter.MouthLowerDownRight = 50
+enum Parameter.MouthLowerLeft = 55
+enum Parameter.MouthLowerRight = 54
+enum Parameter.MouthPressLeft = 69
+enum Parameter.MouthPressRight = 68
+enum Parameter.MouthRaiserLower = 67
+enum Parameter.MouthRaiserUpper = 66
+enum Parameter.MouthStretchLeft = 63
+enum Parameter.MouthStretchRight = 62
+enum Parameter.MouthTightenerLeft = 71
+enum Parameter.MouthTightenerRight = 70
+enum Parameter.MouthUpperDeepenLeft = 47
+enum Parameter.MouthUpperDeepenRight = 46
+enum Parameter.MouthUpperLeft = 53
+enum Parameter.MouthUpperRight = 52
+enum Parameter.MouthUpperUpLeft = 45
+enum Parameter.MouthUpperUpRight = 44
+enum Parameter.NasalConstrictLeft = 15
+enum Parameter.NasalConstrictRight = 14
+enum Parameter.NasalDilationLeft = 13
+enum Parameter.NasalDilationRight = 12
+enum Parameter.NeckFlexLeft = 87
+enum Parameter.NeckFlexRight = 86
+enum Parameter.NoseSneerLeft = 49
+enum Parameter.NoseSneerRight = 48
+enum Parameter.PupilDiameterLeft = 99
+enum Parameter.PupilDiameterRight = 98
+enum Parameter.SoftPalateClose = 84
+enum Parameter.ThroatSwallow = 85
+enum Parameter.TongueBendDown = 78
+enum Parameter.TongueCurlUp = 79
+enum Parameter.TongueDown = 74
+enum Parameter.TongueFlat = 81
+enum Parameter.TongueLeft = 76
+enum Parameter.TongueOut = 72
+enum Parameter.TongueRight = 75
+enum Parameter.TongueRoll = 77
+enum Parameter.TongueSquish = 80
+enum Parameter.TongueTwistLeft = 83
+enum Parameter.TongueTwistRight = 82
+enum Parameter.TongueUp = 73
+enum Protocol.Babble = 6
+enum Protocol.Foxyface = 4
+enum Protocol.Ifacialmocap = 2
+enum Protocol.Livelink = 5
+enum Protocol.Meowface = 3
+enum Protocol.Vrchat = 1
+enum SolverMode.Exact = 1
+enum SolverMode.Graph = 2
+enum SolverMode.Smooth = 0
+enum StepKind.Calibration = 1
+enum StepKind.Curve = 2
+enum StepKind.NoiseFilter = 4
+enum StepKind.OneEuro = 3
+enum StepKind.RotationCalibration = 5
+enum StepKind.RotationOneEuro = 6
+interface AvatarConfigurator
+interface ConnectionFilter
+static class BlendshapeRouterLibrary
+struct AvatarParameter
+struct AvatarRequest
+struct BabbleOptions
+struct BoltFFIResult<TOk, TErr>
+struct CalculatedFrame
+struct CalculatedParameter
+struct ConnectionConfig
+struct ConnectionInfo
+struct ConnectionRequest
+struct Diagnostics
+struct DisabledOutput
+struct Event
+struct FoxyfaceOptions
+struct IfacialmocapOptions
+struct LivelinkOptions
+struct LogRecord
+struct MeowfaceOptions
+struct OscNode
+struct OscReadResult
+struct OscWrite
+struct OutputInfo
+struct Quaternion
+struct RouterError
+struct Step
+struct VrchatOptions

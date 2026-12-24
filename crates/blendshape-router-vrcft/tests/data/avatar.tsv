@@ -1,0 +1,1534 @@
+name	/avatar/parameters/v2/BrowDownLeft2	T	v2/BrowDownLeft	bit 1
+name	/avatar/parameters/Лицо/BrowDownLeftNegative	T	BrowDownLeft	negative
+name	/avatar/parameters/v2/BrowDownLeft 	T	-	-
+name	/avatar/parameters/FT/BrowDownLeft	f	BrowDownLeft	number
+name	/avatar/parameters/a b/BrowDownRight12	f	-	-
+name	/avatar/parameters/Лицо/BrowDownRight1Negative	T	-	-
+name	/avatar/parameters/BrowDownRight1Negative	T	-	-
+name	/avatar/parameters/BrowDownRight4294967296	f	-	-
+name	/avatar/parameters/FT/BrowInnerUpLeft01	f	-	-
+name	/avatar/parameters/a b/BrowInnerUpLeftX	f	-	-
+name	/avatar/parameters/a b/BrowInnerUpLeft01	T	BrowInnerUpLeft	bit 0
+name	/avatar/parameters/a b/BrowInnerUpLeft 	f	-	-
+name	/avatar/parameters/BrowInnerUpRight4294967296	f	-	-
+name	/avatar/parameters/BrowInnerUpRight1	T	BrowInnerUpRight	bit 0
+name	/avatar/parameters/FT/BrowInnerUpRight128	f	-	-
+name	/avatar/parameters/BrowInnerUpRight	T	BrowInnerUpRight	bool
+name	/avatar/parameters/FT/BrowOuterUpLeft8	T	BrowOuterUpLeft	bit 3
+name	/avatar/parameters/v2/BrowOuterUpLeft8	T	v2/BrowOuterUpLeft	bit 3
+name	/avatar/parameters/Лицо/BrowOuterUpLeft	T	BrowOuterUpLeft	bool
+name	/avatar/parameters/v2/BrowOuterUpLeft16	T	v2/BrowOuterUpLeft	bit 4
+name	/avatar/parameters/a b/BrowOuterUpRight4	f	-	-
+name	/avatar/parameters/v2/BrowOuterUpRight 	T	-	-
+name	/avatar/parameters/FT/BrowOuterUpRight	T	BrowOuterUpRight	bool
+name	/avatar/parameters/a b/BrowOuterUpRightX	T	-	-
+name	/avatar/parameters/MyBrowsDown128	T	BrowsDown	bit 7
+name	/avatar/parameters/a b/BrowsDown128	f	-	-
+name	/avatar/parameters/v2/BrowsDown8	T	BrowsDown	bit 3
+name	/avatar/parameters/MyBrowsDown	f	BrowsDown	number
+name	/avatar/parameters/MyBrowsInnerUp3	T	-	-
+name	/avatar/parameters/v2/BrowsInnerUp	T	BrowsInnerUp	bool
+name	/avatar/parameters/FT/BrowsInnerUp	T	BrowsInnerUp	bool
+name	/avatar/parameters/Лицо/BrowsInnerUp1	f	-	-
+name	/avatar/parameters/MyBrowsOuterUp	f	BrowsOuterUp	number
+name	/avatar/parameters/Лицо/BrowsOuterUp1Negative	T	-	-
+name	/avatar/parameters/Лицо/BrowsOuterUp01	f	-	-
+name	/avatar/parameters/BrowsOuterUpX	f	-	-
+name	/avatar/parameters/FT/CheekPuffLeft	T	CheekPuffLeft	bool
+name	/avatar/parameters/FT/CheekPuffLeft4	T	CheekPuffLeft	bit 2
+name	/avatar/parameters/Лицо/CheekPuffLeft4294967296	T	-	-
+name	/avatar/parameters/Лицо/CheekPuffLeft1	T	CheekPuffLeft	bit 0
+name	/avatar/parameters/a b/CheekPuffRight2	f	-	-
+name	/avatar/parameters/MyCheekPuffRight128	T	CheekPuffRight	bit 7
+name	/avatar/parameters/a b/CheekPuffRight 	f	-	-
+name	/avatar/parameters/MyCheekPuffRight01	T	CheekPuffRight	bit 0
+name	/avatar/parameters/MyCheekSquintLeft1Negative	f	-	-
+name	/avatar/parameters/MyCheekSquintLeft3	T	-	-
+name	/avatar/parameters/FT/CheekSquintLeft4294967296	f	-	-
+name	/avatar/parameters/v2/CheekSquintLeft0	f	-	-
+name	/avatar/parameters/a b/CheekSquintRightNegative	T	CheekSquintRight	negative
+name	/avatar/parameters/a b/CheekSquintRightX	T	-	-
+name	/avatar/parameters/v2/CheekSquintRight16	T	v2/CheekSquintRight	bit 4
+name	/avatar/parameters/v2/CheekSquintRight2	T	v2/CheekSquintRight	bit 1
+name	/avatar/parameters/CheekSuckNegative1	T	-	-
+name	/avatar/parameters/CheekSuck 	T	-	-
+name	/avatar/parameters/v2/CheekSuck0	T	-	-
+name	/avatar/parameters/Лицо/CheekSuck128	f	-	-
+name	/avatar/parameters/CheeksSquint2	f	-	-
+name	/avatar/parameters/MyCheeksSquint	f	CheeksSquint	number
+name	/avatar/parameters/Лицо/CheeksSquint8	f	-	-
+name	/avatar/parameters/MyCheeksSquint3	f	-	-
+name	/avatar/parameters/CombinedEyeLidNegative	T	CombinedEyeLid	negative
+name	/avatar/parameters/MyCombinedEyeLid1	T	CombinedEyeLid	bit 0
+name	/avatar/parameters/v2/CombinedEyeLid1	T	CombinedEyeLid	bit 0
+name	/avatar/parameters/v2/CombinedEyeLid128	f	-	-
+name	/avatar/parameters/FT/EyeLidExpanded01	T	EyeLidExpanded	bit 0
+name	/avatar/parameters/Лицо/EyeLidExpanded	T	EyeLidExpanded	bool
+name	/avatar/parameters/FT/EyeLidExpanded16	f	-	-
+name	/avatar/parameters/v2/EyeLidExpanded3	T	-	-
+name	/avatar/parameters/a b/EyeLidExpandedSqueeze01	T	EyeLidExpandedSqueeze	bit 0
+name	/avatar/parameters/FT/EyeLidExpandedSqueezeNegative1	T	-	-
+name	/avatar/parameters/a b/EyeLidExpandedSqueeze	T	EyeLidExpandedSqueeze	bool
+name	/avatar/parameters/MyEyeLidExpandedSqueeze	T	EyeLidExpandedSqueeze	bool
+name	/avatar/parameters/FT/EyeSquintLeftX	T	-	-
+name	/avatar/parameters/EyeSquintLeft4	f	-	-
+name	/avatar/parameters/a b/EyeSquintLeft01	T	EyeSquintLeft	bit 0
+name	/avatar/parameters/EyeSquintLeft01	f	-	-
+name	/avatar/parameters/EyeSquintRight2	T	EyeSquintRight	bit 1
+name	/avatar/parameters/EyeSquintRight	f	EyeSquintRight	number
+name	/avatar/parameters/Лицо/EyeSquintRightX	T	-	-
+name	/avatar/parameters/v2/EyeSquintRightNegative1	T	-	-
+name	/avatar/parameters/FT/EyeWiden3	f	-	-
+name	/avatar/parameters/EyeWiden0	T	-	-
+name	/avatar/parameters/MyEyeWiden0	T	-	-
+name	/avatar/parameters/EyeWiden	T	EyeWiden	bool
+name	/avatar/parameters/FT/EyesDilation 	f	-	-
+name	/avatar/parameters/a b/EyesDilation	T	EyesDilation	bool
+name	/avatar/parameters/FT/EyesDilation	T	EyesDilation	bool
+name	/avatar/parameters/Лицо/EyesDilation1	T	EyesDilation	bit 0
+name	/avatar/parameters/MyEyesPupilDiameter16	T	EyesPupilDiameter	bit 4
+name	/avatar/parameters/v2/EyesPupilDiameter8	f	-	-
+name	/avatar/parameters/MyEyesPupilDiameter4294967296	T	-	-
+name	/avatar/parameters/Лицо/EyesPupilDiameter3	T	-	-
+name	/avatar/parameters/EyesSqueezeX	T	-	-
+name	/avatar/parameters/Лицо/EyesSqueeze4	T	EyesSqueeze	bit 2
+name	/avatar/parameters/a b/EyesSqueezeNegative	T	EyesSqueeze	negative
+name	/avatar/parameters/FT/EyesSqueeze4294967296	T	-	-
+name	/avatar/parameters/EyesSqueezeToggle4294967296	T	-	-
+name	/avatar/parameters/v2/EyesSqueezeToggleNegative1	T	-	-
+name	/avatar/parameters/FT/EyesSqueezeToggle4294967296	T	-	-
+name	/avatar/parameters/EyesSqueezeToggle8	f	-	-
+name	/avatar/parameters/a b/EyesSquint2	T	EyesSquint	bit 1
+name	/avatar/parameters/a b/EyesSquint8	T	EyesSquint	bit 3
+name	/avatar/parameters/a b/EyesSquint1Negative	f	-	-
+name	/avatar/parameters/FT/EyesSquint0	T	-	-
+name	/avatar/parameters/a b/EyesWidenToggle16	T	EyesWidenToggle	bit 4
+name	/avatar/parameters/MyEyesWidenToggle12	f	-	-
+name	/avatar/parameters/a b/EyesWidenToggle12	T	-	-
+name	/avatar/parameters/Лицо/EyesWidenToggle1	f	-	-
+name	/avatar/parameters/EyesX3	f	-	-
+name	/avatar/parameters/EyesX3	T	-	-
+name	/avatar/parameters/Лицо/EyesXNegative1	T	-	-
+name	/avatar/parameters/Лицо/EyesXNegative	T	EyesX	negative
+name	/avatar/parameters/a b/EyesY	T	EyesY	bool
+name	/avatar/parameters/FT/EyesY 	f	-	-
+name	/avatar/parameters/v2/EyesY16	T	EyesY	bit 4
+name	/avatar/parameters/MyEyesYNegative	T	EyesY	negative
+name	/avatar/parameters/FT/JawForward3	T	-	-
+name	/avatar/parameters/Лицо/JawForwardNegative1	T	-	-
+name	/avatar/parameters/JawForwardNegative	T	JawForward	negative
+name	/avatar/parameters/FT/JawForwardNegative	f	-	-
+name	/avatar/parameters/MyJawLeft0	T	-	-
+name	/avatar/parameters/a b/JawLeft	T	JawLeft	bool
+name	/avatar/parameters/FT/JawLeft0	f	-	-
+name	/avatar/parameters/MyJawLeft3	f	-	-
+name	/avatar/parameters/MyJawOpen12	f	-	-
+name	/avatar/parameters/a b/JawOpen	f	JawOpen	number
+name	/avatar/parameters/v2/JawOpen12	T	-	-
+name	/avatar/parameters/v2/JawOpenX	T	-	-
+name	/avatar/parameters/a b/JawOpenApe 	f	-	-
+name	/avatar/parameters/v2/JawOpenApe 	T	-	-
+name	/avatar/parameters/JawOpenApe	f	JawOpenApe	number
+name	/avatar/parameters/v2/JawOpenApe3	f	-	-
+name	/avatar/parameters/FT/JawOpenForward16	T	JawOpenForward	bit 4
+name	/avatar/parameters/JawOpenForwardNegative	T	JawOpenForward	negative
+name	/avatar/parameters/v2/JawOpenForward1Negative	T	-	-
+name	/avatar/parameters/MyJawOpenForward	f	JawOpenForward	number
+name	/avatar/parameters/a b/JawOpenOverlay12	f	-	-
+name	/avatar/parameters/Лицо/JawOpenOverlay3	T	-	-
+name	/avatar/parameters/Лицо/JawOpenOverlay0	f	-	-
+name	/avatar/parameters/a b/JawOpenOverlayNegative	f	-	-
+name	/avatar/parameters/a b/JawOpenPuff01	T	JawOpenPuff	bit 0
+name	/avatar/parameters/Лицо/JawOpenPuff3	T	-	-
+name	/avatar/parameters/Лицо/JawOpenPuffNegative	T	JawOpenPuff	negative
+name	/avatar/parameters/MyJawOpenPuff	f	JawOpenPuff	number
+name	/avatar/parameters/FT/JawOpenPuffLeft1Negative	T	-	-
+name	/avatar/parameters/MyJawOpenPuffLeft 	T	-	-
+name	/avatar/parameters/JawOpenPuffLeft8	T	JawOpenPuffLeft	bit 3
+name	/avatar/parameters/MyJawOpenPuffLeft	T	JawOpenPuffLeft	bool
+name	/avatar/parameters/Лицо/JawOpenPuffRight2	T	JawOpenPuffRight	bit 1
+name	/avatar/parameters/JawOpenPuffRight	T	JawOpenPuffRight	bool
+name	/avatar/parameters/MyJawOpenPuffRightNegative1	f	-	-
+name	/avatar/parameters/JawOpenPuffRight4	T	JawOpenPuffRight	bit 2
+name	/avatar/parameters/v2/JawOpenSuck3	f	-	-
+name	/avatar/parameters/MyJawOpenSuck1Negative	T	-	-
+name	/avatar/parameters/JawOpenSuck8	T	JawOpenSuck	bit 3
+name	/avatar/parameters/v2/JawOpenSuck	T	JawOpenSuck	bool
+name	/avatar/parameters/v2/JawRight1Negative	f	-	-
+name	/avatar/parameters/JawRight	f	JawRight	number
+name	/avatar/parameters/JawRight	T	JawRight	bool
+name	/avatar/parameters/FT/JawRight 	f	-	-
+name	/avatar/parameters/a b/JawX 	T	-	-
+name	/avatar/parameters/JawX4294967296	f	-	-
+name	/avatar/parameters/MyJawXNegative	T	JawX	negative
+name	/avatar/parameters/MyJawX12	f	-	-
+name	/avatar/parameters/v2/LeftEyeLidNegative1	f	-	-
+name	/avatar/parameters/FT/LeftEyeLid12	T	-	-
+name	/avatar/parameters/Лицо/LeftEyeLid1	T	LeftEyeLid	bit 0
+name	/avatar/parameters/LeftEyeLid4	T	LeftEyeLid	bit 2
+name	/avatar/parameters/LeftEyeLidExpanded4294967296	T	-	-
+name	/avatar/parameters/v2/LeftEyeLidExpanded4294967296	T	-	-
+name	/avatar/parameters/Лицо/LeftEyeLidExpanded1	T	LeftEyeLidExpanded	bit 0
+name	/avatar/parameters/Лицо/LeftEyeLidExpanded16	f	-	-
+name	/avatar/parameters/FT/LeftEyeLidExpandedSqueeze3	T	-	-
+name	/avatar/parameters/LeftEyeLidExpandedSqueeze1Negative	f	-	-
+name	/avatar/parameters/a b/LeftEyeLidExpandedSqueeze	f	LeftEyeLidExpandedSqueeze	number
+name	/avatar/parameters/LeftEyeLidExpandedSqueeze	f	LeftEyeLidExpandedSqueeze	number
+name	/avatar/parameters/v2/LeftEyeSqueeze16	T	LeftEyeSqueeze	bit 4
+name	/avatar/parameters/LeftEyeSqueeze 	T	-	-
+name	/avatar/parameters/LeftEyeSqueeze	T	LeftEyeSqueeze	bool
+name	/avatar/parameters/MyLeftEyeSqueezeToggle1Negative	T	-	-
+name	/avatar/parameters/LeftEyeSqueezeToggle 	f	-	-
+name	/avatar/parameters/FT/LeftEyeSqueezeToggle	T	LeftEyeSqueezeToggle	bool
+name	/avatar/parameters/MyLeftEyeSqueezeToggle16	T	LeftEyeSqueezeToggle	bit 4
+name	/avatar/parameters/LeftEyeWiden1	T	LeftEyeWiden	bit 0
+name	/avatar/parameters/Лицо/LeftEyeWidenX	f	-	-
+name	/avatar/parameters/LeftEyeWiden12	T	-	-
+name	/avatar/parameters/a b/LeftEyeWiden16	T	LeftEyeWiden	bit 4
+name	/avatar/parameters/Лицо/LeftEyeWidenToggle 	T	-	-
+name	/avatar/parameters/a b/LeftEyeWidenToggle12	T	-	-
+name	/avatar/parameters/Лицо/LeftEyeWidenToggle12	T	-	-
+name	/avatar/parameters/Лицо/LeftEyeWidenToggle3	f	-	-
+name	/avatar/parameters/Лицо/LeftEyeX16	f	-	-
+name	/avatar/parameters/a b/LeftEyeX4294967296	T	-	-
+name	/avatar/parameters/v2/LeftEyeX01	T	LeftEyeX	bit 0
+name	/avatar/parameters/FT/LeftEyeX1	T	LeftEyeX	bit 0
+name	/avatar/parameters/v2/LeftEyeY1	T	LeftEyeY	bit 0
+name	/avatar/parameters/LeftEyeY4	T	LeftEyeY	bit 2
+name	/avatar/parameters/LeftEyeY2	T	LeftEyeY	bit 1
+name	/avatar/parameters/FT/LeftEyeY2	T	LeftEyeY	bit 1
+name	/avatar/parameters/Лицо/MouthApeShapeX	T	-	-
+name	/avatar/parameters/v2/MouthApeShape128	f	-	-
+name	/avatar/parameters/Лицо/MouthApeShape0	T	-	-
+name	/avatar/parameters/Лицо/MouthApeShape128	f	-	-
+name	/avatar/parameters/a b/MouthDimple01	T	MouthDimple	bit 0
+name	/avatar/parameters/v2/MouthDimpleX	T	-	-
+name	/avatar/parameters/v2/MouthDimple16	f	-	-
+name	/avatar/parameters/a b/MouthDimple	T	MouthDimple	bool
+name	/avatar/parameters/v2/MouthDimpleLeft8	T	v2/MouthDimpleLeft	bit 3
+name	/avatar/parameters/MyMouthDimpleLeft	T	MouthDimpleLeft	bool
+name	/avatar/parameters/v2/MouthDimpleLeft3	T	-	-
+name	/avatar/parameters/FT/MouthDimpleLeftX	f	-	-
+name	/avatar/parameters/MouthDimpleRightNegative1	T	-	-
+name	/avatar/parameters/MyMouthDimpleRight16	T	MouthDimpleRight	bit 4
+name	/avatar/parameters/v2/MouthDimpleRight 	T	-	-
+name	/avatar/parameters/Лицо/MouthDimpleRight0	T	-	-
+name	/avatar/parameters/Лицо/MouthLower4294967296	f	-	-
+name	/avatar/parameters/MouthLower4294967296	T	-	-
+name	/avatar/parameters/MyMouthLowerNegative1	T	-	-
+name	/avatar/parameters/a b/MouthLower0	f	-	-
+name	/avatar/parameters/MouthLowerDownApe01	f	-	-
+name	/avatar/parameters/MouthLowerDownApe12	T	-	-
+name	/avatar/parameters/a b/MouthLowerDownApe01	T	MouthLowerDownApe	bit 0
+name	/avatar/parameters/a b/MouthLowerDownApe4	T	MouthLowerDownApe	bit 2
+name	/avatar/parameters/FT/MouthLowerDownInside1	T	MouthLowerDownInside	bit 0
+name	/avatar/parameters/a b/MouthLowerDownInside 	f	-	-
+name	/avatar/parameters/a b/MouthLowerDownInside3	T	-	-
+name	/avatar/parameters/MouthLowerDownInside128	T	MouthLowerDownInside	bit 7
+name	/avatar/parameters/v2/MouthLowerDownLeft	f	v2/MouthLowerDownLeft	number
+name	/avatar/parameters/FT/MouthLowerDownLeft2	f	-	-
+name	/avatar/parameters/FT/MouthLowerDownLeft12	f	-	-
+name	/avatar/parameters/v2/MouthLowerDownLeft 	T	-	-
+name	/avatar/parameters/a b/MouthLowerDownLeftApe128	T	MouthLowerDownLeftApe	bit 7
+name	/avatar/parameters/a b/MouthLowerDownLeftApe2	T	MouthLowerDownLeftApe	bit 1
+name	/avatar/parameters/Лицо/MouthLowerDownLeftApe2	T	MouthLowerDownLeftApe	bit 1
+name	/avatar/parameters/MouthLowerDownLeftApe4294967296	T	-	-
+name	/avatar/parameters/v2/MouthLowerDownLeftLowerInside	T	MouthLowerDownLeftLowerInside	bool
+name	/avatar/parameters/a b/MouthLowerDownLeftLowerInside2	T	MouthLowerDownLeftLowerInside	bit 1
+name	/avatar/parameters/MyMouthLowerDownLeftLowerInsideNegative1	f	-	-
+name	/avatar/parameters/a b/MouthLowerDownLeftLowerInside01	T	MouthLowerDownLeftLowerInside	bit 0
+name	/avatar/parameters/MouthLowerDownLeftOverlay 	T	-	-
+name	/avatar/parameters/MouthLowerDownLeftOverlay1	T	MouthLowerDownLeftOverlay	bit 0
+name	/avatar/parameters/MyMouthLowerDownLeftPout16	T	MouthLowerDownLeftPout	bit 4
+name	/avatar/parameters/FT/MouthLowerDownLeftPoutX	f	-	-
+name	/avatar/parameters/FT/MouthLowerDownLeftPout	T	MouthLowerDownLeftPout	bool
+name	/avatar/parameters/a b/MouthLowerDownLeftPout	T	MouthLowerDownLeftPout	bool
+name	/avatar/parameters/MyMouthLowerDownLeftPuffLeft8	f	-	-
+name	/avatar/parameters/Лицо/MouthLowerDownLeftPuffLeft16	T	MouthLowerDownLeftPuffLeft	bit 4
+name	/avatar/parameters/v2/MouthLowerDownLeftPuffLeft 	T	-	-
+name	/avatar/parameters/Лицо/MouthLowerDownLeftSuck1Negative	f	-	-
+name	/avatar/parameters/FT/MouthLowerDownLeftSuck1Negative	T	-	-
+name	/avatar/parameters/a b/MouthLowerDownLeftSuckNegative1	T	-	-
+name	/avatar/parameters/Лицо/MouthLowerDownLeftSuckNegative	f	-	-
+name	/avatar/parameters/a b/MouthLowerDownLowerInside1	T	MouthLowerDownLowerInside	bit 0
+name	/avatar/parameters/MouthLowerDownLowerInside128	T	MouthLowerDownLowerInside	bit 7
+name	/avatar/parameters/MouthLowerDownLowerInside 	T	-	-
+name	/avatar/parameters/a b/MouthLowerDownLowerInside12	T	-	-
+name	/avatar/parameters/MouthLowerDownOverlay	T	MouthLowerDownOverlay	bool
+name	/avatar/parameters/FT/MouthLowerDownOverlay01	T	MouthLowerDownOverlay	bit 0
+name	/avatar/parameters/Лицо/MouthLowerDownOverlayNegative	T	MouthLowerDownOverlay	negative
+name	/avatar/parameters/Лицо/MouthLowerDownOverlayX	T	-	-
+name	/avatar/parameters/Лицо/MouthLowerDownPout 	T	-	-
+name	/avatar/parameters/MyMouthLowerDownPout128	T	MouthLowerDownPout	bit 7
+name	/avatar/parameters/MyMouthLowerDownPout 	T	-	-
+name	/avatar/parameters/MyMouthLowerDownPout16	T	MouthLowerDownPout	bit 4
+name	/avatar/parameters/a b/MouthLowerDownPuff4294967296	T	-	-
+name	/avatar/parameters/a b/MouthLowerDownPuff01	T	MouthLowerDownPuff	bit 0
+name	/avatar/parameters/Лицо/MouthLowerDownPuff12	T	-	-
+name	/avatar/parameters/Лицо/MouthLowerDownPuff 	T	-	-
+name	/avatar/parameters/MouthLowerDownPuffLeft4294967296	f	-	-
+name	/avatar/parameters/MyMouthLowerDownPuffLeft	f	MouthLowerDownPuffLeft	number
+name	/avatar/parameters/v2/MouthLowerDownPuffLeft4294967296	f	-	-
+name	/avatar/parameters/MouthLowerDownPuffLeftX	T	-	-
+name	/avatar/parameters/Лицо/MouthLowerDownPuffRight8	T	MouthLowerDownPuffRight	bit 3
+name	/avatar/parameters/FT/MouthLowerDownPuffRight 	T	-	-
+name	/avatar/parameters/MouthLowerDownPuffRight1	T	MouthLowerDownPuffRight	bit 0
+name	/avatar/parameters/a b/MouthLowerDownPuffRight16	T	MouthLowerDownPuffRight	bit 4
+name	/avatar/parameters/MouthLowerDownRightNegative1	T	-	-
+name	/avatar/parameters/MouthLowerDownRightNegative1	f	-	-
+name	/avatar/parameters/v2/MouthLowerDownRight1Negative	f	-	-
+name	/avatar/parameters/Лицо/MouthLowerDownRight16	f	-	-
+name	/avatar/parameters/a b/MouthLowerDownRightApe4294967296	f	-	-
+name	/avatar/parameters/MyMouthLowerDownRightApe1	T	MouthLowerDownRightApe	bit 0
+name	/avatar/parameters/a b/MouthLowerDownRightApe1	f	-	-
+name	/avatar/parameters/MouthLowerDownRightApe2	T	MouthLowerDownRightApe	bit 1
+name	/avatar/parameters/MyMouthLowerDownRightLowerInside4294967296	T	-	-
+name	/avatar/parameters/a b/MouthLowerDownRightLowerInside4	T	MouthLowerDownRightLowerInside	bit 2
+name	/avatar/parameters/MyMouthLowerDownRightLowerInside	T	MouthLowerDownRightLowerInside	bool
+name	/avatar/parameters/MouthLowerDownRightLowerInside	f	MouthLowerDownRightLowerInside	number
+name	/avatar/parameters/a b/MouthLowerDownRightOverlay 	T	-	-
+name	/avatar/parameters/FT/MouthLowerDownRightOverlayNegative	T	MouthLowerDownRightOverlay	negative
+name	/avatar/parameters/FT/MouthLowerDownRightOverlay128	T	MouthLowerDownRightOverlay	bit 7
+name	/avatar/parameters/MouthLowerDownRightOverlay1Negative	T	-	-
+name	/avatar/parameters/MouthLowerDownRightPout1Negative	T	-	-
+name	/avatar/parameters/v2/MouthLowerDownRightPout4	f	-	-
+name	/avatar/parameters/v2/MouthLowerDownRightPout4	T	MouthLowerDownRightPout	bit 2
+name	/avatar/parameters/a b/MouthLowerDownRightPout4	T	MouthLowerDownRightPout	bit 2
+name	/avatar/parameters/MyMouthLowerDownRightPuffRightX	f	-	-
+name	/avatar/parameters/MouthLowerDownRightPuffRight1Negative	T	-	-
+name	/avatar/parameters/v2/MouthLowerDownRightPuffRight12	T	-	-
+name	/avatar/parameters/v2/MouthLowerDownRightPuffRight01	f	-	-
+name	/avatar/parameters/a b/MouthLowerDownRightSuckNegative	f	-	-
+name	/avatar/parameters/MouthLowerDownRightSuckNegative1	T	-	-
+name	/avatar/parameters/a b/MouthLowerDownRightSuck3	T	-	-
+name	/avatar/parameters/MyMouthLowerDownRightSuckX	f	-	-
+name	/avatar/parameters/a b/MouthLowerDownSuck4294967296	T	-	-
+name	/avatar/parameters/MyMouthLowerDownSuck2	T	MouthLowerDownSuck	bit 1
+name	/avatar/parameters/MyMouthLowerDownSuck	T	MouthLowerDownSuck	bool
+name	/avatar/parameters/Лицо/MouthLowerDownSuckX	f	-	-
+name	/avatar/parameters/FT/MouthLowerInside1Negative	f	-	-
+name	/avatar/parameters/MyMouthLowerInside1Negative	f	-	-
+name	/avatar/parameters/FT/MouthLowerInside16	T	MouthLowerInside	bit 4
+name	/avatar/parameters/a b/MouthLowerInsideX	T	-	-
+name	/avatar/parameters/v2/MouthLowerInsideOverturn8	T	MouthLowerInsideOverturn	bit 3
+name	/avatar/parameters/Лицо/MouthLowerInsideOverturn01	T	MouthLowerInsideOverturn	bit 0
+name	/avatar/parameters/MyMouthLowerInsideOverturn 	T	-	-
+name	/avatar/parameters/a b/MouthLowerInsideOverturn0	f	-	-
+name	/avatar/parameters/FT/MouthLowerLeftNegative	T	MouthLowerLeft	negative
+name	/avatar/parameters/v2/MouthLowerLeft8	T	v2/MouthLowerLeft	bit 3
+name	/avatar/parameters/Лицо/MouthLowerLeft4	f	-	-
+name	/avatar/parameters/MouthLowerLeft4294967296	f	-	-
+name	/avatar/parameters/v2/MouthLowerOverlay	f	MouthLowerOverlay	number
+name	/avatar/parameters/Лицо/MouthLowerOverlay0	f	-	-
+name	/avatar/parameters/FT/MouthLowerOverlay16	T	MouthLowerOverlay	bit 4
+name	/avatar/parameters/v2/MouthLowerOverlay 	T	-	-
+name	/avatar/parameters/FT/MouthLowerOverturn4	f	-	-
+name	/avatar/parameters/FT/MouthLowerOverturn	f	MouthLowerOverturn	number
+name	/avatar/parameters/Лицо/MouthLowerOverturn0	T	-	-
+name	/avatar/parameters/MyMouthLowerOverturn01	f	-	-
+name	/avatar/parameters/Лицо/MouthLowerRight	T	MouthLowerRight	bool
+name	/avatar/parameters/MyMouthLowerRight	f	MouthLowerRight	number
+name	/avatar/parameters/Лицо/MouthLowerRight0	f	-	-
+name	/avatar/parameters/v2/MouthLowerRight12	T	-	-
+name	/avatar/parameters/a b/MouthPout	f	MouthPout	number
+name	/avatar/parameters/a b/MouthPout01	f	-	-
+name	/avatar/parameters/MouthPoutNegative	T	MouthPout	negative
+name	/avatar/parameters/v2/MouthPout	T	MouthPout	bool
+name	/avatar/parameters/v2/MouthPress	T	v2/MouthPress	bool
+name	/avatar/parameters/MouthPress8	f	-	-
+name	/avatar/parameters/FT/MouthPress2	f	-	-
+name	/avatar/parameters/a b/MouthPressX	T	-	-
+name	/avatar/parameters/MouthPressLeft16	T	MouthPressLeft	bit 4
+name	/avatar/parameters/a b/MouthPressLeft	T	MouthPressLeft	bool
+name	/avatar/parameters/Лицо/MouthPressLeft1Negative	T	-	-
+name	/avatar/parameters/Лицо/MouthPressLeft16	f	-	-
+name	/avatar/parameters/v2/MouthPressRight4294967296	f	-	-
+name	/avatar/parameters/FT/MouthPressRight01	T	MouthPressRight	bit 0
+name	/avatar/parameters/a b/MouthPressRight1Negative	f	-	-
+name	/avatar/parameters/MyMouthPressRight4	T	MouthPressRight	bit 2
+name	/avatar/parameters/MouthRaiserLower	f	MouthRaiserLower	number
+name	/avatar/parameters/Лицо/MouthRaiserLower4	T	MouthRaiserLower	bit 2
+name	/avatar/parameters/FT/MouthRaiserLower1Negative	T	-	-
+name	/avatar/parameters/Лицо/MouthRaiserLower3	T	-	-
+name	/avatar/parameters/Лицо/MouthRaiserUpperX	f	-	-
+name	/avatar/parameters/MouthRaiserUpper128	T	MouthRaiserUpper	bit 7
+name	/avatar/parameters/Лицо/MouthRaiserUpper1	T	MouthRaiserUpper	bit 0
+name	/avatar/parameters/FT/MouthRaiserUpper1	T	MouthRaiserUpper	bit 0
+name	/avatar/parameters/MouthSadLeft8	f	-	-
+name	/avatar/parameters/MyMouthSadLeftNegative1	T	-	-
+name	/avatar/parameters/MouthSadLeft1Negative	T	-	-
+name	/avatar/parameters/v2/MouthSadLeft	f	v2/MouthSadLeft	number
+name	/avatar/parameters/Лицо/MouthSadRightX	f	-	-
+name	/avatar/parameters/a b/MouthSadRight1Negative	f	-	-
+name	/avatar/parameters/MyMouthSadRight128	f	-	-
+name	/avatar/parameters/Лицо/MouthSadRightNegative	T	MouthSadRight	negative
+name	/avatar/parameters/MouthSmileLeftX	T	-	-
+name	/avatar/parameters/Лицо/MouthSmileLeft1Negative	T	-	-
+name	/avatar/parameters/MouthSmileLeft12	T	-	-
+name	/avatar/parameters/Лицо/MouthSmileLeft12	T	-	-
+name	/avatar/parameters/Лицо/MouthSmileRight	f	MouthSmileRight	number
+name	/avatar/parameters/MyMouthSmileRight01	T	MouthSmileRight	bit 0
+name	/avatar/parameters/MyMouthSmileRight	T	MouthSmileRight	bool
+name	/avatar/parameters/MouthSmileRight4	T	MouthSmileRight	bit 2
+name	/avatar/parameters/Лицо/MouthStretch16	T	MouthStretch	bit 4
+name	/avatar/parameters/FT/MouthStretch2	f	-	-
+name	/avatar/parameters/FT/MouthStretch3	f	-	-
+name	/avatar/parameters/Лицо/MouthStretch	T	MouthStretch	bool
+name	/avatar/parameters/Лицо/MouthStretchLeft 	f	-	-
+name	/avatar/parameters/FT/MouthStretchLeftNegative1	T	-	-
+name	/avatar/parameters/Лицо/MouthStretchLeft3	T	-	-
+name	/avatar/parameters/Лицо/MouthStretchLeft4	T	MouthStretchLeft	bit 2
+name	/avatar/parameters/FT/MouthStretchRightNegative	T	MouthStretchRight	negative
+name	/avatar/parameters/MouthStretchRight0	T	-	-
+name	/avatar/parameters/a b/MouthStretchRight4	T	MouthStretchRight	bit 2
+name	/avatar/parameters/a b/MouthStretchRight4294967296	T	-	-
+name	/avatar/parameters/MyMouthTightener	T	MouthTightener	bool
+name	/avatar/parameters/MyMouthTightener4294967296	T	-	-
+name	/avatar/parameters/Лицо/MouthTightener	f	MouthTightener	number
+name	/avatar/parameters/FT/MouthTightener16	T	MouthTightener	bit 4
+name	/avatar/parameters/MouthTightenerLeft 	T	-	-
+name	/avatar/parameters/v2/MouthTightenerLeft3	f	-	-
+name	/avatar/parameters/v2/MouthTightenerLeftX	T	-	-
+name	/avatar/parameters/a b/MouthTightenerLeft01	f	-	-
+name	/avatar/parameters/v2/MouthTightenerRight8	T	v2/MouthTightenerRight	bit 3
+name	/avatar/parameters/FT/MouthTightenerRight0	T	-	-
+name	/avatar/parameters/FT/MouthTightenerRight1Negative	T	-	-
+name	/avatar/parameters/MyMouthTightenerRight01	T	MouthTightenerRight	bit 0
+name	/avatar/parameters/v2/MouthUpperX	f	v2/MouthUpperX	number
+name	/avatar/parameters/a b/MouthUpperX	T	-	-
+name	/avatar/parameters/FT/MouthUpper8	T	MouthUpper	bit 3
+name	/avatar/parameters/MouthUpper16	T	MouthUpper	bit 4
+name	/avatar/parameters/FT/MouthUpperInside0	T	-	-
+name	/avatar/parameters/a b/MouthUpperInsideNegative	T	MouthUpperInside	negative
+name	/avatar/parameters/MyMouthUpperInside16	T	MouthUpperInside	bit 4
+name	/avatar/parameters/a b/MouthUpperInside2	T	MouthUpperInside	bit 1
+name	/avatar/parameters/v2/MouthUpperInsideOverturn0	T	-	-
+name	/avatar/parameters/MyMouthUpperInsideOverturn1Negative	T	-	-
+name	/avatar/parameters/a b/MouthUpperInsideOverturn1	T	MouthUpperInsideOverturn	bit 0
+name	/avatar/parameters/a b/MouthUpperInsideOverturn01	T	MouthUpperInsideOverturn	bit 0
+name	/avatar/parameters/MouthUpperLeft16	T	MouthUpperLeft	bit 4
+name	/avatar/parameters/MyMouthUpperLeft16	f	-	-
+name	/avatar/parameters/MyMouthUpperLeftNegative	T	MouthUpperLeft	negative
+name	/avatar/parameters/v2/MouthUpperLeft1Negative	f	-	-
+name	/avatar/parameters/MyMouthUpperOverturn1	T	MouthUpperOverturn	bit 0
+name	/avatar/parameters/Лицо/MouthUpperOverturn01	T	MouthUpperOverturn	bit 0
+name	/avatar/parameters/MyMouthUpperOverturn12	T	-	-
+name	/avatar/parameters/MouthUpperOverturn	f	MouthUpperOverturn	number
+name	/avatar/parameters/a b/MouthUpperRight1	T	MouthUpperRight	bit 0
+name	/avatar/parameters/FT/MouthUpperRight 	T	-	-
+name	/avatar/parameters/MouthUpperRight01	T	MouthUpperRight	bit 0
+name	/avatar/parameters/MouthUpperRight1Negative	f	-	-
+name	/avatar/parameters/FT/MouthUpperUpApe128	T	MouthUpperUpApe	bit 7
+name	/avatar/parameters/MouthUpperUpApeX	T	-	-
+name	/avatar/parameters/Лицо/MouthUpperUpApe	T	MouthUpperUpApe	bool
+name	/avatar/parameters/FT/MouthUpperUpApe1	T	MouthUpperUpApe	bit 0
+name	/avatar/parameters/MyMouthUpperUpInside1	T	MouthUpperUpInside	bit 0
+name	/avatar/parameters/MyMouthUpperUpInside	T	MouthUpperUpInside	bool
+name	/avatar/parameters/MouthUpperUpInside8	T	MouthUpperUpInside	bit 3
+name	/avatar/parameters/FT/MouthUpperUpInside16	f	-	-
+name	/avatar/parameters/FT/MouthUpperUpLeft	T	MouthUpperUpLeft	bool
+name	/avatar/parameters/v2/MouthUpperUpLeft4294967296	f	-	-
+name	/avatar/parameters/FT/MouthUpperUpLeft1	T	MouthUpperUpLeft	bit 0
+name	/avatar/parameters/FT/MouthUpperUpLeft0	f	-	-
+name	/avatar/parameters/MyMouthUpperUpLeftApeNegative1	T	-	-
+name	/avatar/parameters/a b/MouthUpperUpLeftApe 	T	-	-
+name	/avatar/parameters/a b/MouthUpperUpLeftApe0	T	-	-
+name	/avatar/parameters/MouthUpperUpLeftApe4	T	MouthUpperUpLeftApe	bit 2
+name	/avatar/parameters/FT/MouthUpperUpLeftOverlay01	f	-	-
+name	/avatar/parameters/MouthUpperUpLeftOverlay4	T	MouthUpperUpLeftOverlay	bit 2
+name	/avatar/parameters/Лицо/MouthUpperUpLeftOverlayX	T	-	-
+name	/avatar/parameters/a b/MouthUpperUpLeftOverlay	T	MouthUpperUpLeftOverlay	bool
+name	/avatar/parameters/FT/MouthUpperUpLeftPout8	f	-	-
+name	/avatar/parameters/FT/MouthUpperUpLeftPout	T	MouthUpperUpLeftPout	bool
+name	/avatar/parameters/v2/MouthUpperUpLeftPout01	T	MouthUpperUpLeftPout	bit 0
+name	/avatar/parameters/MouthUpperUpLeftPout4294967296	T	-	-
+name	/avatar/parameters/v2/MouthUpperUpLeftPuffLeft3	f	-	-
+name	/avatar/parameters/v2/MouthUpperUpLeftPuffLeft 	T	-	-
+name	/avatar/parameters/MouthUpperUpLeftPuffLeft1Negative	f	-	-
+name	/avatar/parameters/Лицо/MouthUpperUpLeftPuffLeft8	f	-	-
+name	/avatar/parameters/MouthUpperUpLeftSuck8	T	MouthUpperUpLeftSuck	bit 3
+name	/avatar/parameters/FT/MouthUpperUpLeftSuck	T	MouthUpperUpLeftSuck	bool
+name	/avatar/parameters/Лицо/MouthUpperUpLeftSuck16	f	-	-
+name	/avatar/parameters/MyMouthUpperUpLeftSuck 	T	-	-
+name	/avatar/parameters/a b/MouthUpperUpLeftUpperInside16	T	MouthUpperUpLeftUpperInside	bit 4
+name	/avatar/parameters/MyMouthUpperUpLeftUpperInside3	T	-	-
+name	/avatar/parameters/MyMouthUpperUpLeftUpperInside8	f	-	-
+name	/avatar/parameters/MouthUpperUpLeftUpperInside1Negative	T	-	-
+name	/avatar/parameters/Лицо/MouthUpperUpOverlay01	T	MouthUpperUpOverlay	bit 0
+name	/avatar/parameters/a b/MouthUpperUpOverlay	T	MouthUpperUpOverlay	bool
+name	/avatar/parameters/Лицо/MouthUpperUpOverlay1	T	MouthUpperUpOverlay	bit 0
+name	/avatar/parameters/FT/MouthUpperUpOverlay 	T	-	-
+name	/avatar/parameters/MouthUpperUpPout2	f	-	-
+name	/avatar/parameters/MyMouthUpperUpPout	T	MouthUpperUpPout	bool
+name	/avatar/parameters/FT/MouthUpperUpPout12	T	-	-
+name	/avatar/parameters/a b/MouthUpperUpPout2	T	MouthUpperUpPout	bit 1
+name	/avatar/parameters/Лицо/MouthUpperUpPuff8	f	-	-
+name	/avatar/parameters/MyMouthUpperUpPuff4294967296	T	-	-
+name	/avatar/parameters/a b/MouthUpperUpPuff8	T	MouthUpperUpPuff	bit 3
+name	/avatar/parameters/v2/MouthUpperUpPuff128	T	MouthUpperUpPuff	bit 7
+name	/avatar/parameters/Лицо/MouthUpperUpPuffLeftNegative1	f	-	-
+name	/avatar/parameters/Лицо/MouthUpperUpPuffLeft4294967296	T	-	-
+name	/avatar/parameters/Лицо/MouthUpperUpPuffLeft12	T	-	-
+name	/avatar/parameters/Лицо/MouthUpperUpPuffLeft	T	MouthUpperUpPuffLeft	bool
+name	/avatar/parameters/FT/MouthUpperUpPuffRight 	f	-	-
+name	/avatar/parameters/MouthUpperUpPuffRight4	T	MouthUpperUpPuffRight	bit 2
+name	/avatar/parameters/FT/MouthUpperUpPuffRightNegative1	f	-	-
+name	/avatar/parameters/MyMouthUpperUpPuffRight2	T	MouthUpperUpPuffRight	bit 1
+name	/avatar/parameters/MouthUpperUpRight	T	MouthUpperUpRight	bool
+name	/avatar/parameters/a b/MouthUpperUpRightX	f	-	-
+name	/avatar/parameters/v2/MouthUpperUpRight12	T	-	-
+name	/avatar/parameters/MouthUpperUpRightX	f	-	-
+name	/avatar/parameters/MyMouthUpperUpRightApe3	T	-	-
+name	/avatar/parameters/FT/MouthUpperUpRightApeX	T	-	-
+name	/avatar/parameters/MyMouthUpperUpRightApe01	T	MouthUpperUpRightApe	bit 0
+name	/avatar/parameters/v2/MouthUpperUpRightApeNegative	T	MouthUpperUpRightApe	negative
+name	/avatar/parameters/v2/MouthUpperUpRightOverlay128	T	MouthUpperUpRightOverlay	bit 7
+name	/avatar/parameters/MyMouthUpperUpRightOverlay1	f	-	-
+name	/avatar/parameters/v2/MouthUpperUpRightOverlay	f	MouthUpperUpRightOverlay	number
+name	/avatar/parameters/Лицо/MouthUpperUpRightOverlay1Negative	f	-	-
+name	/avatar/parameters/MyMouthUpperUpRightPout4	T	MouthUpperUpRightPout	bit 2
+name	/avatar/parameters/MyMouthUpperUpRightPout01	T	MouthUpperUpRightPout	bit 0
+name	/avatar/parameters/MyMouthUpperUpRightPoutNegative1	f	-	-
+name	/avatar/parameters/v2/MouthUpperUpRightPout	T	MouthUpperUpRightPout	bool
+name	/avatar/parameters/FT/MouthUpperUpRightPuffRightNegative	T	MouthUpperUpRightPuffRight	negative
+name	/avatar/parameters/v2/MouthUpperUpRightPuffRight	T	MouthUpperUpRightPuffRight	bool
+name	/avatar/parameters/MyMouthUpperUpRightPuffRight 	T	-	-
+name	/avatar/parameters/v2/MouthUpperUpRightPuffRight2	f	-	-
+name	/avatar/parameters/v2/MouthUpperUpRightSuck	T	MouthUpperUpRightSuck	bool
+name	/avatar/parameters/MouthUpperUpRightSuck4	T	MouthUpperUpRightSuck	bit 2
+name	/avatar/parameters/Лицо/MouthUpperUpRightSuckX	T	-	-
+name	/avatar/parameters/MyMouthUpperUpRightSuck3	T	-	-
+name	/avatar/parameters/a b/MouthUpperUpRightUpperInside16	f	-	-
+name	/avatar/parameters/Лицо/MouthUpperUpRightUpperInside2	T	MouthUpperUpRightUpperInside	bit 1
+name	/avatar/parameters/MyMouthUpperUpRightUpperInside128	T	MouthUpperUpRightUpperInside	bit 7
+name	/avatar/parameters/MyMouthUpperUpRightUpperInside16	T	MouthUpperUpRightUpperInside	bit 4
+name	/avatar/parameters/FT/MouthUpperUpSuck4294967296	T	-	-
+name	/avatar/parameters/FT/MouthUpperUpSuck12	T	-	-
+name	/avatar/parameters/v2/MouthUpperUpSuck8	T	MouthUpperUpSuck	bit 3
+name	/avatar/parameters/MouthUpperUpSuck4294967296	T	-	-
+name	/avatar/parameters/MouthUpperUpUpperInside1Negative	T	-	-
+name	/avatar/parameters/MyMouthUpperUpUpperInside1Negative	T	-	-
+name	/avatar/parameters/MyMouthUpperUpUpperInside 	f	-	-
+name	/avatar/parameters/MouthUpperUpUpperInside0	f	-	-
+name	/avatar/parameters/Лицо/MouthX16	T	MouthX	bit 4
+name	/avatar/parameters/MouthX	T	MouthX	bool
+name	/avatar/parameters/a b/MouthX4294967296	T	-	-
+name	/avatar/parameters/MouthX2	f	-	-
+name	/avatar/parameters/FT/NoseSneer16	T	NoseSneer	bit 4
+name	/avatar/parameters/FT/NoseSneer0	T	-	-
+name	/avatar/parameters/a b/NoseSneer0	T	-	-
+name	/avatar/parameters/MyNoseSneer4294967296	f	-	-
+name	/avatar/parameters/NoseSneerLeftNegative1	T	-	-
+name	/avatar/parameters/FT/NoseSneerLeft 	f	-	-
+name	/avatar/parameters/Лицо/NoseSneerLeft4	T	NoseSneerLeft	bit 2
+name	/avatar/parameters/FT/NoseSneerLeft4	T	NoseSneerLeft	bit 2
+name	/avatar/parameters/MyNoseSneerRight8	f	-	-
+name	/avatar/parameters/Лицо/NoseSneerRight8	f	-	-
+name	/avatar/parameters/FT/NoseSneerRight8	T	NoseSneerRight	bit 3
+name	/avatar/parameters/a b/NoseSneerRightNegative	T	NoseSneerRight	negative
+name	/avatar/parameters/MyPuffLeftLowerOverturn1Negative	f	-	-
+name	/avatar/parameters/v2/PuffLeftLowerOverturn4	T	PuffLeftLowerOverturn	bit 2
+name	/avatar/parameters/Лицо/PuffLeftLowerOverturn2	T	PuffLeftLowerOverturn	bit 1
+name	/avatar/parameters/v2/PuffLeftLowerOverturn	f	PuffLeftLowerOverturn	number
+name	/avatar/parameters/a b/PuffLeftOverturnNegative1	f	-	-
+name	/avatar/parameters/v2/PuffLeftOverturn2	T	PuffLeftOverturn	bit 1
+name	/avatar/parameters/MyPuffLeftOverturn	f	PuffLeftOverturn	number
+name	/avatar/parameters/PuffLeftOverturnX	T	-	-
+name	/avatar/parameters/MyPuffLeftUpperOverturn	T	PuffLeftUpperOverturn	bool
+name	/avatar/parameters/v2/PuffLeftUpperOverturnNegative	T	PuffLeftUpperOverturn	negative
+name	/avatar/parameters/Лицо/PuffLeftUpperOverturn3	f	-	-
+name	/avatar/parameters/MyPuffLeftUpperOverturn01	f	-	-
+name	/avatar/parameters/Лицо/PuffLowerOverturnX	f	-	-
+name	/avatar/parameters/MyPuffLowerOverturn16	T	PuffLowerOverturn	bit 4
+name	/avatar/parameters/MyPuffLowerOverturnNegative1	f	-	-
+name	/avatar/parameters/FT/PuffLowerOverturn4	T	PuffLowerOverturn	bit 2
+name	/avatar/parameters/FT/PuffOverturn1	T	PuffOverturn	bit 0
+name	/avatar/parameters/a b/PuffOverturn128	f	-	-
+name	/avatar/parameters/FT/PuffOverturn	T	PuffOverturn	bool
+name	/avatar/parameters/v2/PuffOverturn1	T	PuffOverturn	bit 0
+name	/avatar/parameters/v2/PuffRightLowerOverturn01	T	PuffRightLowerOverturn	bit 0
+name	/avatar/parameters/Лицо/PuffRightLowerOverturnNegative1	T	-	-
+name	/avatar/parameters/PuffRightLowerOverturn 	T	-	-
+name	/avatar/parameters/v2/PuffRightLowerOverturn2	T	PuffRightLowerOverturn	bit 1
+name	/avatar/parameters/MyPuffRightOverturn	T	PuffRightOverturn	bool
+name	/avatar/parameters/v2/PuffRightOverturnNegative	f	-	-
+name	/avatar/parameters/a b/PuffRightOverturn8	f	-	-
+name	/avatar/parameters/Лицо/PuffRightOverturn1	T	PuffRightOverturn	bit 0
+name	/avatar/parameters/FT/PuffRightUpperOverturn4	T	PuffRightUpperOverturn	bit 2
+name	/avatar/parameters/PuffRightUpperOverturn4	f	-	-
+name	/avatar/parameters/FT/PuffRightUpperOverturn	f	PuffRightUpperOverturn	number
+name	/avatar/parameters/a b/PuffRightUpperOverturn128	T	PuffRightUpperOverturn	bit 7
+name	/avatar/parameters/PuffSuckX	T	-	-
+name	/avatar/parameters/PuffSuck1Negative	T	-	-
+name	/avatar/parameters/Лицо/PuffSuck	f	PuffSuck	number
+name	/avatar/parameters/FT/PuffSuck8	T	PuffSuck	bit 3
+name	/avatar/parameters/Лицо/PuffSuckLeft01	T	PuffSuckLeft	bit 0
+name	/avatar/parameters/v2/PuffSuckLeft16	f	-	-
+name	/avatar/parameters/v2/PuffSuckLeft3	T	-	-
+name	/avatar/parameters/PuffSuckLeft2	f	-	-
+name	/avatar/parameters/a b/PuffSuckRight	T	PuffSuckRight	bool
+name	/avatar/parameters/PuffSuckRight	T	PuffSuckRight	bool
+name	/avatar/parameters/PuffSuckRight3	f	-	-
+name	/avatar/parameters/Лицо/PuffSuckRight	T	PuffSuckRight	bool
+name	/avatar/parameters/PuffUpperOverturnX	T	-	-
+name	/avatar/parameters/v2/PuffUpperOverturnX	T	-	-
+name	/avatar/parameters/FT/PuffUpperOverturn4294967296	T	-	-
+name	/avatar/parameters/MyPuffUpperOverturn0	T	-	-
+name	/avatar/parameters/Лицо/RightEyeLid	T	RightEyeLid	bool
+name	/avatar/parameters/MyRightEyeLid	f	RightEyeLid	number
+name	/avatar/parameters/Лицо/RightEyeLid1Negative	T	-	-
+name	/avatar/parameters/v2/RightEyeLid	T	RightEyeLid	bool
+name	/avatar/parameters/FT/RightEyeLidExpanded8	f	-	-
+name	/avatar/parameters/FT/RightEyeLidExpanded12	T	-	-
+name	/avatar/parameters/a b/RightEyeLidExpanded0	f	-	-
+name	/avatar/parameters/a b/RightEyeLidExpandedNegative1	T	-	-
+name	/avatar/parameters/MyRightEyeLidExpandedSqueezeNegative	T	RightEyeLidExpandedSqueeze	negative
+name	/avatar/parameters/v2/RightEyeLidExpandedSqueeze1	T	RightEyeLidExpandedSqueeze	bit 0
+name	/avatar/parameters/Лицо/RightEyeLidExpandedSqueeze 	T	-	-
+name	/avatar/parameters/a b/RightEyeLidExpandedSqueeze12	T	-	-
+name	/avatar/parameters/FT/RightEyeSqueeze4294967296	T	-	-
+name	/avatar/parameters/FT/RightEyeSqueezeX	T	-	-
+name	/avatar/parameters/FT/RightEyeSqueeze8	T	RightEyeSqueeze	bit 3
+name	/avatar/parameters/v2/RightEyeSqueeze8	T	RightEyeSqueeze	bit 3
+name	/avatar/parameters/v2/RightEyeSqueezeToggleNegative1	T	-	-
+name	/avatar/parameters/v2/RightEyeSqueezeToggle12	f	-	-
+name	/avatar/parameters/a b/RightEyeSqueezeToggle	f	RightEyeSqueezeToggle	number
+name	/avatar/parameters/Лицо/RightEyeSqueezeToggleX	f	-	-
+name	/avatar/parameters/Лицо/RightEyeWiden1Negative	T	-	-
+name	/avatar/parameters/RightEyeWiden12	T	-	-
+name	/avatar/parameters/Лицо/RightEyeWiden0	T	-	-
+name	/avatar/parameters/v2/RightEyeWiden 	T	-	-
+name	/avatar/parameters/MyRightEyeWidenToggle128	T	RightEyeWidenToggle	bit 7
+name	/avatar/parameters/RightEyeWidenToggle1Negative	T	-	-
+name	/avatar/parameters/FT/RightEyeWidenToggle2	f	-	-
+name	/avatar/parameters/Лицо/RightEyeWidenToggle01	T	RightEyeWidenToggle	bit 0
+name	/avatar/parameters/v2/RightEyeX1	f	-	-
+name	/avatar/parameters/RightEyeX	T	RightEyeX	bool
+name	/avatar/parameters/RightEyeX1Negative	f	-	-
+name	/avatar/parameters/v2/RightEyeX	T	RightEyeX	bool
+name	/avatar/parameters/RightEyeY1	T	RightEyeY	bit 0
+name	/avatar/parameters/Лицо/RightEyeY01	T	RightEyeY	bit 0
+name	/avatar/parameters/RightEyeY01	T	RightEyeY	bit 0
+name	/avatar/parameters/MyRightEyeY2	T	RightEyeY	bit 1
+name	/avatar/parameters/SmileApe1	f	-	-
+name	/avatar/parameters/a b/SmileApe128	f	-	-
+name	/avatar/parameters/MySmileApe	f	SmileApe	number
+name	/avatar/parameters/v2/SmileApeNegative1	T	-	-
+name	/avatar/parameters/SmileLeftApe4	T	SmileLeftApe	bit 2
+name	/avatar/parameters/FT/SmileLeftApe1Negative	T	-	-
+name	/avatar/parameters/a b/SmileLeftApe	f	SmileLeftApe	number
+name	/avatar/parameters/MySmileLeftApe1Negative	T	-	-
+name	/avatar/parameters/Лицо/SmileLeftLowerOverturn	T	SmileLeftLowerOverturn	bool
+name	/avatar/parameters/MySmileLeftLowerOverturn4294967296	f	-	-
+name	/avatar/parameters/Лицо/SmileLeftLowerOverturn01	f	-	-
+name	/avatar/parameters/a b/SmileLeftLowerOverturn01	T	SmileLeftLowerOverturn	bit 0
+name	/avatar/parameters/MySmileLeftOverlayX	T	-	-
+name	/avatar/parameters/v2/SmileLeftOverlay 	T	-	-
+name	/avatar/parameters/v2/SmileLeftOverlay12	f	-	-
+name	/avatar/parameters/v2/SmileLeftOverlay12	T	-	-
+name	/avatar/parameters/FT/SmileLeftOverturn4294967296	f	-	-
+name	/avatar/parameters/SmileLeftOverturn3	T	-	-
+name	/avatar/parameters/FT/SmileLeftOverturn12	T	-	-
+name	/avatar/parameters/FT/SmileLeftOverturn12	f	-	-
+name	/avatar/parameters/a b/SmileLeftPout12	T	-	-
+name	/avatar/parameters/SmileLeftPout16	T	SmileLeftPout	bit 4
+name	/avatar/parameters/SmileLeftPout01	f	-	-
+name	/avatar/parameters/SmileLeftPout2	f	-	-
+name	/avatar/parameters/FT/SmileLeftUpperOverturn8	T	SmileLeftUpperOverturn	bit 3
+name	/avatar/parameters/FT/SmileLeftUpperOverturn	f	SmileLeftUpperOverturn	number
+name	/avatar/parameters/MySmileLeftUpperOverturn4	T	SmileLeftUpperOverturn	bit 2
+name	/avatar/parameters/v2/SmileLeftUpperOverturn	f	SmileLeftUpperOverturn	number
+name	/avatar/parameters/FT/SmileLowerOverturnNegative1	f	-	-
+name	/avatar/parameters/v2/SmileLowerOverturn2	T	SmileLowerOverturn	bit 1
+name	/avatar/parameters/FT/SmileLowerOverturn 	T	-	-
+name	/avatar/parameters/a b/SmileOverlay1Negative	f	-	-
+name	/avatar/parameters/Лицо/SmileOverlay1Negative	T	-	-
+name	/avatar/parameters/a b/SmileOverlayX	f	-	-
+name	/avatar/parameters/Лицо/SmileOverlay01	T	SmileOverlay	bit 0
+name	/avatar/parameters/SmileOverturnX	T	-	-
+name	/avatar/parameters/MySmileOverturnNegative1	T	-	-
+name	/avatar/parameters/v2/SmileOverturn	f	SmileOverturn	number
+name	/avatar/parameters/MySmileOverturn12	f	-	-
+name	/avatar/parameters/a b/SmilePout128	f	-	-
+name	/avatar/parameters/SmilePout	T	SmilePout	bool
+name	/avatar/parameters/SmilePout4294967296	T	-	-
+name	/avatar/parameters/a b/SmileRightApe16	T	SmileRightApe	bit 4
+name	/avatar/parameters/FT/SmileRightApe2	T	SmileRightApe	bit 1
+name	/avatar/parameters/a b/SmileRightApe	f	SmileRightApe	number
+name	/avatar/parameters/v2/SmileRightApe	T	SmileRightApe	bool
+name	/avatar/parameters/FT/SmileRightLowerOverturn4294967296	T	-	-
+name	/avatar/parameters/v2/SmileRightLowerOverturn	T	SmileRightLowerOverturn	bool
+name	/avatar/parameters/v2/SmileRightLowerOverturn3	T	-	-
+name	/avatar/parameters/SmileRightLowerOverturn 	T	-	-
+name	/avatar/parameters/v2/SmileRightOverlay4	T	SmileRightOverlay	bit 2
+name	/avatar/parameters/a b/SmileRightOverlay16	T	SmileRightOverlay	bit 4
+name	/avatar/parameters/a b/SmileRightOverlayNegative	T	SmileRightOverlay	negative
+name	/avatar/parameters/SmileRightOverlay1Negative	T	-	-
+name	/avatar/parameters/MySmileRightOverturn12	f	-	-
+name	/avatar/parameters/Лицо/SmileRightOverturn	f	SmileRightOverturn	number
+name	/avatar/parameters/v2/SmileRightOverturn12	T	-	-
+name	/avatar/parameters/v2/SmileRightOverturn01	f	-	-
+name	/avatar/parameters/a b/SmileRightPout4294967296	f	-	-
+name	/avatar/parameters/MySmileRightPout	f	SmileRightPout	number
+name	/avatar/parameters/a b/SmileRightPout0	T	-	-
+name	/avatar/parameters/SmileRightPout4	T	SmileRightPout	bit 2
+name	/avatar/parameters/v2/SmileRightUpperOverturnNegative1	f	-	-
+name	/avatar/parameters/SmileRightUpperOverturn128	T	SmileRightUpperOverturn	bit 7
+name	/avatar/parameters/FT/SmileRightUpperOverturn3	T	-	-
+name	/avatar/parameters/FT/SmileRightUpperOverturn	T	SmileRightUpperOverturn	bool
+name	/avatar/parameters/SmileSadNegative1	T	-	-
+name	/avatar/parameters/a b/SmileSadX	T	-	-
+name	/avatar/parameters/Лицо/SmileSad3	f	-	-
+name	/avatar/parameters/FT/SmileSadNegative	T	SmileSad	negative
+name	/avatar/parameters/SmileSadLeft8	T	SmileSadLeft	bit 3
+name	/avatar/parameters/MySmileSadLeft1	T	SmileSadLeft	bit 0
+name	/avatar/parameters/v2/SmileSadLeft	T	v2/SmileSadLeft	bool
+name	/avatar/parameters/FT/SmileSadLeft1Negative	T	-	-
+name	/avatar/parameters/FT/SmileSadRight2	T	SmileSadRight	bit 1
+name	/avatar/parameters/SmileSadRight	T	SmileSadRight	bool
+name	/avatar/parameters/v2/SmileSadRightNegative1	T	-	-
+name	/avatar/parameters/Лицо/SmileSadRightNegative	T	SmileSadRight	negative
+name	/avatar/parameters/MySmileUpperOverturn01	T	SmileUpperOverturn	bit 0
+name	/avatar/parameters/a b/SmileUpperOverturn12	f	-	-
+name	/avatar/parameters/SmileUpperOverturn2	T	SmileUpperOverturn	bit 1
+name	/avatar/parameters/MySmileUpperOverturn4	f	-	-
+name	/avatar/parameters/MyTongueDown	f	TongueDown	number
+name	/avatar/parameters/MyTongueDown0	f	-	-
+name	/avatar/parameters/MyTongueDown0	T	-	-
+name	/avatar/parameters/a b/TongueDown12	f	-	-
+name	/avatar/parameters/Лицо/TongueLeft 	T	-	-
+name	/avatar/parameters/MyTongueLeft2	T	TongueLeft	bit 1
+name	/avatar/parameters/v2/TongueLeft	f	v2/TongueLeft	number
+name	/avatar/parameters/TongueLeft4	f	-	-
+name	/avatar/parameters/a b/TongueLongStep1	T	TongueLongStep1	bool
+name	/avatar/parameters/FT/TongueLongStep1Negative	T	TongueLongStep1	negative
+name	/avatar/parameters/TongueLongStep116	f	-	-
+name	/avatar/parameters/MyTongueLongStep18	T	-	-
+name	/avatar/parameters/Лицо/TongueLongStep201	T	-	-
+name	/avatar/parameters/v2/TongueLongStep21	T	-	-
+name	/avatar/parameters/MyTongueLongStep2	T	TongueLongStep2	bool
+name	/avatar/parameters/v2/TongueLongStep2Negative1	f	-	-
+name	/avatar/parameters/a b/TongueRight	T	TongueRight	bool
+name	/avatar/parameters/TongueRight 	T	-	-
+name	/avatar/parameters/FT/TongueRightNegative	T	TongueRight	negative
+name	/avatar/parameters/v2/TongueRight1Negative	T	-	-
+name	/avatar/parameters/FT/TongueRoll	T	TongueRoll	bool
+name	/avatar/parameters/MyTongueRoll0	f	-	-
+name	/avatar/parameters/TongueRoll12	f	-	-
+name	/avatar/parameters/a b/TongueRoll	T	TongueRoll	bool
+name	/avatar/parameters/v2/TongueSteps16	f	-	-
+name	/avatar/parameters/FT/TongueSteps8	f	-	-
+name	/avatar/parameters/a b/TongueSteps1Negative	f	-	-
+name	/avatar/parameters/MyTongueSteps	T	TongueSteps	bool
+name	/avatar/parameters/TongueUp8	T	TongueUp	bit 3
+name	/avatar/parameters/MyTongueUp01	T	TongueUp	bit 0
+name	/avatar/parameters/v2/TongueUp 	f	-	-
+name	/avatar/parameters/v2/TongueUp4294967296	T	-	-
+name	/avatar/parameters/v2/TongueX2	T	v2/TongueX	bit 1
+name	/avatar/parameters/MyTongueX16	T	TongueX	bit 4
+name	/avatar/parameters/FT/TongueX2	T	TongueX	bit 1
+name	/avatar/parameters/v2/TongueXNegative	f	-	-
+name	/avatar/parameters/FT/TongueYNegative	T	TongueY	negative
+name	/avatar/parameters/a b/TongueY	f	TongueY	number
+name	/avatar/parameters/TongueY1	T	TongueY	bit 0
+name	/avatar/parameters/Лицо/TongueYX	T	-	-
+name	/avatar/parameters/FT/v2/BrowDownX	T	-	-
+name	/avatar/parameters/Лицо/v2/BrowDown12	f	-	-
+name	/avatar/parameters/Лицо/v2/BrowDown4294967296	T	-	-
+name	/avatar/parameters/Myv2/BrowDown1Negative	T	-	-
+name	/avatar/parameters/Лицо/v2/BrowDownLeft1	T	v2/BrowDownLeft	bit 0
+name	/avatar/parameters/Myv2/BrowDownLeft4294967296	T	-	-
+name	/avatar/parameters/v2/BrowDownLeft128	T	v2/BrowDownLeft	bit 7
+name	/avatar/parameters/a b/v2/BrowDownLeft	T	v2/BrowDownLeft	bool
+name	/avatar/parameters/v2/v2/BrowDownRight1	T	v2/BrowDownRight	bit 0
+name	/avatar/parameters/v2/BrowDownRight1	T	v2/BrowDownRight	bit 0
+name	/avatar/parameters/Лицо/v2/BrowDownRight0	f	-	-
+name	/avatar/parameters/FT/v2/BrowDownRight4294967296	T	-	-
+name	/avatar/parameters/FT/v2/BrowExpression8	f	-	-
+name	/avatar/parameters/v2/v2/BrowExpression	T	v2/BrowExpression	bool
+name	/avatar/parameters/Myv2/BrowExpressionNegative1	f	-	-
+name	/avatar/parameters/v2/v2/BrowExpressionNegative	T	v2/BrowExpression	negative
+name	/avatar/parameters/v2/BrowExpressionLeftNegative1	T	-	-
+name	/avatar/parameters/Myv2/BrowExpressionLeft4	f	-	-
+name	/avatar/parameters/Myv2/BrowExpressionLeft2	f	-	-
+name	/avatar/parameters/a b/v2/BrowExpressionLeft 	T	-	-
+name	/avatar/parameters/v2/BrowExpressionRight128	f	-	-
+name	/avatar/parameters/a b/v2/BrowExpressionRight	T	v2/BrowExpressionRight	bool
+name	/avatar/parameters/Лицо/v2/BrowExpressionRight	T	v2/BrowExpressionRight	bool
+name	/avatar/parameters/v2/v2/BrowExpressionRight0	T	-	-
+name	/avatar/parameters/FT/v2/BrowInnerUp1Negative	T	-	-
+name	/avatar/parameters/a b/v2/BrowInnerUpX	T	-	-
+name	/avatar/parameters/Myv2/BrowInnerUp 	T	-	-
+name	/avatar/parameters/a b/v2/BrowInnerUp1	f	-	-
+name	/avatar/parameters/Лицо/v2/BrowInnerUpLeft	T	v2/BrowInnerUpLeft	bool
+name	/avatar/parameters/a b/v2/BrowInnerUpLeftNegative1	f	-	-
+name	/avatar/parameters/a b/v2/BrowInnerUpLeft1	T	v2/BrowInnerUpLeft	bit 0
+name	/avatar/parameters/Myv2/BrowInnerUpLeftNegative	f	-	-
+name	/avatar/parameters/a b/v2/BrowInnerUpRight	f	v2/BrowInnerUpRight	number
+name	/avatar/parameters/Лицо/v2/BrowInnerUpRight4294967296	f	-	-
+name	/avatar/parameters/Myv2/BrowInnerUpRightNegative	T	v2/BrowInnerUpRight	negative
+name	/avatar/parameters/FT/v2/BrowInnerUpRight	f	v2/BrowInnerUpRight	number
+name	/avatar/parameters/v2/BrowLowererLeft4	f	-	-
+name	/avatar/parameters/Myv2/BrowLowererLeft01	T	v2/BrowLowererLeft	bit 0
+name	/avatar/parameters/FT/v2/BrowLowererLeft0	T	-	-
+name	/avatar/parameters/v2/BrowLowererLeft1	T	v2/BrowLowererLeft	bit 0
+name	/avatar/parameters/Myv2/BrowLowererRight128	T	v2/BrowLowererRight	bit 7
+name	/avatar/parameters/v2/BrowLowererRight3	T	-	-
+name	/avatar/parameters/Лицо/v2/BrowLowererRight4	T	v2/BrowLowererRight	bit 2
+name	/avatar/parameters/FT/v2/BrowLowererRight4294967296	T	-	-
+name	/avatar/parameters/FT/v2/BrowOuterUp01	f	-	-
+name	/avatar/parameters/Myv2/BrowOuterUp16	T	v2/BrowOuterUp	bit 4
+name	/avatar/parameters/Myv2/BrowOuterUpNegative1	T	-	-
+name	/avatar/parameters/Myv2/BrowOuterUp	T	v2/BrowOuterUp	bool
+name	/avatar/parameters/Лицо/v2/BrowOuterUpLeft	f	v2/BrowOuterUpLeft	number
+name	/avatar/parameters/Myv2/BrowOuterUpLeftX	f	-	-
+name	/avatar/parameters/Myv2/BrowOuterUpLeftNegative1	T	-	-
+name	/avatar/parameters/a b/v2/BrowOuterUpRight128	T	v2/BrowOuterUpRight	bit 7
+name	/avatar/parameters/a b/v2/BrowOuterUpRight4294967296	T	-	-
+name	/avatar/parameters/v2/v2/BrowOuterUpRight	T	v2/BrowOuterUpRight	bool
+name	/avatar/parameters/v2/BrowOuterUpRight	T	v2/BrowOuterUpRight	bool
+name	/avatar/parameters/Myv2/BrowPinchLeft0	T	-	-
+name	/avatar/parameters/Myv2/BrowPinchLeft8	f	-	-
+name	/avatar/parameters/a b/v2/BrowPinchLeft0	f	-	-
+name	/avatar/parameters/v2/BrowPinchLeftX	T	-	-
+name	/avatar/parameters/a b/v2/BrowPinchRight	T	v2/BrowPinchRight	bool
+name	/avatar/parameters/v2/v2/BrowPinchRight1	T	v2/BrowPinchRight	bit 0
+name	/avatar/parameters/Лицо/v2/BrowPinchRightNegative1	f	-	-
+name	/avatar/parameters/Лицо/v2/BrowPinchRight2	T	v2/BrowPinchRight	bit 1
+name	/avatar/parameters/a b/v2/BrowUp	T	v2/BrowUp	bool
+name	/avatar/parameters/Лицо/v2/BrowUp1Negative	T	-	-
+name	/avatar/parameters/v2/BrowUp1	T	v2/BrowUp	bit 0
+name	/avatar/parameters/Лицо/v2/BrowUpLeft01	f	-	-
+name	/avatar/parameters/a b/v2/BrowUpLeft01	f	-	-
+name	/avatar/parameters/a b/v2/BrowUpLeft8	f	-	-
+name	/avatar/parameters/Лицо/v2/BrowUpLeft	T	v2/BrowUpLeft	bool
+name	/avatar/parameters/Myv2/BrowUpRight	T	v2/BrowUpRight	bool
+name	/avatar/parameters/FT/v2/BrowUpRight	T	v2/BrowUpRight	bool
+name	/avatar/parameters/a b/v2/BrowUpRight4294967296	T	-	-
+name	/avatar/parameters/FT/v2/BrowUpRight01	T	v2/BrowUpRight	bit 0
+name	/avatar/parameters/Лицо/v2/CheekPuffLeftNegative	f	-	-
+name	/avatar/parameters/v2/CheekPuffLeft4	T	v2/CheekPuffLeft	bit 2
+name	/avatar/parameters/Myv2/CheekPuffLeft128	T	v2/CheekPuffLeft	bit 7
+name	/avatar/parameters/Лицо/v2/CheekPuffLeft2	T	v2/CheekPuffLeft	bit 1
+name	/avatar/parameters/FT/v2/CheekPuffRight01	T	v2/CheekPuffRight	bit 0
+name	/avatar/parameters/FT/v2/CheekPuffRight2	f	-	-
+name	/avatar/parameters/v2/CheekPuffRight4294967296	T	-	-
+name	/avatar/parameters/Лицо/v2/CheekPuffRight3	T	-	-
+name	/avatar/parameters/a b/v2/CheekPuffSuck2	f	-	-
+name	/avatar/parameters/Myv2/CheekPuffSuckX	T	-	-
+name	/avatar/parameters/Лицо/v2/CheekPuffSuck	T	v2/CheekPuffSuck	bool
+name	/avatar/parameters/a b/v2/CheekPuffSuck2	T	v2/CheekPuffSuck	bit 1
+name	/avatar/parameters/Лицо/v2/CheekPuffSuckLeft2	f	-	-
+name	/avatar/parameters/Лицо/v2/CheekPuffSuckLeft16	f	-	-
+name	/avatar/parameters/a b/v2/CheekPuffSuckLeft	f	v2/CheekPuffSuckLeft	number
+name	/avatar/parameters/v2/v2/CheekPuffSuckLeft 	T	-	-
+name	/avatar/parameters/FT/v2/CheekPuffSuckRight1	T	v2/CheekPuffSuckRight	bit 0
+name	/avatar/parameters/a b/v2/CheekPuffSuckRight 	T	-	-
+name	/avatar/parameters/v2/CheekPuffSuckRight4	T	v2/CheekPuffSuckRight	bit 2
+name	/avatar/parameters/a b/v2/CheekPuffSuckRight1Negative	f	-	-
+name	/avatar/parameters/v2/CheekSquint4294967296	T	-	-
+name	/avatar/parameters/FT/v2/CheekSquintNegative	T	v2/CheekSquint	negative
+name	/avatar/parameters/a b/v2/CheekSquint12	f	-	-
+name	/avatar/parameters/Лицо/v2/CheekSquint	T	v2/CheekSquint	bool
+name	/avatar/parameters/FT/v2/CheekSquintLeft8	T	v2/CheekSquintLeft	bit 3
+name	/avatar/parameters/a b/v2/CheekSquintLeft1	f	-	-
+name	/avatar/parameters/a b/v2/CheekSquintLeft	T	v2/CheekSquintLeft	bool
+name	/avatar/parameters/Myv2/CheekSquintLeft01	T	v2/CheekSquintLeft	bit 0
+name	/avatar/parameters/v2/CheekSquintRight	f	v2/CheekSquintRight	number
+name	/avatar/parameters/Лицо/v2/CheekSquintRightX	f	-	-
+name	/avatar/parameters/FT/v2/CheekSquintRightX	f	-	-
+name	/avatar/parameters/a b/v2/CheekSquintRightNegative1	T	-	-
+name	/avatar/parameters/v2/CheekSuck4294967296	T	-	-
+name	/avatar/parameters/FT/v2/CheekSuckNegative	T	v2/CheekSuck	negative
+name	/avatar/parameters/v2/CheekSuckX	T	-	-
+name	/avatar/parameters/v2/v2/CheekSuck128	T	v2/CheekSuck	bit 7
+name	/avatar/parameters/v2/v2/CheekSuckLeft1Negative	T	-	-
+name	/avatar/parameters/FT/v2/CheekSuckLeft4294967296	T	-	-
+name	/avatar/parameters/a b/v2/CheekSuckLeft1Negative	f	-	-
+name	/avatar/parameters/Лицо/v2/CheekSuckLeft128	f	-	-
+name	/avatar/parameters/v2/v2/CheekSuckRight2	T	v2/CheekSuckRight	bit 1
+name	/avatar/parameters/v2/CheekSuckRight4	T	v2/CheekSuckRight	bit 2
+name	/avatar/parameters/FT/v2/CheekSuckRight01	T	v2/CheekSuckRight	bit 0
+name	/avatar/parameters/v2/v2/CheekSuckRight	T	v2/CheekSuckRight	bool
+name	/avatar/parameters/v2/EyeClosed01	T	v2/EyeClosed	bit 0
+name	/avatar/parameters/v2/EyeClosed4	f	-	-
+name	/avatar/parameters/FT/v2/EyeClosed 	f	-	-
+name	/avatar/parameters/Myv2/EyeClosedNegative	f	-	-
+name	/avatar/parameters/Myv2/EyeClosedLeftX	f	-	-
+name	/avatar/parameters/FT/v2/EyeClosedLeft3	f	-	-
+name	/avatar/parameters/Myv2/EyeClosedLeft128	T	v2/EyeClosedLeft	bit 7
+name	/avatar/parameters/Myv2/EyeClosedLeft	T	v2/EyeClosedLeft	bool
+name	/avatar/parameters/Лицо/v2/EyeClosedRight3	f	-	-
+name	/avatar/parameters/FT/v2/EyeClosedRight8	f	-	-
+name	/avatar/parameters/Myv2/EyeClosedRight	f	v2/EyeClosedRight	number
+name	/avatar/parameters/Myv2/EyeClosedRight16	T	v2/EyeClosedRight	bit 4
+name	/avatar/parameters/FT/v2/EyeLeftXNegative	T	v2/EyeLeftX	negative
+name	/avatar/parameters/Лицо/v2/EyeLeftX	T	v2/EyeLeftX	bool
+name	/avatar/parameters/v2/v2/EyeLeftX2	f	-	-
+name	/avatar/parameters/FT/v2/EyeLeftX 	T	-	-
+name	/avatar/parameters/Myv2/EyeLeftY	T	v2/EyeLeftY	bool
+name	/avatar/parameters/Myv2/EyeLeftY12	T	-	-
+name	/avatar/parameters/v2/EyeLeftY4	T	v2/EyeLeftY	bit 2
+name	/avatar/parameters/a b/v2/EyeLeftY01	f	-	-
+name	/avatar/parameters/Лицо/v2/EyeLid4	f	-	-
+name	/avatar/parameters/Myv2/EyeLid1Negative	T	-	-
+name	/avatar/parameters/Myv2/EyeLidNegative	T	v2/EyeLid	negative
+name	/avatar/parameters/v2/v2/EyeLid	T	v2/EyeLid	bool
+name	/avatar/parameters/FT/v2/EyeLidLeft 	f	-	-
+name	/avatar/parameters/v2/EyeLidLeft8	T	v2/EyeLidLeft	bit 3
+name	/avatar/parameters/a b/v2/EyeLidLeft	T	v2/EyeLidLeft	bool
+name	/avatar/parameters/Лицо/v2/EyeLidLeft128	f	-	-
+name	/avatar/parameters/a b/v2/EyeLidRight4294967296	T	-	-
+name	/avatar/parameters/a b/v2/EyeLidRight1Negative	T	-	-
+name	/avatar/parameters/FT/v2/EyeLidRight1	T	v2/EyeLidRight	bit 0
+name	/avatar/parameters/FT/v2/EyeLidRight8	T	v2/EyeLidRight	bit 3
+name	/avatar/parameters/Лицо/v2/EyeOpen1Negative	f	-	-
+name	/avatar/parameters/v2/v2/EyeOpen128	T	v2/EyeOpen	bit 7
+name	/avatar/parameters/a b/v2/EyeOpen0	T	-	-
+name	/avatar/parameters/v2/v2/EyeOpen01	f	-	-
+name	/avatar/parameters/FT/v2/EyeOpenLeftNegative1	T	-	-
+name	/avatar/parameters/Myv2/EyeOpenLeft12	f	-	-
+name	/avatar/parameters/v2/EyeOpenLeft4294967296	T	-	-
+name	/avatar/parameters/FT/v2/EyeOpenLeft16	T	v2/EyeOpenLeft	bit 4
+name	/avatar/parameters/v2/EyeOpenRight01	T	v2/EyeOpenRight	bit 0
+name	/avatar/parameters/a b/v2/EyeOpenRight4	T	v2/EyeOpenRight	bit 2
+name	/avatar/parameters/a b/v2/EyeOpenRight	T	v2/EyeOpenRight	bool
+name	/avatar/parameters/FT/v2/EyeOpenRight1	T	v2/EyeOpenRight	bit 0
+name	/avatar/parameters/Лицо/v2/EyeRightX4	T	v2/EyeRightX	bit 2
+name	/avatar/parameters/v2/v2/EyeRightX1	T	v2/EyeRightX	bit 0
+name	/avatar/parameters/v2/EyeRightX16	f	-	-
+name	/avatar/parameters/Лицо/v2/EyeRightX128	f	-	-
+name	/avatar/parameters/FT/v2/EyeRightY8	f	-	-
+name	/avatar/parameters/a b/v2/EyeRightY 	T	-	-
+name	/avatar/parameters/Лицо/v2/EyeRightY3	f	-	-
+name	/avatar/parameters/v2/EyeRightY	f	v2/EyeRightY	number
+name	/avatar/parameters/a b/v2/EyeSquint8	f	-	-
+name	/avatar/parameters/v2/EyeSquintNegative1	f	-	-
+name	/avatar/parameters/v2/v2/EyeSquintX	T	-	-
+name	/avatar/parameters/Лицо/v2/EyeSquint	T	v2/EyeSquint	bool
+name	/avatar/parameters/Myv2/EyeSquintLeftNegative	T	v2/EyeSquintLeft	negative
+name	/avatar/parameters/v2/EyeSquintLeft16	T	v2/EyeSquintLeft	bit 4
+name	/avatar/parameters/Myv2/EyeSquintLeft0	T	-	-
+name	/avatar/parameters/v2/EyeSquintLeft1Negative	T	-	-
+name	/avatar/parameters/Myv2/EyeSquintRight3	T	-	-
+name	/avatar/parameters/a b/v2/EyeSquintRight	T	v2/EyeSquintRight	bool
+name	/avatar/parameters/v2/EyeSquintRight8	T	v2/EyeSquintRight	bit 3
+name	/avatar/parameters/v2/v2/EyeSquintRight16	T	v2/EyeSquintRight	bit 4
+name	/avatar/parameters/v2/v2/EyeWide8	T	v2/EyeWide	bit 3
+name	/avatar/parameters/FT/v2/EyeWide01	f	-	-
+name	/avatar/parameters/a b/v2/EyeWide2	T	v2/EyeWide	bit 1
+name	/avatar/parameters/v2/v2/EyeWide4294967296	f	-	-
+name	/avatar/parameters/v2/EyeWideLeft1Negative	T	-	-
+name	/avatar/parameters/FT/v2/EyeWideLeft1Negative	T	-	-
+name	/avatar/parameters/FT/v2/EyeWideLeft128	f	-	-
+name	/avatar/parameters/Лицо/v2/EyeWideLeft1	f	-	-
+name	/avatar/parameters/Лицо/v2/EyeWideRight 	T	-	-
+name	/avatar/parameters/Лицо/v2/EyeWideRight1Negative	T	-	-
+name	/avatar/parameters/FT/v2/EyeWideRight16	T	v2/EyeWideRight	bit 4
+name	/avatar/parameters/Лицо/v2/EyeWideRight1	f	-	-
+name	/avatar/parameters/v2/v2/EyeX	T	v2/EyeX	bool
+name	/avatar/parameters/Лицо/v2/EyeX0	f	-	-
+name	/avatar/parameters/a b/v2/EyeXNegative	T	v2/EyeX	negative
+name	/avatar/parameters/FT/v2/EyeX	T	v2/EyeX	bool
+name	/avatar/parameters/Myv2/EyeY 	T	-	-
+name	/avatar/parameters/FT/v2/EyeY	f	v2/EyeY	number
+name	/avatar/parameters/v2/EyeY	T	v2/EyeY	bool
+name	/avatar/parameters/a b/v2/EyeY	T	v2/EyeY	bool
+name	/avatar/parameters/a b/v2/EyesSquint0	T	-	-
+name	/avatar/parameters/v2/EyesSquintX	T	-	-
+name	/avatar/parameters/FT/v2/EyesSquint0	T	-	-
+name	/avatar/parameters/a b/v2/EyesSquint1	T	v2/EyesSquint	bit 0
+name	/avatar/parameters/Лицо/v2/Head/Pitch1Negative	f	-	-
+name	/avatar/parameters/Лицо/v2/Head/Pitch1	T	v2/Head/Pitch	bit 0
+name	/avatar/parameters/Myv2/Head/Pitch12	T	-	-
+name	/avatar/parameters/FT/v2/Head/Pitch	f	v2/Head/Pitch	number
+name	/avatar/parameters/v2/Head/PosX4	f	-	-
+name	/avatar/parameters/a b/v2/Head/PosX128	T	v2/Head/PosX	bit 7
+name	/avatar/parameters/v2/Head/PosX1Negative	T	-	-
+name	/avatar/parameters/Myv2/Head/PosX1	T	v2/Head/PosX	bit 0
+name	/avatar/parameters/v2/v2/Head/PosYNegative1	T	-	-
+name	/avatar/parameters/a b/v2/Head/PosY128	f	-	-
+name	/avatar/parameters/v2/v2/Head/PosY 	T	-	-
+name	/avatar/parameters/FT/v2/Head/PosY16	f	-	-
+name	/avatar/parameters/Лицо/v2/Head/PosZ	T	v2/Head/PosZ	bool
+name	/avatar/parameters/a b/v2/Head/PosZ128	f	-	-
+name	/avatar/parameters/a b/v2/Head/PosZ8	T	v2/Head/PosZ	bit 3
+name	/avatar/parameters/a b/v2/Head/PosZX	T	-	-
+name	/avatar/parameters/a b/v2/Head/Roll0	T	-	-
+name	/avatar/parameters/FT/v2/Head/RollX	T	-	-
+name	/avatar/parameters/v2/v2/Head/Roll4	T	v2/Head/Roll	bit 2
+name	/avatar/parameters/Лицо/v2/Head/Roll1Negative	T	-	-
+name	/avatar/parameters/a b/v2/Head/YawX	T	-	-
+name	/avatar/parameters/v2/Head/YawNegative	T	v2/Head/Yaw	negative
+name	/avatar/parameters/v2/Head/Yaw01	T	v2/Head/Yaw	bit 0
+name	/avatar/parameters/a b/v2/Head/Yaw16	T	v2/Head/Yaw	bit 4
+name	/avatar/parameters/v2/v2/JawBackwardNegative1	f	-	-
+name	/avatar/parameters/v2/v2/JawBackwardX	f	-	-
+name	/avatar/parameters/Лицо/v2/JawBackward1Negative	T	-	-
+name	/avatar/parameters/Лицо/v2/JawBackward128	T	v2/JawBackward	bit 7
+name	/avatar/parameters/FT/v2/JawClenchNegative	T	v2/JawClench	negative
+name	/avatar/parameters/v2/JawClench8	f	-	-
+name	/avatar/parameters/v2/v2/JawClench 	T	-	-
+name	/avatar/parameters/v2/JawClench16	T	v2/JawClench	bit 4
+name	/avatar/parameters/a b/v2/JawForward	T	v2/JawForward	bool
+name	/avatar/parameters/FT/v2/JawForward128	f	-	-
+name	/avatar/parameters/Лицо/v2/JawForward128	f	-	-
+name	/avatar/parameters/a b/v2/JawForward1	f	-	-
+name	/avatar/parameters/Myv2/JawLeft3	T	-	-
+name	/avatar/parameters/Лицо/v2/JawLeft4294967296	T	-	-
+name	/avatar/parameters/Myv2/JawLeftNegative	f	-	-
+name	/avatar/parameters/Лицо/v2/JawLeft	f	v2/JawLeft	number
+name	/avatar/parameters/Лицо/v2/JawMandibleRaise	f	v2/JawMandibleRaise	number
+name	/avatar/parameters/v2/v2/JawMandibleRaise1	T	v2/JawMandibleRaise	bit 0
+name	/avatar/parameters/FT/v2/JawMandibleRaise4294967296	T	-	-
+name	/avatar/parameters/Myv2/JawMandibleRaise16	f	-	-
+name	/avatar/parameters/v2/JawOpen2	T	v2/JawOpen	bit 1
+name	/avatar/parameters/v2/v2/JawOpen8	T	v2/JawOpen	bit 3
+name	/avatar/parameters/v2/JawOpen4294967296	T	-	-
+name	/avatar/parameters/v2/JawOpenNegative1	T	-	-
+name	/avatar/parameters/Лицо/v2/JawRight1Negative	T	-	-
+name	/avatar/parameters/v2/JawRight3	T	-	-
+name	/avatar/parameters/FT/v2/JawRight4	T	v2/JawRight	bit 2
+name	/avatar/parameters/v2/v2/JawRightNegative1	f	-	-
+name	/avatar/parameters/v2/JawX	T	v2/JawX	bool
+name	/avatar/parameters/FT/v2/JawX2	T	v2/JawX	bit 1
+name	/avatar/parameters/Лицо/v2/JawX 	f	-	-
+name	/avatar/parameters/Myv2/JawX8	T	v2/JawX	bit 3
+name	/avatar/parameters/v2/JawZ128	T	v2/JawZ	bit 7
+name	/avatar/parameters/v2/JawZ8	T	v2/JawZ	bit 3
+name	/avatar/parameters/v2/JawZX	T	-	-
+name	/avatar/parameters/Лицо/v2/JawZ3	T	-	-
+name	/avatar/parameters/Лицо/v2/LipFunnel4294967296	T	-	-
+name	/avatar/parameters/v2/v2/LipFunnelNegative	T	v2/LipFunnel	negative
+name	/avatar/parameters/Лицо/v2/LipFunnel8	T	v2/LipFunnel	bit 3
+name	/avatar/parameters/Лицо/v2/LipFunnelLower8	T	v2/LipFunnelLower	bit 3
+name	/avatar/parameters/Myv2/LipFunnelLower4294967296	T	-	-
+name	/avatar/parameters/a b/v2/LipFunnelLowerNegative1	T	-	-
+name	/avatar/parameters/a b/v2/LipFunnelLowerLeftX	T	-	-
+name	/avatar/parameters/Лицо/v2/LipFunnelLowerLeftX	T	-	-
+name	/avatar/parameters/v2/LipFunnelLowerLeft	T	v2/LipFunnelLowerLeft	bool
+name	/avatar/parameters/Myv2/LipFunnelLowerLeftNegative1	f	-	-
+name	/avatar/parameters/FT/v2/LipFunnelLowerRight3	T	-	-
+name	/avatar/parameters/v2/v2/LipFunnelLowerRight01	T	v2/LipFunnelLowerRight	bit 0
+name	/avatar/parameters/Myv2/LipFunnelLowerRight	T	v2/LipFunnelLowerRight	bool
+name	/avatar/parameters/FT/v2/LipFunnelLowerRight	T	v2/LipFunnelLowerRight	bool
+name	/avatar/parameters/a b/v2/LipFunnelUpper8	T	v2/LipFunnelUpper	bit 3
+name	/avatar/parameters/FT/v2/LipFunnelUpper	T	v2/LipFunnelUpper	bool
+name	/avatar/parameters/Лицо/v2/LipFunnelUpper0	T	-	-
+name	/avatar/parameters/v2/LipFunnelUpper2	f	-	-
+name	/avatar/parameters/Myv2/LipFunnelUpperLeftX	T	-	-
+name	/avatar/parameters/v2/LipFunnelUpperLeft4	f	-	-
+name	/avatar/parameters/Лицо/v2/LipFunnelUpperLeft2	T	v2/LipFunnelUpperLeft	bit 1
+name	/avatar/parameters/v2/LipFunnelUpperLeft 	T	-	-
+name	/avatar/parameters/v2/v2/LipFunnelUpperRight	T	v2/LipFunnelUpperRight	bool
+name	/avatar/parameters/FT/v2/LipFunnelUpperRight01	T	v2/LipFunnelUpperRight	bit 0
+name	/avatar/parameters/a b/v2/LipFunnelUpperRightNegative	T	v2/LipFunnelUpperRight	negative
+name	/avatar/parameters/v2/v2/LipFunnelUpperRight8	f	-	-
+name	/avatar/parameters/Лицо/v2/LipPucker4	T	v2/LipPucker	bit 2
+name	/avatar/parameters/v2/v2/LipPucker2	T	v2/LipPucker	bit 1
+name	/avatar/parameters/Лицо/v2/LipPucker8	f	-	-
+name	/avatar/parameters/v2/v2/LipPuckerX	f	-	-
+name	/avatar/parameters/v2/v2/LipPuckerLeft2	T	v2/LipPuckerLeft	bit 1
+name	/avatar/parameters/FT/v2/LipPuckerLeft0	T	-	-
+name	/avatar/parameters/FT/v2/LipPuckerLeft1	T	v2/LipPuckerLeft	bit 0
+name	/avatar/parameters/v2/LipPuckerLeft1	T	v2/LipPuckerLeft	bit 0
+name	/avatar/parameters/v2/LipPuckerLower2	T	v2/LipPuckerLower	bit 1
+name	/avatar/parameters/Myv2/LipPuckerLower4294967296	T	-	-
+name	/avatar/parameters/Myv2/LipPuckerLower0	T	-	-
+name	/avatar/parameters/v2/LipPuckerLower	T	v2/LipPuckerLower	bool
+name	/avatar/parameters/Лицо/v2/LipPuckerLowerLeft	T	v2/LipPuckerLowerLeft	bool
+name	/avatar/parameters/Myv2/LipPuckerLowerLeft4294967296	T	-	-
+name	/avatar/parameters/Лицо/v2/LipPuckerLowerLeft2	T	v2/LipPuckerLowerLeft	bit 1
+name	/avatar/parameters/Лицо/v2/LipPuckerLowerLeft01	f	-	-
+name	/avatar/parameters/a b/v2/LipPuckerLowerRight01	T	v2/LipPuckerLowerRight	bit 0
+name	/avatar/parameters/Лицо/v2/LipPuckerLowerRight4294967296	f	-	-
+name	/avatar/parameters/Myv2/LipPuckerLowerRight	f	v2/LipPuckerLowerRight	number
+name	/avatar/parameters/FT/v2/LipPuckerLowerRight4	T	v2/LipPuckerLowerRight	bit 2
+name	/avatar/parameters/FT/v2/LipPuckerRight	T	v2/LipPuckerRight	bool
+name	/avatar/parameters/v2/LipPuckerRightNegative	T	v2/LipPuckerRight	negative
+name	/avatar/parameters/Лицо/v2/LipPuckerRight2	f	-	-
+name	/avatar/parameters/v2/LipPuckerRight1	T	v2/LipPuckerRight	bit 0
+name	/avatar/parameters/Myv2/LipPuckerUpper01	f	-	-
+name	/avatar/parameters/Myv2/LipPuckerUpper12	T	-	-
+name	/avatar/parameters/a b/v2/LipPuckerUpper	T	v2/LipPuckerUpper	bool
+name	/avatar/parameters/Myv2/LipPuckerUpperX	T	-	-
+name	/avatar/parameters/Myv2/LipPuckerUpperLeft	T	v2/LipPuckerUpperLeft	bool
+name	/avatar/parameters/Лицо/v2/LipPuckerUpperLeft12	T	-	-
+name	/avatar/parameters/FT/v2/LipPuckerUpperLeftNegative	T	v2/LipPuckerUpperLeft	negative
+name	/avatar/parameters/Myv2/LipPuckerUpperLeft1Negative	T	-	-
+name	/avatar/parameters/v2/v2/LipPuckerUpperRightNegative	T	v2/LipPuckerUpperRight	negative
+name	/avatar/parameters/Myv2/LipPuckerUpperRight	T	v2/LipPuckerUpperRight	bool
+name	/avatar/parameters/FT/v2/LipPuckerUpperRight01	T	v2/LipPuckerUpperRight	bit 0
+name	/avatar/parameters/Myv2/LipPuckerUpperRight4	T	v2/LipPuckerUpperRight	bit 2
+name	/avatar/parameters/v2/LipSuck0	T	-	-
+name	/avatar/parameters/v2/v2/LipSuck1	T	v2/LipSuck	bit 0
+name	/avatar/parameters/a b/v2/LipSuck0	T	-	-
+name	/avatar/parameters/v2/LipSuck1Negative	T	-	-
+name	/avatar/parameters/v2/LipSuckCornerLeft0	f	-	-
+name	/avatar/parameters/Лицо/v2/LipSuckCornerLeft16	T	v2/LipSuckCornerLeft	bit 4
+name	/avatar/parameters/Myv2/LipSuckCornerLeft2	f	-	-
+name	/avatar/parameters/v2/v2/LipSuckCornerLeft 	T	-	-
+name	/avatar/parameters/FT/v2/LipSuckCornerRight8	f	-	-
+name	/avatar/parameters/Myv2/LipSuckCornerRight01	f	-	-
+name	/avatar/parameters/v2/LipSuckCornerRight	T	v2/LipSuckCornerRight	bool
+name	/avatar/parameters/v2/LipSuckCornerRight16	f	-	-
+name	/avatar/parameters/Myv2/LipSuckFunnelLower2	T	v2/LipSuckFunnelLower	bit 1
+name	/avatar/parameters/v2/LipSuckFunnelLower	T	v2/LipSuckFunnelLower	bool
+name	/avatar/parameters/v2/LipSuckFunnelLower128	T	v2/LipSuckFunnelLower	bit 7
+name	/avatar/parameters/Лицо/v2/LipSuckFunnelLower	T	v2/LipSuckFunnelLower	bool
+name	/avatar/parameters/FT/v2/LipSuckFunnelLowerLeft1	f	-	-
+name	/avatar/parameters/v2/LipSuckFunnelLowerLeft3	f	-	-
+name	/avatar/parameters/v2/v2/LipSuckFunnelLowerLeft 	T	-	-
+name	/avatar/parameters/a b/v2/LipSuckFunnelLowerLeft 	T	-	-
+name	/avatar/parameters/Лицо/v2/LipSuckFunnelLowerRight4294967296	f	-	-
+name	/avatar/parameters/Myv2/LipSuckFunnelLowerRight16	T	v2/LipSuckFunnelLowerRight	bit 4
+name	/avatar/parameters/Лицо/v2/LipSuckFunnelLowerRight128	T	v2/LipSuckFunnelLowerRight	bit 7
+name	/avatar/parameters/a b/v2/LipSuckFunnelLowerRight0	f	-	-
+name	/avatar/parameters/v2/LipSuckFunnelUpper1Negative	f	-	-
+name	/avatar/parameters/v2/LipSuckFunnelUpperX	f	-	-
+name	/avatar/parameters/Лицо/v2/LipSuckFunnelUpper0	T	-	-
+name	/avatar/parameters/a b/v2/LipSuckFunnelUpperNegative1	T	-	-
+name	/avatar/parameters/Лицо/v2/LipSuckFunnelUpperLeft128	T	v2/LipSuckFunnelUpperLeft	bit 7
+name	/avatar/parameters/Лицо/v2/LipSuckFunnelUpperLeft1	T	v2/LipSuckFunnelUpperLeft	bit 0
+name	/avatar/parameters/Лицо/v2/LipSuckFunnelUpperLeft	f	v2/LipSuckFunnelUpperLeft	number
+name	/avatar/parameters/Myv2/LipSuckFunnelUpperLeft	f	v2/LipSuckFunnelUpperLeft	number
+name	/avatar/parameters/a b/v2/LipSuckFunnelUpperRight128	T	v2/LipSuckFunnelUpperRight	bit 7
+name	/avatar/parameters/a b/v2/LipSuckFunnelUpperRightNegative1	T	-	-
+name	/avatar/parameters/a b/v2/LipSuckFunnelUpperRight	T	v2/LipSuckFunnelUpperRight	bool
+name	/avatar/parameters/a b/v2/LipSuckFunnelUpperRight4294967296	f	-	-
+name	/avatar/parameters/v2/LipSuckLower0	T	-	-
+name	/avatar/parameters/Лицо/v2/LipSuckLower128	T	v2/LipSuckLower	bit 7
+name	/avatar/parameters/a b/v2/LipSuckLower 	f	-	-
+name	/avatar/parameters/Лицо/v2/LipSuckLowerNegative1	f	-	-
+name	/avatar/parameters/Лицо/v2/LipSuckLowerLeft12	f	-	-
+name	/avatar/parameters/v2/v2/LipSuckLowerLeft	T	v2/LipSuckLowerLeft	bool
+name	/avatar/parameters/v2/LipSuckLowerLeft1Negative	f	-	-
+name	/avatar/parameters/FT/v2/LipSuckLowerLeft1	f	-	-
+name	/avatar/parameters/FT/v2/LipSuckLowerRight128	T	v2/LipSuckLowerRight	bit 7
+name	/avatar/parameters/v2/v2/LipSuckLowerRight01	T	v2/LipSuckLowerRight	bit 0
+name	/avatar/parameters/Myv2/LipSuckLowerRight4	T	v2/LipSuckLowerRight	bit 2
+name	/avatar/parameters/Лицо/v2/LipSuckLowerRight128	f	-	-
+name	/avatar/parameters/a b/v2/LipSuckUpper 	f	-	-
+name	/avatar/parameters/v2/LipSuckUpper	T	v2/LipSuckUpper	bool
+name	/avatar/parameters/v2/LipSuckUpper 	T	-	-
+name	/avatar/parameters/Myv2/LipSuckUpper128	T	v2/LipSuckUpper	bit 7
+name	/avatar/parameters/a b/v2/LipSuckUpperLeft16	f	-	-
+name	/avatar/parameters/Myv2/LipSuckUpperLeft4	T	v2/LipSuckUpperLeft	bit 2
+name	/avatar/parameters/FT/v2/LipSuckUpperLeft	T	v2/LipSuckUpperLeft	bool
+name	/avatar/parameters/Лицо/v2/LipSuckUpperLeft01	T	v2/LipSuckUpperLeft	bit 0
+name	/avatar/parameters/FT/v2/LipSuckUpperRightNegative1	T	-	-
+name	/avatar/parameters/Лицо/v2/LipSuckUpperRight1	f	-	-
+name	/avatar/parameters/v2/LipSuckUpperRight8	T	v2/LipSuckUpperRight	bit 3
+name	/avatar/parameters/FT/v2/LipSuckUpperRightX	f	-	-
+name	/avatar/parameters/a b/v2/MouthClosed1Negative	T	-	-
+name	/avatar/parameters/FT/v2/MouthClosed1Negative	f	-	-
+name	/avatar/parameters/a b/v2/MouthClosed0	T	-	-
+name	/avatar/parameters/Лицо/v2/MouthClosed8	f	-	-
+name	/avatar/parameters/a b/v2/MouthCornerPullLeft2	T	v2/MouthCornerPullLeft	bit 1
+name	/avatar/parameters/a b/v2/MouthCornerPullLeft4294967296	T	-	-
+name	/avatar/parameters/v2/MouthCornerPullLeft8	f	-	-
+name	/avatar/parameters/a b/v2/MouthCornerPullLeftNegative	T	v2/MouthCornerPullLeft	negative
+name	/avatar/parameters/Лицо/v2/MouthCornerPullRight128	T	v2/MouthCornerPullRight	bit 7
+name	/avatar/parameters/Myv2/MouthCornerPullRight1Negative	f	-	-
+name	/avatar/parameters/a b/v2/MouthCornerPullRight1	f	-	-
+name	/avatar/parameters/Лицо/v2/MouthCornerPullRight0	T	-	-
+name	/avatar/parameters/v2/MouthCornerSlantLeftNegative1	T	-	-
+name	/avatar/parameters/v2/MouthCornerSlantLeft12	f	-	-
+name	/avatar/parameters/a b/v2/MouthCornerSlantLeft1	T	v2/MouthCornerSlantLeft	bit 0
+name	/avatar/parameters/v2/MouthCornerSlantLeft8	f	-	-
+name	/avatar/parameters/v2/MouthCornerSlantRight 	T	-	-
+name	/avatar/parameters/Лицо/v2/MouthCornerSlantRightNegative	f	-	-
+name	/avatar/parameters/Лицо/v2/MouthCornerSlantRight16	T	v2/MouthCornerSlantRight	bit 4
+name	/avatar/parameters/Лицо/v2/MouthCornerSlantRight4294967296	f	-	-
+name	/avatar/parameters/FT/v2/MouthCornerY16	T	v2/MouthCornerY	bit 4
+name	/avatar/parameters/Myv2/MouthCornerY8	T	v2/MouthCornerY	bit 3
+name	/avatar/parameters/FT/v2/MouthCornerY 	T	-	-
+name	/avatar/parameters/v2/v2/MouthCornerYX	T	-	-
+name	/avatar/parameters/v2/MouthCornerYLeft8	T	v2/MouthCornerYLeft	bit 3
+name	/avatar/parameters/v2/MouthCornerYLeft4	T	v2/MouthCornerYLeft	bit 2
+name	/avatar/parameters/Лицо/v2/MouthCornerYLeft	T	v2/MouthCornerYLeft	bool
+name	/avatar/parameters/v2/MouthCornerYLeft1	T	v2/MouthCornerYLeft	bit 0
+name	/avatar/parameters/FT/v2/MouthCornerYRight3	T	-	-
+name	/avatar/parameters/a b/v2/MouthCornerYRight8	f	-	-
+name	/avatar/parameters/Лицо/v2/MouthCornerYRight3	T	-	-
+name	/avatar/parameters/Лицо/v2/MouthCornerYRight01	T	v2/MouthCornerYRight	bit 0
+name	/avatar/parameters/Myv2/MouthDimple	T	v2/MouthDimple	bool
+name	/avatar/parameters/v2/v2/MouthDimpleNegative	T	v2/MouthDimple	negative
+name	/avatar/parameters/Myv2/MouthDimple8	T	v2/MouthDimple	bit 3
+name	/avatar/parameters/Лицо/v2/MouthDimple	T	v2/MouthDimple	bool
+name	/avatar/parameters/v2/v2/MouthDimpleLeft4	T	v2/MouthDimpleLeft	bit 2
+name	/avatar/parameters/a b/v2/MouthDimpleLeft12	T	-	-
+name	/avatar/parameters/a b/v2/MouthDimpleLeft1Negative	T	-	-
+name	/avatar/parameters/Myv2/MouthDimpleLeft 	T	-	-
+name	/avatar/parameters/Myv2/MouthDimpleRight3	T	-	-
+name	/avatar/parameters/Лицо/v2/MouthDimpleRightX	T	-	-
+name	/avatar/parameters/a b/v2/MouthDimpleRight	f	v2/MouthDimpleRight	number
+name	/avatar/parameters/v2/v2/MouthDimpleRight	f	v2/MouthDimpleRight	number
+name	/avatar/parameters/v2/MouthFrownLeft2	T	v2/MouthFrownLeft	bit 1
+name	/avatar/parameters/FT/v2/MouthFrownLeftX	f	-	-
+name	/avatar/parameters/a b/v2/MouthFrownLeft 	f	-	-
+name	/avatar/parameters/FT/v2/MouthFrownLeft3	f	-	-
+name	/avatar/parameters/Myv2/MouthFrownRight128	f	-	-
+name	/avatar/parameters/a b/v2/MouthFrownRight0	f	-	-
+name	/avatar/parameters/FT/v2/MouthFrownRight8	f	-	-
+name	/avatar/parameters/v2/v2/MouthFrownRight3	T	-	-
+name	/avatar/parameters/v2/v2/MouthLowerDown4	T	v2/MouthLowerDown	bit 2
+name	/avatar/parameters/v2/MouthLowerDown1Negative	T	-	-
+name	/avatar/parameters/Лицо/v2/MouthLowerDown16	T	v2/MouthLowerDown	bit 4
+name	/avatar/parameters/a b/v2/MouthLowerDown	T	v2/MouthLowerDown	bool
+name	/avatar/parameters/FT/v2/MouthLowerDownLeft 	f	-	-
+name	/avatar/parameters/v2/MouthLowerDownLeftNegative	f	-	-
+name	/avatar/parameters/a b/v2/MouthLowerDownLeft1	T	v2/MouthLowerDownLeft	bit 0
+name	/avatar/parameters/Myv2/MouthLowerDownLeftX	f	-	-
+name	/avatar/parameters/Myv2/MouthLowerDownRightNegative1	T	-	-
+name	/avatar/parameters/Myv2/MouthLowerDownRightX	T	-	-
+name	/avatar/parameters/v2/v2/MouthLowerDownRight128	T	v2/MouthLowerDownRight	bit 7
+name	/avatar/parameters/Лицо/v2/MouthLowerDownRight0	T	-	-
+name	/avatar/parameters/Лицо/v2/MouthLowerLeft1	f	-	-
+name	/avatar/parameters/Лицо/v2/MouthLowerLeft4294967296	T	-	-
+name	/avatar/parameters/FT/v2/MouthLowerLeftNegative	f	-	-
+name	/avatar/parameters/Myv2/MouthLowerLeft2	T	v2/MouthLowerLeft	bit 1
+name	/avatar/parameters/Myv2/MouthLowerRight1	f	-	-
+name	/avatar/parameters/v2/v2/MouthLowerRight8	f	-	-
+name	/avatar/parameters/FT/v2/MouthLowerRight128	T	v2/MouthLowerRight	bit 7
+name	/avatar/parameters/Myv2/MouthLowerRightNegative1	T	-	-
+name	/avatar/parameters/FT/v2/MouthLowerX1	f	-	-
+name	/avatar/parameters/Myv2/MouthLowerX	T	v2/MouthLowerX	bool
+name	/avatar/parameters/Myv2/MouthLowerX	f	v2/MouthLowerX	number
+name	/avatar/parameters/Myv2/MouthLowerX 	T	-	-
+name	/avatar/parameters/FT/v2/MouthOpen16	T	v2/MouthOpen	bit 4
+name	/avatar/parameters/v2/MouthOpen	T	v2/MouthOpen	bool
+name	/avatar/parameters/Лицо/v2/MouthOpen4294967296	T	-	-
+name	/avatar/parameters/Лицо/v2/MouthOpen8	T	v2/MouthOpen	bit 3
+name	/avatar/parameters/Myv2/MouthPress	f	v2/MouthPress	number
+name	/avatar/parameters/FT/v2/MouthPress128	f	-	-
+name	/avatar/parameters/FT/v2/MouthPress 	f	-	-
+name	/avatar/parameters/v2/v2/MouthPress	T	v2/MouthPress	bool
+name	/avatar/parameters/Myv2/MouthPressLeft0	T	-	-
+name	/avatar/parameters/Myv2/MouthPressLeft4294967296	T	-	-
+name	/avatar/parameters/Myv2/MouthPressLeft128	T	v2/MouthPressLeft	bit 7
+name	/avatar/parameters/Лицо/v2/MouthPressLeft4294967296	T	-	-
+name	/avatar/parameters/v2/v2/MouthPressRightNegative	T	v2/MouthPressRight	negative
+name	/avatar/parameters/Лицо/v2/MouthPressRight1	f	-	-
+name	/avatar/parameters/FT/v2/MouthPressRight0	T	-	-
+name	/avatar/parameters/v2/v2/MouthPressRight3	T	-	-
+name	/avatar/parameters/v2/MouthRaiserLower0	T	-	-
+name	/avatar/parameters/v2/v2/MouthRaiserLower1	f	-	-
+name	/avatar/parameters/a b/v2/MouthRaiserLower12	T	-	-
+name	/avatar/parameters/v2/MouthRaiserLower12	T	-	-
+name	/avatar/parameters/Myv2/MouthRaiserUpper3	f	-	-
+name	/avatar/parameters/Myv2/MouthRaiserUpper0	f	-	-
+name	/avatar/parameters/v2/MouthRaiserUpperX	f	-	-
+name	/avatar/parameters/FT/v2/MouthRaiserUpper4	T	v2/MouthRaiserUpper	bit 2
+name	/avatar/parameters/Лицо/v2/MouthSadLeft2	T	v2/MouthSadLeft	bit 1
+name	/avatar/parameters/Myv2/MouthSadLeftX	T	-	-
+name	/avatar/parameters/FT/v2/MouthSadLeft8	T	v2/MouthSadLeft	bit 3
+name	/avatar/parameters/Myv2/MouthSadLeftNegative	f	-	-
+name	/avatar/parameters/Myv2/MouthSadRight	T	v2/MouthSadRight	bool
+name	/avatar/parameters/FT/v2/MouthSadRight	T	v2/MouthSadRight	bool
+name	/avatar/parameters/v2/v2/MouthSadRight0	f	-	-
+name	/avatar/parameters/v2/v2/MouthSadRightNegative1	T	-	-
+name	/avatar/parameters/a b/v2/MouthSmileLeft3	f	-	-
+name	/avatar/parameters/Лицо/v2/MouthSmileLeft01	T	v2/MouthSmileLeft	bit 0
+name	/avatar/parameters/Myv2/MouthSmileLeft128	T	v2/MouthSmileLeft	bit 7
+name	/avatar/parameters/Myv2/MouthSmileLeft8	f	-	-
+name	/avatar/parameters/a b/v2/MouthSmileRight4	f	-	-
+name	/avatar/parameters/Myv2/MouthSmileRight	T	v2/MouthSmileRight	bool
+name	/avatar/parameters/v2/v2/MouthSmileRight 	T	-	-
+name	/avatar/parameters/Myv2/MouthSmileRight8	T	v2/MouthSmileRight	bit 3
+name	/avatar/parameters/v2/v2/MouthStretch4	T	v2/MouthStretch	bit 2
+name	/avatar/parameters/v2/MouthStretch4294967296	T	-	-
+name	/avatar/parameters/v2/MouthStretch01	T	v2/MouthStretch	bit 0
+name	/avatar/parameters/Лицо/v2/MouthStretch0	f	-	-
+name	/avatar/parameters/Лицо/v2/MouthStretchLeft0	T	-	-
+name	/avatar/parameters/v2/MouthStretchLeft8	f	-	-
+name	/avatar/parameters/Myv2/MouthStretchLeft8	T	v2/MouthStretchLeft	bit 3
+name	/avatar/parameters/v2/MouthStretchLeftNegative1	T	-	-
+name	/avatar/parameters/Myv2/MouthStretchRightNegative1	T	-	-
+name	/avatar/parameters/v2/MouthStretchRightNegative1	T	-	-
+name	/avatar/parameters/Myv2/MouthStretchRight8	f	-	-
+name	/avatar/parameters/Лицо/v2/MouthStretchRight128	f	-	-
+name	/avatar/parameters/Myv2/MouthTightener1Negative	T	-	-
+name	/avatar/parameters/Myv2/MouthTightener16	T	v2/MouthTightener	bit 4
+name	/avatar/parameters/FT/v2/MouthTightenerNegative1	f	-	-
+name	/avatar/parameters/v2/MouthTightener4	T	v2/MouthTightener	bit 2
+name	/avatar/parameters/v2/v2/MouthTightenerLeft 	f	-	-
+name	/avatar/parameters/v2/v2/MouthTightenerLeft4	T	v2/MouthTightenerLeft	bit 2
+name	/avatar/parameters/Лицо/v2/MouthTightenerLeft4294967296	T	-	-
+name	/avatar/parameters/a b/v2/MouthTightenerLeft01	T	v2/MouthTightenerLeft	bit 0
+name	/avatar/parameters/FT/v2/MouthTightenerRight	T	v2/MouthTightenerRight	bool
+name	/avatar/parameters/v2/MouthTightenerRight 	T	-	-
+name	/avatar/parameters/v2/v2/MouthTightenerRight0	T	-	-
+name	/avatar/parameters/Лицо/v2/MouthTightenerRight2	T	v2/MouthTightenerRight	bit 1
+name	/avatar/parameters/v2/v2/MouthTightenerStretch0	f	-	-
+name	/avatar/parameters/Myv2/MouthTightenerStretch16	T	v2/MouthTightenerStretch	bit 4
+name	/avatar/parameters/FT/v2/MouthTightenerStretch2	f	-	-
+name	/avatar/parameters/Лицо/v2/MouthTightenerStretch0	T	-	-
+name	/avatar/parameters/FT/v2/MouthTightenerStretchLeft0	f	-	-
+name	/avatar/parameters/v2/v2/MouthTightenerStretchLeft	f	v2/MouthTightenerStretchLeft	number
+name	/avatar/parameters/FT/v2/MouthTightenerStretchLeft4294967296	T	-	-
+name	/avatar/parameters/v2/v2/MouthTightenerStretchLeft0	T	-	-
+name	/avatar/parameters/Лицо/v2/MouthTightenerStretchRight128	T	v2/MouthTightenerStretchRight	bit 7
+name	/avatar/parameters/FT/v2/MouthTightenerStretchRight4294967296	f	-	-
+name	/avatar/parameters/Лицо/v2/MouthTightenerStretchRight4294967296	T	-	-
+name	/avatar/parameters/v2/v2/MouthTightenerStretchRight0	T	-	-
+name	/avatar/parameters/a b/v2/MouthUpperDeepenLeft16	f	-	-
+name	/avatar/parameters/Лицо/v2/MouthUpperDeepenLeft1Negative	f	-	-
+name	/avatar/parameters/v2/MouthUpperDeepenLeft4294967296	f	-	-
+name	/avatar/parameters/Лицо/v2/MouthUpperDeepenLeftNegative1	f	-	-
+name	/avatar/parameters/FT/v2/MouthUpperDeepenRight16	f	-	-
+name	/avatar/parameters/a b/v2/MouthUpperDeepenRight1Negative	T	-	-
+name	/avatar/parameters/Лицо/v2/MouthUpperDeepenRight3	f	-	-
+name	/avatar/parameters/Лицо/v2/MouthUpperDeepenRight12	f	-	-
+name	/avatar/parameters/Myv2/MouthUpperLeft4	T	v2/MouthUpperLeft	bit 2
+name	/avatar/parameters/Лицо/v2/MouthUpperLeft	T	v2/MouthUpperLeft	bool
+name	/avatar/parameters/v2/MouthUpperLeft	T	v2/MouthUpperLeft	bool
+name	/avatar/parameters/v2/v2/MouthUpperLeft16	T	v2/MouthUpperLeft	bit 4
+name	/avatar/parameters/v2/v2/MouthUpperRight4294967296	f	-	-
+name	/avatar/parameters/a b/v2/MouthUpperRight1Negative	T	-	-
+name	/avatar/parameters/v2/MouthUpperRight128	f	-	-
+name	/avatar/parameters/Myv2/MouthUpperRightNegative1	T	-	-
+name	/avatar/parameters/v2/v2/MouthUpperUp16	T	v2/MouthUpperUp	bit 4
+name	/avatar/parameters/a b/v2/MouthUpperUp01	T	v2/MouthUpperUp	bit 0
+name	/avatar/parameters/v2/v2/MouthUpperUp 	T	-	-
+name	/avatar/parameters/FT/v2/MouthUpperUpNegative1	T	-	-
+name	/avatar/parameters/Лицо/v2/MouthUpperUpLeft01	T	v2/MouthUpperUpLeft	bit 0
+name	/avatar/parameters/FT/v2/MouthUpperUpLeftNegative	T	v2/MouthUpperUpLeft	negative
+name	/avatar/parameters/v2/MouthUpperUpLeft4294967296	T	-	-
+name	/avatar/parameters/v2/v2/MouthUpperUpLeft128	f	-	-
+name	/avatar/parameters/a b/v2/MouthUpperUpRight	T	v2/MouthUpperUpRight	bool
+name	/avatar/parameters/v2/MouthUpperUpRight12	f	-	-
+name	/avatar/parameters/v2/v2/MouthUpperUpRight2	T	v2/MouthUpperUpRight	bit 1
+name	/avatar/parameters/Лицо/v2/MouthUpperUpRight12	T	-	-
+name	/avatar/parameters/v2/v2/MouthUpperX4294967296	T	-	-
+name	/avatar/parameters/v2/v2/MouthUpperXNegative1	f	-	-
+name	/avatar/parameters/a b/v2/MouthUpperX2	f	-	-
+name	/avatar/parameters/v2/MouthUpperX	T	v2/MouthUpperX	bool
+name	/avatar/parameters/a b/v2/MouthX	f	v2/MouthX	number
+name	/avatar/parameters/v2/v2/MouthXX	f	-	-
+name	/avatar/parameters/a b/v2/MouthX4	T	v2/MouthX	bit 2
+name	/avatar/parameters/Лицо/v2/MouthX3	T	-	-
+name	/avatar/parameters/FT/v2/NasalConstrictLeft16	f	-	-
+name	/avatar/parameters/a b/v2/NasalConstrictLeft1	T	v2/NasalConstrictLeft	bit 0
+name	/avatar/parameters/v2/NasalConstrictLeft128	T	v2/NasalConstrictLeft	bit 7
+name	/avatar/parameters/Лицо/v2/NasalConstrictLeft1Negative	T	-	-
+name	/avatar/parameters/v2/NasalConstrictRightNegative1	T	-	-
+name	/avatar/parameters/v2/v2/NasalConstrictRightX	T	-	-
+name	/avatar/parameters/v2/v2/NasalConstrictRight	T	v2/NasalConstrictRight	bool
+name	/avatar/parameters/v2/v2/NasalConstrictRight8	T	v2/NasalConstrictRight	bit 3
+name	/avatar/parameters/v2/v2/NasalDilationLeft	T	v2/NasalDilationLeft	bool
+name	/avatar/parameters/v2/NasalDilationLeft	f	v2/NasalDilationLeft	number
+name	/avatar/parameters/v2/NasalDilationLeft3	f	-	-
+name	/avatar/parameters/Лицо/v2/NasalDilationLeftNegative1	T	-	-
+name	/avatar/parameters/Лицо/v2/NasalDilationRight12	T	-	-
+name	/avatar/parameters/a b/v2/NasalDilationRight	T	v2/NasalDilationRight	bool
+name	/avatar/parameters/v2/NasalDilationRightNegative	T	v2/NasalDilationRight	negative
+name	/avatar/parameters/v2/NeckFlexLeft2	T	v2/NeckFlexLeft	bit 1
+name	/avatar/parameters/Myv2/NeckFlexLeftNegative1	f	-	-
+name	/avatar/parameters/FT/v2/NeckFlexLeftX	T	-	-
+name	/avatar/parameters/Myv2/NeckFlexLeft12	T	-	-
+name	/avatar/parameters/v2/NeckFlexRight0	T	-	-
+name	/avatar/parameters/Лицо/v2/NeckFlexRightNegative	f	-	-
+name	/avatar/parameters/a b/v2/NeckFlexRight4294967296	f	-	-
+name	/avatar/parameters/v2/v2/NeckFlexRight01	T	v2/NeckFlexRight	bit 0
+name	/avatar/parameters/Лицо/v2/NoseSneerNegative1	T	-	-
+name	/avatar/parameters/Myv2/NoseSneerX	T	-	-
+name	/avatar/parameters/v2/v2/NoseSneer0	f	-	-
+name	/avatar/parameters/FT/v2/NoseSneerX	T	-	-
+name	/avatar/parameters/a b/v2/NoseSneerLeft 	T	-	-
+name	/avatar/parameters/v2/NoseSneerLeft01	T	v2/NoseSneerLeft	bit 0
+name	/avatar/parameters/a b/v2/NoseSneerLeft8	f	-	-
+name	/avatar/parameters/FT/v2/NoseSneerLeft16	T	v2/NoseSneerLeft	bit 4
+name	/avatar/parameters/FT/v2/NoseSneerRight 	f	-	-
+name	/avatar/parameters/Myv2/NoseSneerRight	T	v2/NoseSneerRight	bool
+name	/avatar/parameters/a b/v2/NoseSneerRight	f	v2/NoseSneerRight	number
+name	/avatar/parameters/FT/v2/NoseSneerRight	f	v2/NoseSneerRight	number
+name	/avatar/parameters/Myv2/PupilDiameterNegative1	T	-	-
+name	/avatar/parameters/Myv2/PupilDiameter4	T	v2/PupilDiameter	bit 2
+name	/avatar/parameters/Лицо/v2/PupilDiameterX	T	-	-
+name	/avatar/parameters/v2/PupilDiameter128	T	v2/PupilDiameter	bit 7
+name	/avatar/parameters/Лицо/v2/PupilDiameterLeft3	T	-	-
+name	/avatar/parameters/a b/v2/PupilDiameterLeft8	T	v2/PupilDiameterLeft	bit 3
+name	/avatar/parameters/Лицо/v2/PupilDiameterLeft0	T	-	-
+name	/avatar/parameters/Myv2/PupilDiameterLeftX	f	-	-
+name	/avatar/parameters/v2/PupilDiameterRight4294967296	T	-	-
+name	/avatar/parameters/v2/v2/PupilDiameterRight1Negative	T	-	-
+name	/avatar/parameters/a b/v2/PupilDiameterRight	T	v2/PupilDiameterRight	bool
+name	/avatar/parameters/a b/v2/PupilDiameterRight01	T	v2/PupilDiameterRight	bit 0
+name	/avatar/parameters/a b/v2/PupilDilation4	T	v2/PupilDilation	bit 2
+name	/avatar/parameters/v2/v2/PupilDilation01	T	v2/PupilDilation	bit 0
+name	/avatar/parameters/v2/PupilDilation3	f	-	-
+name	/avatar/parameters/Myv2/PupilDilation0	f	-	-
+name	/avatar/parameters/Лицо/v2/SmileFrown1	T	v2/SmileFrown	bit 0
+name	/avatar/parameters/v2/v2/SmileFrown16	T	v2/SmileFrown	bit 4
+name	/avatar/parameters/FT/v2/SmileFrownNegative	T	v2/SmileFrown	negative
+name	/avatar/parameters/v2/SmileFrown01	f	-	-
+name	/avatar/parameters/v2/SmileFrownLeftNegative	T	v2/SmileFrownLeft	negative
+name	/avatar/parameters/a b/v2/SmileFrownLeft	f	v2/SmileFrownLeft	number
+name	/avatar/parameters/Лицо/v2/SmileFrownLeftX	T	-	-
+name	/avatar/parameters/a b/v2/SmileFrownLeftNegative	T	v2/SmileFrownLeft	negative
+name	/avatar/parameters/v2/SmileFrownRight128	T	v2/SmileFrownRight	bit 7
+name	/avatar/parameters/v2/SmileFrownRight2	T	v2/SmileFrownRight	bit 1
+name	/avatar/parameters/v2/v2/SmileFrownRight0	f	-	-
+name	/avatar/parameters/v2/v2/SmileFrownRightNegative1	T	-	-
+name	/avatar/parameters/Myv2/SmileSad12	f	-	-
+name	/avatar/parameters/Myv2/SmileSadX	T	-	-
+name	/avatar/parameters/Лицо/v2/SmileSad1	T	v2/SmileSad	bit 0
+name	/avatar/parameters/a b/v2/SmileSad128	f	-	-
+name	/avatar/parameters/FT/v2/SmileSadLeft01	T	v2/SmileSadLeft	bit 0
+name	/avatar/parameters/v2/v2/SmileSadLeft3	T	-	-
+name	/avatar/parameters/a b/v2/SmileSadLeftNegative1	T	-	-
+name	/avatar/parameters/Myv2/SmileSadLeft4	T	v2/SmileSadLeft	bit 2
+name	/avatar/parameters/v2/SmileSadRight12	f	-	-
+name	/avatar/parameters/v2/SmileSadRight3	T	-	-
+name	/avatar/parameters/Myv2/SmileSadRight 	f	-	-
+name	/avatar/parameters/FT/v2/SmileSadRight	T	v2/SmileSadRight	bool
+name	/avatar/parameters/v2/SoftPalateClose01	f	-	-
+name	/avatar/parameters/Лицо/v2/SoftPalateClose1Negative	T	-	-
+name	/avatar/parameters/FT/v2/SoftPalateClose0	f	-	-
+name	/avatar/parameters/v2/SoftPalateClose	T	v2/SoftPalateClose	bool
+name	/avatar/parameters/v2/v2/ThroatSwallow4	T	v2/ThroatSwallow	bit 2
+name	/avatar/parameters/v2/v2/ThroatSwallow12	f	-	-
+name	/avatar/parameters/Лицо/v2/ThroatSwallowNegative	T	v2/ThroatSwallow	negative
+name	/avatar/parameters/a b/v2/ThroatSwallow 	T	-	-
+name	/avatar/parameters/Лицо/v2/TongueArchY12	T	-	-
+name	/avatar/parameters/Лицо/v2/TongueArchY4294967296	T	-	-
+name	/avatar/parameters/a b/v2/TongueArchY8	f	-	-
+name	/avatar/parameters/Лицо/v2/TongueArchY4294967296	f	-	-
+name	/avatar/parameters/Myv2/TongueBendDown01	T	v2/TongueBendDown	bit 0
+name	/avatar/parameters/Myv2/TongueBendDown3	T	-	-
+name	/avatar/parameters/v2/TongueBendDown12	T	-	-
+name	/avatar/parameters/a b/v2/TongueBendDown2	f	-	-
+name	/avatar/parameters/Лицо/v2/TongueCurlUp16	f	-	-
+name	/avatar/parameters/a b/v2/TongueCurlUpNegative	T	v2/TongueCurlUp	negative
+name	/avatar/parameters/a b/v2/TongueCurlUpNegative1	T	-	-
+name	/avatar/parameters/a b/v2/TongueCurlUp01	f	-	-
+name	/avatar/parameters/Myv2/TongueDown	T	v2/TongueDown	bool
+name	/avatar/parameters/FT/v2/TongueDown16	T	v2/TongueDown	bit 4
+name	/avatar/parameters/Лицо/v2/TongueDown2	T	v2/TongueDown	bit 1
+name	/avatar/parameters/v2/TongueDown 	f	-	-
+name	/avatar/parameters/Лицо/v2/TongueFlat	T	v2/TongueFlat	bool
+name	/avatar/parameters/FT/v2/TongueFlat4294967296	T	-	-
+name	/avatar/parameters/v2/v2/TongueFlat2	T	v2/TongueFlat	bit 1
+name	/avatar/parameters/Myv2/TongueFlat12	T	-	-
+name	/avatar/parameters/Myv2/TongueLeft01	T	v2/TongueLeft	bit 0
+name	/avatar/parameters/Лицо/v2/TongueLeft3	f	-	-
+name	/avatar/parameters/v2/v2/TongueLeft4294967296	T	-	-
+name	/avatar/parameters/v2/TongueLeft4294967296	T	-	-
+name	/avatar/parameters/a b/v2/TongueOut4294967296	T	-	-
+name	/avatar/parameters/v2/v2/TongueOut4294967296	T	-	-
+name	/avatar/parameters/Myv2/TongueOutNegative1	f	-	-
+name	/avatar/parameters/v2/TongueOut128	f	-	-
+name	/avatar/parameters/Лицо/v2/TongueRightNegative	f	-	-
+name	/avatar/parameters/FT/v2/TongueRight1	T	v2/TongueRight	bit 0
+name	/avatar/parameters/Myv2/TongueRight12	T	-	-
+name	/avatar/parameters/Лицо/v2/TongueRight16	T	v2/TongueRight	bit 4
+name	/avatar/parameters/v2/TongueRoll1Negative	T	-	-
+name	/avatar/parameters/FT/v2/TongueRoll0	f	-	-
+name	/avatar/parameters/v2/v2/TongueRoll1	T	v2/TongueRoll	bit 0
+name	/avatar/parameters/a b/v2/TongueShapeX	T	-	-
+name	/avatar/parameters/FT/v2/TongueShape1Negative	f	-	-
+name	/avatar/parameters/FT/v2/TongueShape16	f	-	-
+name	/avatar/parameters/FT/v2/TongueShape2	T	v2/TongueShape	bit 1
+name	/avatar/parameters/FT/v2/TongueSquish1Negative	T	-	-
+name	/avatar/parameters/FT/v2/TongueSquish	T	v2/TongueSquish	bool
+name	/avatar/parameters/Myv2/TongueSquish16	f	-	-
+name	/avatar/parameters/FT/v2/TongueSquish 	T	-	-
+name	/avatar/parameters/v2/TongueTwistLeft2	f	-	-
+name	/avatar/parameters/Лицо/v2/TongueTwistLeft12	T	-	-
+name	/avatar/parameters/Myv2/TongueTwistLeft4	f	-	-
+name	/avatar/parameters/v2/v2/TongueTwistLeftX	f	-	-
+name	/avatar/parameters/Myv2/TongueTwistRight 	T	-	-
+name	/avatar/parameters/Myv2/TongueTwistRight4	T	v2/TongueTwistRight	bit 2
+name	/avatar/parameters/FT/v2/TongueTwistRight4	T	v2/TongueTwistRight	bit 2
+name	/avatar/parameters/Myv2/TongueTwistRight2	f	-	-
+name	/avatar/parameters/a b/v2/TongueUp1	T	v2/TongueUp	bit 0
+name	/avatar/parameters/Лицо/v2/TongueUp	T	v2/TongueUp	bool
+name	/avatar/parameters/v2/v2/TongueUp3	T	-	-
+name	/avatar/parameters/a b/v2/TongueUp	f	v2/TongueUp	number
+name	/avatar/parameters/FT/v2/TongueX2	f	-	-
+name	/avatar/parameters/v2/v2/TongueX2	f	-	-
+name	/avatar/parameters/v2/TongueX0	T	-	-
+name	/avatar/parameters/v2/v2/TongueX128	T	v2/TongueX	bit 7
+name	/avatar/parameters/Лицо/v2/TongueY 	T	-	-
+name	/avatar/parameters/Myv2/TongueY4	T	v2/TongueY	bit 2
+name	/avatar/parameters/Лицо/v2/TongueY2	T	v2/TongueY	bit 1
+name	/avatar/parameters/Myv2/TongueY01	T	v2/TongueY	bit 0
+bits	v2/JawX	1	0.0	0
+bits	v2/JawX	1	0.1	0
+bits	v2/JawX	1	0.25	0
+bits	v2/JawX	1	0.4999	0
+bits	v2/JawX	1	0.5	1
+bits	v2/JawX	1	0.7	1
+bits	v2/JawX	1	0.9	1
+bits	v2/JawX	1	0.999	1
+bits	v2/JawX	1	0.99999	1
+bits	v2/JawX	1	0.999995	1
+bits	v2/JawX	1	1.0	1
+bits	v2/JawX	1	-0.3	0
+bits	v2/JawX	1	-1.0	1
+bits	v2/JawX	2	0.0	00
+bits	v2/JawX	2	0.1	00
+bits	v2/JawX	2	0.25	10
+bits	v2/JawX	2	0.4999	10
+bits	v2/JawX	2	0.5	01
+bits	v2/JawX	2	0.7	01
+bits	v2/JawX	2	0.9	11
+bits	v2/JawX	2	0.999	11
+bits	v2/JawX	2	0.99999	11
+bits	v2/JawX	2	0.999995	11
+bits	v2/JawX	2	1.0	11
+bits	v2/JawX	2	-0.3	10
+bits	v2/JawX	2	-1.0	11
+bits	v2/JawX	3	0.0	000
+bits	v2/JawX	3	0.1	000
+bits	v2/JawX	3	0.25	010
+bits	v2/JawX	3	0.4999	110
+bits	v2/JawX	3	0.5	001
+bits	v2/JawX	3	0.7	101
+bits	v2/JawX	3	0.9	111
+bits	v2/JawX	3	0.999	111
+bits	v2/JawX	3	0.99999	111
+bits	v2/JawX	3	0.999995	111
+bits	v2/JawX	3	1.0	111
+bits	v2/JawX	3	-0.3	010
+bits	v2/JawX	3	-1.0	111
+bits	v2/JawX	4	0.0	0000
+bits	v2/JawX	4	0.1	1000
+bits	v2/JawX	4	0.25	0010
+bits	v2/JawX	4	0.4999	1110
+bits	v2/JawX	4	0.5	0001
+bits	v2/JawX	4	0.7	1101
+bits	v2/JawX	4	0.9	0111
+bits	v2/JawX	4	0.999	1111
+bits	v2/JawX	4	0.99999	1111
+bits	v2/JawX	4	0.999995	1111
+bits	v2/JawX	4	1.0	1111
+bits	v2/JawX	4	-0.3	0010
+bits	v2/JawX	4	-1.0	1111
+bits	v2/JawX	7	0.0	0000000
+bits	v2/JawX	7	0.1	0011000
+bits	v2/JawX	7	0.25	0000010
+bits	v2/JawX	7	0.4999	1111110
+bits	v2/JawX	7	0.5	0000001
+bits	v2/JawX	7	0.7	1001101
+bits	v2/JawX	7	0.9	1100111
+bits	v2/JawX	7	0.999	1111111
+bits	v2/JawX	7	0.99999	1111111
+bits	v2/JawX	7	0.999995	1111111
+bits	v2/JawX	7	1.0	1111111
+bits	v2/JawX	7	-0.3	0110010
+bits	v2/JawX	7	-1.0	1111111
+bits	v2/JawX	8	0.0	00000000
+bits	v2/JawX	8	0.1	10011000
+bits	v2/JawX	8	0.25	00000010
+bits	v2/JawX	8	0.4999	11111110
+bits	v2/JawX	8	0.5	00000001
+bits	v2/JawX	8	0.7	11001101
+bits	v2/JawX	8	0.9	01100111
+bits	v2/JawX	8	0.999	11111111
+bits	v2/JawX	8	0.99999	11111111
+bits	v2/JawX	8	0.999995	11111111
+bits	v2/JawX	8	1.0	11111111
+bits	v2/JawX	8	-0.3	00110010
+bits	v2/JawX	8	-1.0	11111111

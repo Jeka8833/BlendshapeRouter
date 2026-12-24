@@ -1,0 +1,81 @@
+# Project Babble. `V1` and `V2` are the two versions of its messages.
+# The format is described in the crate `blendshape-router-build`. Numbers are part of the public API: never change or reuse them.
+format = 1
+enum = "BabbleOutput"
+prefix = "Babble"
+about = "Outputs of Project Babble, version 1 and 2."
+
+[outputs]
+V1EyeLeftX = { number = 7000, name = "/LeftEyeX", formula = "GazeLeftX", range = [-1, 1] }
+V1EyeLeftY = { number = 7001, name = "/LeftEyeY", formula = "GazeLeftY", range = [-1, 1] }
+V1EyeLeftLid = { number = 7002, name = "/LeftEyeLid", formula = "1 - EyeClosedLeft" }
+V1EyeLeftWiden = { number = 7003, name = "/LeftEyeWiden", formula = "EyeWideLeft" }
+# The address of the squint says `Brow`, the address of the brow says `Lower`. The receiver reads it so.
+V1EyeLeftSquint = { number = 7004, name = "/LeftEyeBrow", formula = "EyeSquintLeft" }
+V1EyeLeftLower = { number = 7005, name = "/LeftEyeLower", formula = "(3 * BrowLowererLeft + BrowPinchLeft) / 4" }
+V1EyeRightX = { number = 7006, name = "/RightEyeX", formula = "GazeRightX", range = [-1, 1] }
+V1EyeRightY = { number = 7007, name = "/RightEyeY", formula = "GazeRightY", range = [-1, 1] }
+V1EyeRightLid = { number = 7008, name = "/RightEyeLid", formula = "1 - EyeClosedRight" }
+V1EyeRightWiden = { number = 7009, name = "/RightEyeWiden", formula = "EyeWideRight" }
+V1EyeRightSquint = { number = 7010, name = "/RightEyeBrow", formula = "EyeSquintRight" }
+V1EyeRightLower = { number = 7011, name = "/RightEyeLower", formula = "(3 * BrowLowererRight + BrowPinchRight) / 4" }
+V2CheekPuffLeft = { number = 7100, name = "/cheekPuffLeft", formula = "CheekPuffLeft" }
+V2CheekPuffRight = { number = 7101, name = "/cheekPuffRight", formula = "CheekPuffRight" }
+V2CheekSuckLeft = { number = 7102, name = "/cheekSuckLeft", formula = "CheekSuckLeft" }
+V2CheekSuckRight = { number = 7103, name = "/cheekSuckRight", formula = "CheekSuckRight" }
+V2JawOpen = { number = 7104, name = "/jawOpen", formula = "JawOpen" }
+V2JawForward = { number = 7105, name = "/jawForward", formula = "JawForward" }
+V2JawLeft = { number = 7106, name = "/jawLeft", formula = "JawLeft" }
+V2JawRight = { number = 7107, name = "/jawRight", formula = "JawRight" }
+V2NoseSneerLeft = { number = 7108, name = "/noseSneerLeft", formula = "NoseSneerLeft" }
+V2NoseSneerRight = { number = 7109, name = "/noseSneerRight", formula = "NoseSneerRight" }
+V2MouthFunnel = { number = 7110, name = "/mouthFunnel", formula = "(LipFunnelUpperLeft + LipFunnelUpperRight + LipFunnelLowerLeft + LipFunnelLowerRight) / 4" }
+V2MouthPucker = { number = 7111, name = "/mouthPucker", formula = "(LipPuckerUpperLeft + LipPuckerUpperRight + LipPuckerLowerLeft + LipPuckerLowerRight) / 4" }
+V2MouthLeft = { number = 7112, name = "/mouthLeft", formula = "(MouthUpperLeft + MouthLowerLeft) / 2" }
+V2MouthRight = { number = 7113, name = "/mouthRight", formula = "(MouthUpperRight + MouthLowerRight) / 2" }
+V2MouthRollUpper = { number = 7114, name = "/mouthRollUpper", formula = "(LipSuckUpperLeft + LipSuckUpperRight) / 2" }
+V2MouthRollLower = { number = 7115, name = "/mouthRollLower", formula = "(LipSuckLowerLeft + LipSuckLowerRight) / 2" }
+V2MouthShrugUpper = { number = 7116, name = "/mouthShrugUpper", formula = "MouthRaiserUpper" }
+V2MouthShrugLower = { number = 7117, name = "/mouthShrugLower", formula = "MouthRaiserLower" }
+V2MouthClose = { number = 7118, name = "/mouthClose", formula = "MouthClosed" }
+V2MouthSmileLeft = { number = 7119, name = "/mouthSmileLeft", formula = "MouthCornerPullLeft" }
+V2MouthSmileRight = { number = 7120, name = "/mouthSmileRight", formula = "MouthCornerPullRight" }
+V2MouthFrownLeft = { number = 7121, name = "/mouthFrownLeft", formula = "MouthFrownLeft" }
+V2MouthFrownRight = { number = 7122, name = "/mouthFrownRight", formula = "MouthFrownRight" }
+V2MouthDimpleLeft = { number = 7123, name = "/mouthDimpleLeft", formula = "MouthDimpleLeft" }
+V2MouthDimpleRight = { number = 7124, name = "/mouthDimpleRight", formula = "MouthDimpleRight" }
+V2MouthUpperUpLeft = { number = 7125, name = "/mouthUpperUpLeft", formula = "MouthUpperUpLeft" }
+V2MouthUpperUpRight = { number = 7126, name = "/mouthUpperUpRight", formula = "MouthUpperUpRight" }
+V2MouthLowerDownLeft = { number = 7127, name = "/mouthLowerDownLeft", formula = "MouthLowerDownLeft" }
+V2MouthLowerDownRight = { number = 7128, name = "/mouthLowerDownRight", formula = "MouthLowerDownRight" }
+V2MouthPressLeft = { number = 7129, name = "/mouthPressLeft", formula = "MouthPressLeft" }
+V2MouthPressRight = { number = 7130, name = "/mouthPressRight", formula = "MouthPressRight" }
+V2MouthStretchLeft = { number = 7131, name = "/mouthStretchLeft", formula = "MouthStretchLeft" }
+V2MouthStretchRight = { number = 7132, name = "/mouthStretchRight", formula = "MouthStretchRight" }
+V2TongueOut = { number = 7133, name = "/tongueOut", formula = "TongueOut" }
+V2TongueUp = { number = 7134, name = "/tongueUp", formula = "TongueUp" }
+V2TongueDown = { number = 7135, name = "/tongueDown", formula = "TongueDown" }
+V2TongueLeft = { number = 7136, name = "/tongueLeft", formula = "TongueLeft" }
+V2TongueRight = { number = 7137, name = "/tongueRight", formula = "TongueRight" }
+V2TongueRoll = { number = 7138, name = "/tongueRoll", formula = "TongueRoll" }
+V2TongueBendDown = { number = 7139, name = "/tongueBendDown", formula = "TongueBendDown" }
+V2TongueCurlUp = { number = 7140, name = "/tongueCurlUp", formula = "TongueCurlUp" }
+V2TongueSquish = { number = 7141, name = "/tongueSquish", formula = "TongueSquish" }
+V2TongueFlat = { number = 7142, name = "/tongueFlat", formula = "TongueFlat" }
+V2TongueTwistLeft = { number = 7143, name = "/tongueTwistLeft", formula = "TongueTwistLeft" }
+V2TongueTwistRight = { number = 7144, name = "/tongueTwistRight", formula = "TongueTwistRight" }
+V2EyeLeftX = { number = 7145, name = "/leftEyeX", formula = "GazeLeftX", range = [-1, 1] }
+V2EyeLeftY = { number = 7146, name = "/leftEyeY", formula = "GazeLeftY", range = [-1, 1] }
+V2EyeLeftLid = { number = 7147, name = "/leftEyeLid", formula = "1 - EyeClosedLeft" }
+V2EyeLeftWiden = { number = 7148, name = "/leftEyeWiden", formula = "EyeWideLeft" }
+V2EyeLeftSquint = { number = 7149, name = "/leftEyeSquint", formula = "EyeSquintLeft" }
+V2EyeLeftBrow = { number = 7150, name = "/leftEyeBrow", formula = "(3 * BrowLowererLeft + BrowPinchLeft) / 4" }
+V2EyeRightX = { number = 7151, name = "/rightEyeX", formula = "GazeRightX", range = [-1, 1] }
+V2EyeRightY = { number = 7152, name = "/rightEyeY", formula = "GazeRightY", range = [-1, 1] }
+V2EyeRightLid = { number = 7153, name = "/rightEyeLid", formula = "1 - EyeClosedRight" }
+V2EyeRightWiden = { number = 7154, name = "/rightEyeWiden", formula = "EyeWideRight" }
+V2EyeRightSquint = { number = 7155, name = "/rightEyeSquint", formula = "EyeSquintRight" }
+V2EyeRightBrow = { number = 7156, name = "/rightEyeBrow", formula = "(3 * BrowLowererRight + BrowPinchRight) / 4" }
+V2CombinedEyeWiden = { number = 7157, name = "/combinedEyeWiden", formula = "(EyeWideLeft + EyeWideRight) / 2" }
+V2CombinedEyeSquint = { number = 7158, name = "/combinedEyeSquint", formula = "(EyeSquintLeft + EyeSquintRight) / 2" }
+V2CombinedEyeBrow = { number = 7159, name = "/combinedEyeBrow", formula = "(3 * (BrowLowererLeft + BrowLowererRight) + BrowPinchLeft + BrowPinchRight) / 8" }
