@@ -223,11 +223,10 @@ jobs:
         with:
           toolchain: stable
       # Only crates of others, for one Cargo.lock and one version of Rust. Ours are always built again. Not in the other jobs: they are ready before
-      # this one, and GitHub keeps only 10 GB for a repository.
+      # this one, and GitHub keeps only 10 GB for a repository. No `cache-on-failure`: a cache is never replaced, so half of one would stay.
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
-          key: ${{ matrix.oldest }}
-          cache-on-failure: true
+          key: packages-${{ matrix.oldest }}
           workspaces: |
             . -> target
             . -> target/pack/full/target
