@@ -52,11 +52,11 @@ Packing needs a C compiler (Visual Studio, clang), JDK 21 (`JAVA_HOME`), JDK 8 (
 
 ## Packages and release
 
-Three variants for every language: full, `vrcft`, `general`. `tools/package.py` has names, descriptions and licences. `.github/workflows/ci.yml` tests every push and pull request, its job `Whole library` is green only if all others are. `.github/workflows/release.yml` is started by hand, builds and checks all packages, and
+Three variants for every language: full, `vrcft`, `general`. `tools/package.py` has names, descriptions and licences. `.github/workflows/ci.yml` tests everything on all systems, but only when it is started by hand: Actions, CI, Run workflow, or `gh workflow run ci.yml --ref <branch>`. Its job `Whole library` is green only if all others are. A pull request shows the result if its last commit was tested, so start it before a merge. `.github/workflows/release.yml` is started by hand, builds and checks all packages, and
 publishes only if that was chosen.
 
 1. The version: `[workspace.package]` and the four lines `blendshape-router-*` in `[workspace.dependencies]` of `Cargo.toml`, then `cargo check`.
-2. Push, wait for a green `ci.yml`.
+2. Push, start `ci.yml` and wait until it is green.
 3. Actions, Release, Run workflow: first `nothing`, then `everything`. Order: Maven and NuGet to GitHub Packages, PyPI, then the tag `v<version>` with a release that has all files. A version on PyPI can never be uploaded again.
 
 | What | Where |
@@ -74,7 +74,6 @@ Needed once:
 - GitHub, Settings, Environments: `publish` with a required reviewer and only the branch `main`. With the plans Free, Pro and Team a required reviewer exists only in a public repository.
 - After the first release: make the six packages of GitHub Packages public.
 
-**While the repository is private**, minutes of GitHub Actions cost money, on macOS ten times more than on Linux. So `ci.yml` runs only on Linux for a push or a pull request. "Run workflow" on `ci.yml` starts all systems by hand, and `release.yml` always uses
-all of them. `release.yml` refuses `everything` in a private repository: the links in the packages would lead nowhere. In a public repository every push runs on all systems, nothing has to be changed.
+**In a private repository** minutes of GitHub Actions cost money, on macOS ten times more than on Linux, and `ci.yml` and `release.yml` always use all systems. `release.yml` refuses `everything` there: the links in the packages would lead nowhere.
 
 Before 1.0: copy `examples` to `tests/compat/1.0`. `ci.yml` builds and runs these copies with every later version, they are never changed.
