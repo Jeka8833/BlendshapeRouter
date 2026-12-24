@@ -44,7 +44,8 @@ An eye rotation gives `EyeLook*`, and without a rotation `EyeLook*` give the rot
 | Y | turns to the own right |
 | Z | tilts the head to the own left shoulder |
 
-A quaternion does not have to be normalized. Four zeros mean "no data".
+A quaternion does not have to be normalized, but four zeros are not a rotation: `submit` gives `InvalidArgument` and nothing of the frame is applied. If a tracker sends zeros for "no data", call
+`clear([...])` and leave the rotation out: give it its own source, then the other parameters go on.
 
 ## From other systems
 

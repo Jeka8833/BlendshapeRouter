@@ -17,7 +17,7 @@ The library does **not** track a face, does not read a camera and does not save 
 | An own protocol or an own filter in Rust | `agents/extending.md` |
 | Change this repository, build packages, release | `agents/development.md` |
 
-The code in these files is compiled and run by `tools/check_agents.py`, so copy it as it is. Do not guess names: every enum value and method is in the package itself, in `tests/api/*.txt` of the repository, or in the generated
+The code in these files is compiled and run by `tools/check_agents.py` of the repository, so copy it as it is. Do not guess names: every enum value and method is in the package itself, in `tests/api/*.txt` of the repository, or in the generated
 sources.
 
 ## Packages
@@ -53,13 +53,14 @@ tracker -> submit(source, values) -> [filters] -> every connection: solver -> ou
 2. **Left and right are the person's own**, not the ones of a mirrored picture.
 3. **Units.** Shapes 0 to 1. Pupils in **centimetres** (4 mm is 0.4). Rotations are quaternions x, y, z, w. Directions: `agents/parameters.md`.
 4. **A number takes one place in the array, a rotation takes four.** A wrong length is an error and nothing of the frame is applied.
-5. **0 is not "no data".** If a device is lost, call `clear([...])` or `clear_all()`. Parameters that were never given count as 0.
+5. **0 is not "no data".** If a device is lost, call `clear([...])` or `clear_all()`. A rotation of four zeros is an error. Parameters that were never given count as 0.
 6. **Time is monotonic**, from `now_ns` of the library, never UTC or `DateTime.Now`. Give the moment when the camera took the picture. The time must not go back from call to call, for all sources of a router together.
 7. **Do not smooth or limit the frame rate yourself**, and do not repeat frames: the library filters (`set_chain`), sends only what is needed and repeats what UDP loses.
 8. **`submit` returns at once**, it never waits for the network. Call it from the tracking thread. Reuse the array.
 9. **Nothing is reported by itself.** Take events with `poll_events` about once per second, and the journal with `poll_log`. Errors of the network arrive there, not as exceptions of `submit`.
 10. **Discovery connects only to this computer** until the program sets a connection filter that allows more.
-11. **An avatar decides which outputs exist.** Do not send fixed VRChat parameters. After every change of the avatar its settings start again, so return them from the avatar callback, and save them in the program by `avatar_id`.
+11. **An avatar decides which outputs exist.** Do not send fixed VRChat parameters. Settings belong to one avatar: return them from the avatar
+    callback, and save them in the program by `avatar_id`. Without the callback a new avatar keeps the settings of the old one.
 12. **Callbacks run in a thread of the library** and must answer within 2 seconds. Do not touch the user interface in them directly.
 13. **Enums that the library returns can get new values**: every `switch` needs a default branch.
 14. **Compare error codes, not texts.**

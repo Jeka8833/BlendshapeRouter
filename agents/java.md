@@ -115,7 +115,7 @@ try {
     if (e.code != ErrorCode.INVALID_ARGUMENT) throw e;
     System.out.println(e.getMessage());
 }
-router.shutdown(); // waits at most 1 second; after it every call gives the error CLOSED
+router.shutdown(); // waits at most 1 second; after it calls give the error CLOSED, only pollEvents still works
 router.close();    // frees the memory, only when no other thread uses the object
 ```
 

@@ -157,7 +157,7 @@ except RouterErrorException as error:
     assert error.error.code == ErrorCode.INVALID_ARGUMENT
     print(error.error.message)
 
-router.shutdown()  # waits at most 1 second; after it every call gives the error CLOSED
+router.shutdown()  # waits at most 1 second; after it calls give the error CLOSED, only poll_events still works
 ```
 
 ## Only the calculation, without network

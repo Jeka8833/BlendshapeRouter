@@ -31,7 +31,11 @@ def source():
         for use in re.findall(r"\buses: (\S+)", file.read_text("utf-8")):
             if not use.startswith("./") and not re.search(r"@[0-9a-f]{40}$", use):
                 problems.append(f"{file.name}: {use} is not pinned to a commit")
-    url = tomllib.loads((ROOT / "Cargo.toml").read_text("utf-8"))["workspace"]["package"]["repository"]
+    package = tomllib.loads((ROOT / "Cargo.toml").read_text("utf-8"))["workspace"]["package"]
+    url, version = package["repository"], package["version"]
+    tags = re.findall(r'\btag = "(.+?)"', (ROOT / "agents/rust.md").read_text("utf-8"))
+    if not tags or set(tags) != {f"v{version}"}:
+        problems.append(f"agents/rust.md must take the crates from the tag v{version}, found: {', '.join(tags) or 'nothing'}")
     for file in ("AGENTS.md", "agents/rust.md", "agents/development.md", "crates/blendshape-router-ffi/Directory.Build.props"):
         if url not in (ROOT / file).read_text("utf-8"):
             problems.append(f"{file} has another address of the repository than Cargo.toml: {url}")

@@ -124,14 +124,18 @@ def documents():
 
 
 def paths():
-    """Every `path/of/a/file` in the text must exist in the repository."""
+    """Every `path/of/a/file` in the text must exist, written from the root of the repository. `*` and `<name>` stand for any name."""
+    # A file that the reader makes, and a folder that comes with version 1.0.
+    others = {"formulas/my_protocol.toml", "tests/compat/1.0"}
+    folder, file = r"(?:agents|crates|examples|tests|tools|\.github|\.cargo)/[\w./*<>-]+", r"[\w.*<>-]+/[\w./*<>-]*\.(?:rs|toml|py|sh|md|yml|txt)\b"
     wrong, count = [], 0
     for document in documents():
         text = re.sub(r"(?ms)^ *```.*?^ *```", "", (ROOT / document).read_text("utf-8"))
-        for path in re.findall(r"`((?:agents|crates|examples|tests|tools|\.github|\.cargo)/[\w./-]+)`", text):
-            count += 1
-            if not (ROOT / path).exists() and path != "tests/compat/1.0":
-                wrong.append(f"{document}: {path}")
+        for code in re.findall(r"`([^`]+)`", text):
+            for path in [] if "://" in code else re.findall(rf"(?<![\w./]){folder}|(?<![\w./]){file}", code):
+                count += 1
+                if path not in others and not any(ROOT.glob(re.sub(r"<\w+>", "*", path))):
+                    wrong.append(f"{document}: {path}")
     return f"paths: {count} checked" + "".join(f"\nFAILED {w}" for w in wrong)
 
 

@@ -1,6 +1,6 @@
 # An own filter or an own protocol (Rust)
 
-Both work from another crate, without a change of the library. C#, Java and Python can use only what is built into it. The complete program: `examples/rust/src/bin/own_protocol.rs`, `cargo run -p examples --bin own_protocol`.
+Both work from another crate, without a change of the library. C#, Java and Python can use only what is built into it. The complete program is in the repository: `examples/rust/src/bin/own_protocol.rs`, `cargo run -p examples --bin own_protocol`.
 
 ## A filter
 

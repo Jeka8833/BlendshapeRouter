@@ -133,7 +133,7 @@ catch (RouterErrorException e) when (e.Error.Code == ErrorCode.InvalidArgument)
 {
     Console.WriteLine(e.Message);
 }
-router.Shutdown(); // waits at most 1 second; after it every call gives the error Closed
+router.Shutdown(); // waits at most 1 second; after it calls give the error Closed, only PollEvents still works
 ```
 
 `Dispose` frees the memory: only when no other thread uses the object.
