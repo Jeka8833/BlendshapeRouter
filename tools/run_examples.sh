@@ -56,7 +56,7 @@ suffix() { [ "$1" = full ] || echo "$2$1"; }
 
 python_() {
   local v=$1 venv="$out/venv-$1" wheel=blendshape_router$(suffix $1 _)-$version
-  [ -d "$venv" ] || "$PYTHON" -m venv "$venv"
+  make_venv "$venv" || return 1
   local python="$venv/$bin/python" from=(crates/blendshape-router-ffi/dist/$v/python/wheelhouse/$wheel-*.whl)
   [ -z "$packages" ] || from=("--no-index" "--find-links=$(native_path "$packages")" "blendshape-router$(suffix $v -)==$version")
   "$python" -m pip install -q --disable-pip-version-check --force-reinstall --no-deps "${from[@]}" || return 1

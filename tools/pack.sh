@@ -9,8 +9,7 @@
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"; source "$root/tools/env.sh"; load_compiler
 cd "$root/crates/blendshape-router-ffi"; variant="${VARIANT:-full}"; dist="dist/$variant"; logs="$root/target/pack/$variant"; mkdir -p "$logs"
-venv="$root/target/venv-build"
-[ -d "$venv" ] || "$PYTHON" -m venv "$venv"
+venv="$root/target/venv-build"; make_venv "$venv"
 # 77 knows the licence fields of pyproject.toml.
 "$venv/$bin/python" -c "import setuptools, sys, wheel; sys.exit(int(setuptools.__version__.split('.')[0]) < 77)" 2>/dev/null ||
   "$venv/$bin/python" -m pip install -q --disable-pip-version-check -U "setuptools>=77" wheel
@@ -65,7 +64,9 @@ csharp() {
 }
 python_() {
   rm -rf $dist/python
-  "$BOLTFFI" ${overlay[@]+"${overlay[@]}"} pack python --release --deny-skipped --python "$python"
+  "$BOLTFFI" ${overlay[@]+"${overlay[@]}"} generate python --deny-skipped
+  "$python" extras/python/declare_parsers.py $dist/python/blendshape_router/_native.c
+  "$BOLTFFI" ${overlay[@]+"${overlay[@]}"} pack python --release --deny-skipped --regenerate false --python "$python"
   cp extras/python/_extras.py $dist/python/blendshape_router/
   printf '\nfrom ._extras import callback, check_version as _check_version\n\n__version__ = PACKAGE_VERSION\n_check_version(__version__, version())\n__all__.append("callback")\n' >> $dist/python/blendshape_router/__init__.py
   printf '\nfrom collections.abc import Callable\n\n\n__version__: str\n\ndef callback(function: Callable[..., object]) -> object: ...\n' >> $dist/python/blendshape_router/__init__.pyi
@@ -73,9 +74,12 @@ python_() {
   rm -rf $dist/python/wheelhouse $dist/python/build $dist/python/*.egg-info  # of the wheel that BoltFFI has made for itself
   [ "${WHEEL:-yes}" = no ] || "$python" -m pip wheel --no-deps --no-build-isolation -q -w $dist/python/wheelhouse $dist/python
 }
+show_log() { # BoltFFI gives everything that pip has written as one line, with " | " instead of the ends of lines
+  tail -40 "$1" | awk '/^error: command failed/ { gsub(/ [|] /, "\n") } 1' | cut -c1-1000
+}
 run() { # "if (f)" would switch off "set -e" inside f
   local start=$SECONDS code=0; set +e; (set -e; "$2") > "$logs/$1.log" 2>&1; code=$?; set -e
-  if [ $code = 0 ]; then echo "$variant $1 ok $((SECONDS - start))s"; else echo "$variant $1 FAILED"; tail -40 "$logs/$1.log" | cut -c1-300; fi
+  if [ $code = 0 ]; then echo "$variant $1 ok $((SECONDS - start))s"; else echo "$variant $1 FAILED"; show_log "$logs/$1.log"; fi
   return $code
 }
 jobs=(); failed=0

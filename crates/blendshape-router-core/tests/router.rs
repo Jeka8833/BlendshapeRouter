@@ -265,11 +265,18 @@ fn before_the_first_frame_and_after_the_last_one() {
     router.submit(source, &[0.0]).unwrap();
     wait_for("the first frame", || recorder.all().iter().any(|s| !s.idle && !s.repeated));
     router.submit(source, &[0.8]).unwrap();
-    millis(700);
-    let sent = recorder.take();
-    assert_eq!(sent.last().unwrap().value(JAW), Some(0.8));
-    let repeats = sent.iter().filter(|s| s.value(JAW) == Some(0.8) && s.repeated).count();
-    assert!((4..=8).contains(&repeats), "3 repeats, then every 250 ms: {repeats}");
+    // 3 repeats, then every 250 ms: some short pauses and then only long ones.
+    let pauses = || -> Vec<Duration> {
+        let all = recorder.all();
+        let repeats = all.iter().filter(|s| s.value(JAW) == Some(0.8) && s.repeated);
+        let times: Vec<_> = repeats.map(|s| s.at).collect();
+        times.windows(2).map(|w| w[1] - w[0]).collect()
+    };
+    let is_long = |pause: &Duration| *pause > Duration::from_millis(200);
+    wait_for("two refreshes", || pauses().iter().filter(|p| is_long(p)).count() >= 2);
+    let short = pauses().iter().filter(|p| !is_long(p)).count();
+    assert!(short <= 5, "{:?}", pauses());
+    assert_eq!(recorder.take().last().unwrap().value(JAW), Some(0.8));
 
     router.clear_all().unwrap();
     wait_for("no data", || recorder.last(JAW) == Some(0.0));
@@ -290,11 +297,13 @@ fn smoothing_goes_on_without_frames() {
     router.submit(source, &[0.0, 0.0, 0.0]).unwrap();
     millis(20);
     router.submit(source, &[1.0, 0.0, 0.0]).unwrap();
-    millis(30);
-    assert!(recorder.last(JAW).unwrap() < 0.3);
-    wait_for("the exact answer", || recorder.last(JAW).unwrap() > 0.999);
-    let values: Vec<_> = recorder.all().iter().filter_map(|s| s.value(JAW)).collect();
-    assert!(values.windows(2).all(|w| w[1] - w[0] < 0.35), "{values:?}");
+    wait_for("the exact answer", || recorder.last(JAW).is_some_and(|jaw| jaw > 0.999));
+    // The settings allow 0.1 at once and 2 per second. 0.1 more, because the time is taken after the calculation.
+    let mut steps: Vec<_> =
+        recorder.all().iter().filter_map(|s| Some((s.at, s.value(JAW)?))).collect();
+    steps.dedup_by_key(|step| step.1);
+    let fits = |w: &[(Instant, f32)]| w[1].1 - w[0].1 < 0.2 + 2.0 * (w[1].0 - w[0].0).as_secs_f32();
+    assert!(steps.len() > 3 && steps.windows(2).all(fits), "{steps:?}");
 }
 
 /// The same for an output with two sides that has to go from one end to the other. Then the steps end.
@@ -561,13 +570,21 @@ fn a_late_avatar_callback() {
     game.avatar("slow");
     let source = game.router.add_source(&[JawOpen]).unwrap();
     // Frames for other connections do not wait.
+    let mut frames = Vec::new();
     while start.elapsed() < Duration::from_millis(1700) {
+        frames.push(Instant::now());
         game.router.submit(source, &[0.5]).unwrap();
         millis(20);
     }
     assert!(game.recorder.all().is_empty() && game.state() == ConnectionState::Preparing);
-    let times: Vec<_> = other.all().iter().filter(|s| !s.repeated).map(|s| s.at).collect();
-    assert!(times.windows(2).all(|w| w[1] - w[0] < Duration::from_millis(80)));
+    // From a frame to its packet: the pauses of the loop above are not exact, on macOS much longer.
+    let sent = |frame: &Instant| {
+        let all = other.all();
+        all.iter().find(|s| !s.repeated && s.at >= *frame).map(|s| s.at - *frame)
+    };
+    wait_for("the last frame", || sent(frames.last().unwrap()).is_some());
+    let delays: Vec<_> = frames.iter().filter_map(sent).collect();
+    assert!(delays.iter().all(|d| *d < Duration::from_millis(500)), "{delays:?}");
     wait_for("the default settings", || game.recorder.last(SIDE) == Some(0.25));
     assert!(start.elapsed() > Duration::from_millis(1950));
     assert_eq!(

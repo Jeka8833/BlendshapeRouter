@@ -143,6 +143,14 @@ fn an_avatar_that_is_asked_for_is_not_yet_worn() {
     game.clear();
     wait_for("the old avatar", 3, || game.is("v2/JawOpen", 0.5));
 
+    // The next one is asked for, but the game still shows the refused one for a moment.
+    game.busy.store(true, SeqCst);
+    let values = vec![OscValue::Text("avtr_2".into())];
+    osc_write(&router, id, &[OscWrite { address: "/avatar/change".into(), values }]).unwrap();
+    sleep(Duration::from_millis(500));
+    assert_eq!((changes(), worn().as_deref()), (vec![], Some("avtr_1")));
+    game.busy.store(false, SeqCst);
+
     // Loading takes longer than all the usual checks after a change.
     ask("avtr_2");
     sleep(Duration::from_millis(3000));

@@ -1,4 +1,5 @@
 """Both callbacks from Python. Arguments: name, OSC and OSCQuery address of `fake_game`."""
+import subprocess
 import sys
 import threading
 import time
@@ -120,4 +121,29 @@ start = time.monotonic()
 router.shutdown()
 assert time.monotonic() - start < 0.5
 release.set()
+
+# A program that ends while a callback runs: the callback is finished first, and nothing breaks.
+PROGRAM = """
+import sys, threading, time
+from blendshape_router import ConnectionConfig, Router, VrchatOptions, callback
+started = threading.Event()
+def configure(request):
+    started.set()
+    time.sleep(0.3)
+    print("answered", flush=True)
+    return ConnectionConfig.defaults()
+router = Router()
+router.set_avatar_configurator(callback(configure))
+router.connect_vrchat(sys.argv[1], sys.argv[2], VrchatOptions(avatar_poll_ms=50))
+assert started.wait(5)
+if sys.argv[3] == "shutdown":
+    router.shutdown()
+"""
+programs = [
+    subprocess.Popen([sys.executable, "-W", "error", "-c", PROGRAM, osc, oscquery, end], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    for end in ["shutdown", "nothing"] * 5
+]
+for program in programs:
+    text = program.communicate(timeout=30)[0]
+    assert (program.returncode, text.strip()) == (0, "answered"), (program.returncode, text)
 print("python callbacks ok")
