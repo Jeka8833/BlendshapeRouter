@@ -12,9 +12,6 @@
     <PackageTags>vrchat face-tracking osc unified-expressions live-link</PackageTags>
     <RepositoryUrl>https://github.com/Jeka8833/BlendshapeRouter</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <RepositoryCommit>$(GITHUB_SHA)</RepositoryCommit>
-    <!-- .NET would ask git for the commit, and it stops at repositories with SHA-256. -->
-    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
     <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
     <About>All programs.</About>
     <About Condition="$(MSBuildProjectDirectory.Contains('vrcft'))">Only VRChat and ChilloutVR, with the calculation without network.</About>

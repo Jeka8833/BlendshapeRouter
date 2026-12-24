@@ -1,19 +1,13 @@
 # Rust
 
-Rust 1.100, edition 2024. The crates are not on crates.io. Get the source code of a release, next to the own project or as a submodule, and use paths:
-
-```bash
-git clone --branch v0.1.0 https://github.com/Jeka8833/BlendshapeRouter
-```
+Rust 1.100, edition 2024. The crates are not on crates.io, take them from the tag of a release:
 
 ```toml
 [dependencies]
-blendshape-router-core = { path = "../BlendshapeRouter/crates/blendshape-router-core" }
-blendshape-router-vrcft = { path = "../BlendshapeRouter/crates/blendshape-router-vrcft" }       # VRChat and ChilloutVR
-blendshape-router-general = { path = "../BlendshapeRouter/crates/blendshape-router-general" }   # all other programs
+blendshape-router-core = { git = "https://github.com/Jeka8833/BlendshapeRouter", tag = "v0.1.0" }
+blendshape-router-vrcft = { git = "https://github.com/Jeka8833/BlendshapeRouter", tag = "v0.1.0" }     # VRChat and ChilloutVR
+blendshape-router-general = { git = "https://github.com/Jeka8833/BlendshapeRouter", tag = "v0.1.0" }   # all other programs
 ```
-
-`blendshape-router-core = { git = "..." }` does not work: the repository uses SHA-256, and cargo 1.100 cannot read such repositories.
 
 `blendshape-router-vrcft` without its default feature `network` has only `VrchatCalculator` and no dependencies for the network. Protocol functions are free functions with the router in front: `discover_vrchat(&router, ...)`.
 

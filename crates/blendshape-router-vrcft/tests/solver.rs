@@ -321,6 +321,63 @@ fn exact_is_not_worse_than_the_formulas() {
     assert!(better > frames / 2, "{better} of {frames}");
 }
 
+/// A signed output cannot show both of its sides. The default mode must not be worse than the formulas there.
+#[test]
+fn a_smile_with_dimples_is_shown_well_in_every_mode() {
+    use VrchatOutput::*;
+    let outputs = ids(&[
+        V2EyeLidLeft,
+        V2EyeLidRight,
+        V2BrowExpressionLeft,
+        V2BrowExpressionRight,
+        V2JawOpen,
+        V2JawX,
+        V2SmileFrownLeft,
+        V2SmileFrownRight,
+        V2LipPucker,
+        V2LipFunnel,
+        V2MouthX,
+        V2MouthUpperUp,
+        V2MouthLowerDown,
+        V2MouthRaiserLower,
+        V2CheekPuffSuckLeft,
+        V2CheekPuffSuckRight,
+    ]);
+    let smile = [
+        (Parameter::MouthDimpleLeft, 0.8),
+        (Parameter::MouthDimpleRight, 0.8),
+        (Parameter::MouthCornerPullLeft, 0.5),
+        (Parameter::MouthCornerPullRight, 0.5),
+        (Parameter::CheekSquintLeft, 0.5),
+        (Parameter::CheekSquintRight, 0.5),
+    ];
+    // What the avatar shows for the sent numbers, without the smile itself.
+    let distance = |mode_| {
+        let mut avatar = Avatar::new(&outputs, &mode(mode_));
+        let mut rest = vec![0.0; 98];
+        smile.iter().for_each(|(p, w)| rest[p.number() as usize] = -f64::from(*w));
+        for (output, value) in avatar.show(&inputs(&smile)) {
+            let info = VrchatOutput::formulas().info(output).unwrap();
+            // Of an eyelid 0.75 parts close the eye and 0.25 parts open it wide.
+            let moved = value - f64::from(info.neutral);
+            let (shapes, part) = if moved > 0.0 {
+                (info.upper, moved / f64::from(info.maximum - info.neutral))
+            } else {
+                (info.lower, moved / f64::from(info.minimum - info.neutral))
+            };
+            shapes.iter().for_each(|s| rest[s.number() as usize] += part);
+        }
+        let shapes: Vec<_> = Parameter::ALL[..98].iter().copied().zip(rest).collect();
+        movement(&shapes)
+    };
+    let [exact, smooth, graph] = ALL_MODES.map(distance);
+    // In millimetres 1.06, 1.07 and 1.78.
+    assert!(
+        exact <= smooth && smooth < 1.02 * exact && smooth < 0.7 * graph,
+        "{exact} {smooth} {graph}"
+    );
+}
+
 /// The worker repeats the last input until the smoothing has arrived.
 #[test]
 fn smoothing_arrives_when_the_frames_stop() {

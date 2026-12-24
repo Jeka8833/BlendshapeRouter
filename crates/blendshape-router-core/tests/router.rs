@@ -297,6 +297,32 @@ fn smoothing_goes_on_without_frames() {
     assert!(values.windows(2).all(|w| w[1] - w[0] < 0.35), "{values:?}");
 }
 
+/// The same for an output with two sides that has to go from one end to the other. Then the steps end.
+#[test]
+fn a_signed_output_goes_to_the_other_side_without_frames() {
+    let router = Router::new();
+    let source = router.add_source(&[JawRight, JawLeft]).unwrap();
+    let recorder = Recorder::default();
+    let id = recorder.open(&router, Delivery::EveryFrame, SolverMode::Smooth);
+    router.configure(id, ConnectionConfig::new().with_smoothing(0.0, 5.0).unwrap()).unwrap();
+    router.submit(source, &[1.0, 0.0]).unwrap();
+    wait_for("the right side", || recorder.last(SIDE).is_some_and(|v| v > 0.999));
+    // The gain is 0, so 5 per second is the only speed: 0.4 s.
+    router.submit(source, &[0.0, 1.0]).unwrap();
+    millis(20);
+    assert!(recorder.last(SIDE).unwrap() > 0.5);
+    wait_for("the left side", || recorder.last(SIDE).unwrap() < -0.999);
+    let values: Vec<_> = recorder.all().iter().filter_map(|s| s.value(SIDE)).collect();
+    let middle = values.iter().filter(|v| v.abs() < 0.9).count();
+    assert!(middle > 5 && values.windows(2).all(|w| w[1] <= w[0] || w[0] < 0.0), "{values:?}");
+    // Steps every 10 ms would be 30 packets.
+    millis(50);
+    recorder.take();
+    millis(300);
+    let packets = recorder.take().len();
+    assert!(packets <= 10, "{packets}");
+}
+
 #[test]
 fn errors_of_sending_are_reported_once_and_repaired() {
     let router = Router::new();

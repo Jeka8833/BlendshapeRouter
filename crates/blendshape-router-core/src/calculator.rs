@@ -4,6 +4,15 @@ use crate::plan::{MeshPlan, Plan, Selected, Source};
 use crate::solver::Solver;
 use crate::{ConnectionConfig, OutputId, Result, SolverMode, Timestamp};
 
+/// How fast `Smooth` changes the side of a signed output: the shown half may be at most this many times
+/// the difference of both halves. So a half is shown in full while the other one has less than about half of
+/// its effect, and the value goes through 0 where both are equal. More is nearer to the best face there, but
+/// noise moves the output more.
+const SLOPE: f64 = 2.0;
+/// How much more a half counts when the face itself shows this side. Often a smile and a frown imitate something else
+/// equally well, for example stretched lips. Then a face that frowns must not lose its frown.
+const OWN_SIDE: f64 = 2.0;
+
 /// The calculation of one connection. It remembers the last frame, so every connection has its own.
 /// After `new` nothing is allocated.
 #[derive(Debug)]
@@ -115,6 +124,22 @@ impl Calculator {
     }
 }
 
+/// The number that a face itself asks for a signed output: every half is the mean of its shapes.
+fn signed_input(variables: &[Vec<usize>], pair: [usize; 2], target: &[f64]) -> f64 {
+    let [upper, lower] = pair.map(|variable| {
+        let shapes = &variables[variable];
+        shapes.iter().map(|s| target[*s]).sum::<f64>() / shapes.len() as f64
+    });
+    upper - lower
+}
+
+/// What each half of a signed output does in the answer `x`: how far it moves the vertices, not its number. A full
+/// frown moves them less than a third of a full smile. The avatar can show only one half, and it is the larger one.
+fn effects(x: &[f64], pair: [usize; 2], lengths: [f64; 2], asked: f64) -> [f64; 2] {
+    let effect = |k: usize, own: f64| x[pair[k]] * lengths[k] * (1.0 + OWN_SIDE * own.max(0.0));
+    [effect(0, asked), effect(1, -asked)]
+}
+
 /// The solver of the face or of the tongue.
 #[derive(Debug)]
 struct Mesh {
@@ -123,6 +148,12 @@ struct Mesh {
     /// Solves again when both halves of an output are above 0. An own solver, because its table also
     /// changes little from frame to frame.
     second: Option<Solver>,
+    /// How far the vertices move when a half is 1, for every pair.
+    lengths: Vec<[f64; 2]>,
+    /// The best face if an output could show both halves at once.
+    ideal: Vec<f64>,
+    /// The largest value of every variable in this frame, without the limit of the speed.
+    highest: Vec<f64>,
     /// Variable that moves the shape.
     owner: Vec<Option<usize>>,
     /// Every shape that has to be shown has an own variable: the answer is the input.
@@ -147,9 +178,14 @@ impl Mesh {
         let direct = single && owner.iter().zip(&plan.removed).all(|(o, r)| o.is_some() || *r);
         let (h, g) = plan.matrices();
         let second = (!plan.pairs.is_empty()).then(|| Solver::new(variables, h.clone(), g.clone()));
+        let length = |variable: usize| h[variable * variables + variable].sqrt();
+        let lengths = plan.pairs.iter().map(|pair| pair.map(length)).collect();
         Self {
             solver: Solver::new(variables, h, g),
             second,
+            lengths,
+            ideal: vec![0.0; variables],
+            highest: vec![1.0; variables],
             owner,
             direct,
             target: vec![0.0; shapes],
@@ -193,7 +229,7 @@ impl Mesh {
         self.solver.set_input(&self.target);
         let mut solved = self.solver.solve().is_ok();
         self.answer.copy_from_slice(self.solver.x());
-        // One number cannot show both halves: the smaller one goes away and the others take its part.
+        // One number cannot show both halves: the one with the smaller effect goes away and the others take its part.
         let Some(second) = &mut self.second else { return solved };
         let mut first_time = true;
         while solved {
@@ -206,8 +242,11 @@ impl Mesh {
                 second.unlimit();
                 second.copy_input(&self.solver);
             }
-            for [a, b] in self.plan.pairs.iter().filter(both) {
-                second.hold_low(if x[*a] < x[*b] { *a } else { *b });
+            let pairs = self.plan.pairs.iter().zip(&self.lengths);
+            for (pair, lengths) in pairs.filter(|(pair, _)| both(pair)) {
+                let asked = signed_input(&self.plan.variables, *pair, &self.target);
+                let [upper, lower] = effects(x, *pair, *lengths, asked);
+                second.hold_low(pair[usize::from(upper >= lower)]);
             }
             solved = second.solve().is_ok();
             x.copy_from_slice(second.x());
@@ -215,8 +254,17 @@ impl Mesh {
         solved
     }
 
+    /// The fastest change of the input since the last frame.
+    fn moved(&self) -> f64 {
+        let moved = self.target.iter().zip(&self.last_target).map(|(a, b)| (a - b).abs());
+        moved.fold(0.0, f64::max)
+    }
+
     /// The same, but an output cannot move much faster than the input.
     fn smooth(&mut self, gain: f64, drift: f64) -> bool {
+        if self.second.is_some() {
+            return self.smooth_signed(gain, drift);
+        }
         // With a smaller gain the answer is late even if every shape is sent.
         if self.direct && gain >= 1.0 {
             self.copy_target();
@@ -224,8 +272,7 @@ impl Mesh {
             return true;
         }
         if self.started {
-            let moved = self.target.iter().zip(&self.last_target).map(|(a, b)| (a - b).abs());
-            self.solver.limit(gain * moved.fold(0.0, f64::max) + drift);
+            self.solver.limit(gain * self.moved() + drift);
         } else {
             self.solver.unlimit();
         }
@@ -234,6 +281,76 @@ impl Mesh {
         let solved = self.solver.solve().is_ok();
         self.settled = solved && self.solver.is_settled();
         self.answer.copy_from_slice(self.solver.x());
+        solved
+    }
+
+    /// `smooth` for an avatar with signed outputs. One number cannot show both halves, so:
+    ///
+    /// 1. The best face with both halves and without a limit of the speed. It depends only on this frame.
+    /// 2. In every pair only the half with the larger effect stays, at most `SLOPE` times the difference.
+    ///    This changes continuously with the face, also where the other half becomes the larger one.
+    /// 3. The best face inside of these bounds and of the limits of the speed, now for the sent numbers.
+    ///
+    /// A face that stands still has one end, no matter what was before.
+    fn smooth_signed(&mut self, gain: f64, drift: f64) -> bool {
+        let reach = if self.started { gain * self.moved() + drift } else { f64::INFINITY };
+        self.settled = false;
+        if self.direct {
+            for (target, owner) in self.target.iter().zip(&self.owner) {
+                if let Some(variable) = owner {
+                    self.ideal[*variable] = *target;
+                }
+            }
+        } else {
+            self.solver.unlimit();
+            self.solver.set_input(&self.target);
+            if self.solver.solve().is_err() {
+                return false;
+            }
+            self.ideal.copy_from_slice(self.solver.x());
+        }
+        let Some(second) = &mut self.second else { return false };
+        // Around the last answer. The pairs follow.
+        second.limit(reach);
+        self.highest.fill(1.0);
+        let mut forced = false;
+        for (pair, lengths) in self.plan.pairs.iter().zip(&self.lengths) {
+            let input = |target: &[f64]| signed_input(&self.plan.variables, *pair, target);
+            let asked = input(&self.target);
+            let [upper, lower] = effects(&self.ideal, *pair, *lengths, asked);
+            let side = usize::from(upper < lower);
+            let [shown, hidden] = [pair[side], pair[1 - side]];
+            let highest = (SLOPE * (upper - lower).abs() / lengths[side]).min(1.0);
+            // It may always be as fast as its own input: from one side to the other that one goes twice as far
+            // as each of its shapes.
+            let own = (asked - input(&self.last_target)).abs();
+            let reach = reach.max(gain.min(1.0) * own + drift);
+            // The last number, above 0 on the shown side.
+            let last = self.answer[shown] - self.answer[hidden];
+            let (low, high) = ((last - reach).max(0.0), (last + reach).min(highest));
+            // Still on the other side, or still above the highest value.
+            forced |= high < low;
+            second.set_bounds(shown, low, high.max(low));
+            let rest = (-last - reach).max(0.0);
+            second.set_bounds(hidden, rest, rest);
+            (self.highest[shown], self.highest[hidden]) = (highest, 0.0);
+        }
+        self.started = true;
+        // Nothing to change: every output has one half and is fast enough. A resting face, for example.
+        if second.accept(&self.ideal) {
+            self.answer.copy_from_slice(&self.ideal);
+            self.settled = true;
+            return true;
+        }
+        if self.direct {
+            second.set_input(&self.target);
+        } else {
+            second.copy_input(&self.solver);
+        }
+        let solved = second.solve().is_ok();
+        self.answer.copy_from_slice(second.x());
+        let stopped = |(variable, highest)| second.is_stopped(variable, highest);
+        self.settled = solved && !forced && !self.highest.iter().copied().enumerate().any(stopped);
         solved
     }
 }

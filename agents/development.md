@@ -39,6 +39,7 @@ Packing needs a C compiler (Visual Studio, clang), JDK 21 (`JAVA_HOME`), JDK 8 (
 - `blendshape-router-core` knows nothing about the protocol crates, and `vrcft` and `general` do not depend on each other. Every combination of features must compile.
 - No call may wait for the network, the solver or a callback, only `shutdown`, at most 1 s. A frame allocates no memory (`crates/blendshape-router-vrcft/tests/no_allocation.rs`).
 - The solver has a normal and an AVX2 version of the same code, chosen at run time. Never compile for one processor (`target-cpu=native`), test both.
+- A signed output (`v2/SmileFrownLeft`) is two variables of the solver, but one number can show only one of them. The rule for this is in `core/src/calculator.rs`, `effects` and `smooth_signed`. Do not send the difference: a smile and a frown are not opposite movements, the smile would get weak.
 - Do not set `RUSTFLAGS` when packages are built: it replaces `.cargo/config.toml`, and then the library needs the Visual C++ runtime.
 - A test with a game that is not real proves nothing about the real program. Say so.
 - After a change of what users see: `agents/*.md`, in the same commit.

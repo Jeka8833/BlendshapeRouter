@@ -318,8 +318,366 @@ fn all_shapes_pass_without_the_solver() {
     });
 }
 
-/// Two ways to treat a signed output when both halves are above 0: "again" lowers the
-/// smaller half and solves again, "difference" sends the difference.
+/// An avatar whose outputs are written as `upper/lower` or as one side, several shapes with `+`. A trailing
+/// `*` makes an output for each side of the face.
+fn signed_mesh(outputs: &str) -> Mesh {
+    let row = |name: &str| {
+        let shape = FACE.shapes.iter().position(|s| format!("{s:?}") == name);
+        shape.unwrap_or_else(|| panic!("{name}"))
+    };
+    let (mut variables, mut pairs) = (Vec::new(), Vec::new());
+    for output in outputs.split_whitespace() {
+        let sides: &[&str] = if output.contains('*') { &["Left", "Right"] } else { &[""] };
+        for side in sides {
+            let output = output.replace('*', side);
+            let halves = output.split('/').map(|half| half.split('+').map(row).collect());
+            let first = variables.len();
+            variables.extend(halves);
+            if variables.len() == first + 2 {
+                pairs.push([first, first + 1]);
+            }
+        }
+    }
+    let removed = vec![false; FACE.shapes.len()];
+    let mut mesh = Mesh::new(MeshPlan { matrix: &FACE, variables, removed, pairs });
+    if WITHOUT_AVX2.get() {
+        mesh.solver.forget_avx2();
+        mesh.second.iter_mut().for_each(Solver::forget_avx2);
+    }
+    mesh
+}
+const LIDS: &str = "EyeWide*/EyeClosed*";
+/// 7 signed outputs and 3 others, 11 signed ones with 5 others, 18 signed ones.
+const SMALL: &str = "EyeWide*/EyeClosed* BrowInnerUp*+BrowOuterUp*/BrowLowerer*+BrowPinch* MouthCornerPull*/MouthFrown* \
+    MouthUpperRight+MouthLowerRight/MouthUpperLeft+MouthLowerLeft JawOpen \
+    LipPuckerUpperLeft+LipPuckerUpperRight+LipPuckerLowerLeft+LipPuckerLowerRight \
+    LipFunnelUpperLeft+LipFunnelUpperRight+LipFunnelLowerLeft+LipFunnelLowerRight";
+const FEW: &str = "EyeWide*/EyeClosed* BrowInnerUp*+BrowOuterUp*/BrowLowerer*+BrowPinch* MouthCornerPull*/MouthFrown* \
+    MouthUpperRight+MouthLowerRight/MouthUpperLeft+MouthLowerLeft JawRight/JawLeft CheekPuff*/CheekSuck* JawOpen \
+    LipPuckerUpperLeft+LipPuckerUpperRight+LipPuckerLowerLeft+LipPuckerLowerRight \
+    LipFunnelUpperLeft+LipFunnelUpperRight+LipFunnelLowerLeft+LipFunnelLowerRight MouthUpperUpLeft+MouthUpperUpRight \
+    MouthLowerDownLeft+MouthLowerDownRight MouthRaiserLower";
+const SIGNED: &str = "EyeWide*/EyeClosed* BrowInnerUp*+BrowOuterUp*/BrowLowerer*+BrowPinch* MouthCornerPull*/MouthFrown* \
+    MouthUpperRight/MouthUpperLeft MouthLowerRight/MouthLowerLeft JawRight/JawLeft JawForward/JawBackward CheekPuff*/CheekSuck* \
+    MouthTightener*/MouthStretch* LipSuckUpper*/LipFunnelUpper* LipSuckLower*/LipFunnelLower*";
+
+/// A face from names of shapes, a trailing `*` means both sides.
+fn face(shapes: &[(&str, f64)]) -> Vec<f64> {
+    let value = |shape: &Parameter| {
+        let name = format!("{shape:?}");
+        let fits = |pattern: &str| match pattern.strip_suffix('*') {
+            Some(stem) => ["Left", "Right"].iter().any(|side| name == format!("{stem}{side}")),
+            None => name == pattern,
+        };
+        shapes.iter().find(|s| fits(s.0)).map_or(0.0, |s| s.1)
+    };
+    FACE.shapes.iter().map(value).collect()
+}
+fn signed_motion(frames: usize, seed: u64) -> Vec<Vec<f64>> {
+    let rows = |frame: &motion::Frame| FACE.shapes.iter().map(|s| frame[*s as usize]).collect();
+    motion(frames, seed).iter().map(rows).collect()
+}
+
+impl Mesh {
+    /// The numbers that are sent for the pairs.
+    fn sent(&self) -> Vec<f64> {
+        self.plan.pairs.iter().map(|[a, b]| self.answer[*a] - self.answer[*b]).collect()
+    }
+    /// Distance between a face and what the avatar shows when it gets one number for a pair, um.
+    fn distance(&self, w: &[f64]) -> f64 {
+        let mut rest: Vec<f64> = w.iter().map(|w| -w).collect();
+        let mut shown = self.answer.clone();
+        for ([a, b], value) in self.plan.pairs.iter().zip(self.sent()) {
+            (shown[*a], shown[*b]) = (value.max(0.0), (-value).max(0.0));
+        }
+        for (shapes, x) in self.plan.variables.iter().zip(shown) {
+            shapes.iter().for_each(|s| rest[*s] += x);
+        }
+        (FACE.square(&rest).max(0.0) / 11657.0).sqrt() * 1e4
+    }
+    /// The worker repeats the last frame every 10 ms until the answer has settled.
+    fn rest(&mut self, w: &[f64], gain: f64) -> usize {
+        for step in 1..200 {
+            self.smooth_for(w, gain, 2.0 * 0.01);
+            if self.settled {
+                return step;
+            }
+        }
+        panic!("no end after 2 s");
+    }
+}
+
+/// The smallest distance with one half for every pair: all combinations are tried.
+fn best_distance(outputs: &str, w: &[f64]) -> f64 {
+    let MeshPlan { variables, pairs, .. } = signed_mesh(outputs).plan;
+    let combinations = (0..1_usize << pairs.len()).map(|sides| {
+        let hidden: Vec<usize> =
+            pairs.iter().enumerate().map(|(k, pair)| pair[sides >> k & 1]).collect();
+        let shown = (0..variables.len()).filter(|v| !hidden.contains(v));
+        let mut mesh = mesh(&FACE, shown.map(|v| variables[v].clone()).collect());
+        mesh.exact_for(w);
+        mesh.distance(w)
+    });
+    combinations.fold(f64::INFINITY, f64::min)
+}
+
+/// `MouthCornerPull` and `MouthFrown` together imitate dimples best, but one number cannot show both.
+/// Sending the difference gave a weak smile, 1.96 mm away from the face, although 1.06 mm is possible.
+#[test]
+fn a_smile_with_dimples_stays_a_smile() {
+    on_every_processor(|| {
+        let smile =
+            face(&[("MouthDimple*", 0.8), ("MouthCornerPull*", 0.5), ("CheekSquint*", 0.5)]);
+        let mut mesh = signed_mesh(FEW);
+        mesh.rest(&smile, 1.5);
+        let pull = mesh.plan.pairs[4][0];
+        let distance = mesh.distance(&smile);
+        assert!(mesh.answer[pull] > 0.8 && distance < 1080.0, "{} {distance}", mesh.answer[pull]);
+    });
+}
+
+/// A smile and a frown imitate stretched lips equally well. Then the side that the face itself shows decides.
+#[test]
+fn stretched_lips_keep_the_side_of_the_face() {
+    let lips = |stretch: f64, shape: &'static str, value: f64| {
+        vec![("MouthStretch*", stretch), (shape, value), ("JawOpen", 0.3)]
+    };
+    let faces = [
+        (lips(0.6, "MouthCornerPull*", 0.1), 1.0),
+        (lips(0.6, "MouthCornerPull*", 0.5), 1.0),
+        (lips(0.6, "MouthFrown*", 0.3), -1.0),
+        (lips(0.9, "MouthFrown*", 0.3), -1.0),
+        (lips(0.9, "MouthFrown*", 0.6), -1.0),
+        // Sending the difference gave -0.68, a rule without the side of the face 0.
+        (
+            vec![
+                ("MouthFrownLeft", 0.73),
+                ("MouthFrownRight", 0.9),
+                ("MouthStretchLeft", 0.35),
+                ("MouthStretchRight", 0.31),
+                ("MouthCornerPullLeft", 0.16),
+                ("MouthCornerPullRight", 0.19),
+                ("MouthRaiserLower", 0.67),
+                ("MouthRaiserUpper", 0.35),
+                ("JawOpen", 0.24),
+                ("BrowOuterUpLeft", 0.44),
+                ("BrowLowererRight", 0.26),
+            ],
+            -1.0,
+        ),
+    ];
+    on_every_processor(|| {
+        for (shapes, side) in &faces {
+            let w = face(shapes);
+            let (mut smooth, mut exact) = (signed_mesh(FEW), signed_mesh(FEW));
+            smooth.rest(&w, 1.5);
+            exact.exact_for(&w);
+            let sent = [smooth.sent()[4], smooth.sent()[5], exact.sent()[4], exact.sent()[5]];
+            assert!(sent.iter().all(|x| x * side > 0.2), "{shapes:?}: {sent:?}");
+        }
+    });
+}
+
+#[test]
+fn signed_outputs_are_near_the_best_sides() {
+    on_every_processor(|| {
+        let (mut losses, mut frames) = ([0.0; 2], 0.0);
+        for w in signed_motion(1800, 21).iter().step_by(30) {
+            let best = best_distance(SMALL, w);
+            for (loss, smooth) in losses.iter_mut().zip([true, false]) {
+                let mut mesh = signed_mesh(SMALL);
+                if smooth {
+                    mesh.rest(w, 1.5);
+                } else {
+                    mesh.exact_for(w);
+                }
+                let distance = mesh.distance(w);
+                assert!(distance > best - 1e-6 && distance < best + 700.0, "{distance} {best}");
+                *loss += distance - best;
+            }
+            frames += 1.0;
+        }
+        // LOSSES
+        let [smooth, exact] = losses.map(|loss| loss / frames);
+        assert!(smooth < 20.0 && exact < 3.0, "{smooth} {exact}");
+    });
+}
+
+/// The limit of the speed holds for the numbers that are sent, and there is never a part that is not shown.
+#[test]
+fn signed_outputs_stay_in_reach_and_have_one_half() {
+    on_every_processor(|| {
+        let settings = [(1.5, 2.0), (1.0, 2.0), (0.5, 0.5), (0.0, 0.1), (3.0, 10.0)];
+        let mut times = [0.016, 0.0, 0.033, 0.005, 1.0, 0.011, 0.008].iter().cycle();
+        for outputs in [LIDS, SMALL, FEW, SIGNED] {
+            let mut mesh = signed_mesh(outputs);
+            let mut last: Option<(Vec<f64>, Vec<f64>, Vec<f64>)> = None;
+            for (frame, w) in signed_motion(1200, 22).iter().enumerate() {
+                let (gain, drift) = settings[frame / 40 % settings.len()];
+                let drift = drift * times.next().unwrap();
+                let answer = mesh.smooth_for(w, gain, drift);
+                assert!(
+                    mesh.plan.pairs.iter().all(|[a, b]| answer[*a] == 0.0 || answer[*b] == 0.0)
+                );
+                assert!(answer.iter().all(|x| (0.0..=1.0).contains(x)));
+                // The signed input: every half is the mean of its shapes.
+                let mean = |v: usize| {
+                    let shapes = &mesh.plan.variables[v];
+                    shapes.iter().map(|s| w[*s]).sum::<f64>() / shapes.len() as f64
+                };
+                let input: Vec<_> =
+                    mesh.plan.pairs.iter().map(|[a, b]| mean(*a) - mean(*b)).collect();
+                let sent = mesh.sent();
+                if let Some((last_w, last_input, last_sent)) = last {
+                    let reach = gain * difference(w, &last_w) + drift;
+                    for k in 0..sent.len() {
+                        let own = gain.min(1.0) * (input[k] - last_input[k]).abs() + drift;
+                        let step = (sent[k] - last_sent[k]).abs();
+                        assert!(step <= reach.max(own) + 1e-12, "{outputs}, frame {frame}: {step}");
+                    }
+                }
+                last = Some((w.clone(), input, sent));
+            }
+        }
+    });
+}
+
+/// The same face after other faces: the end is the same as for a new avatar, and it comes soon.
+#[test]
+fn a_still_face_has_one_end() {
+    on_every_processor(|| {
+        for outputs in [LIDS, SMALL, FEW, SIGNED] {
+            let faces: Vec<_> = signed_motion(1200, 23).into_iter().step_by(100).collect();
+            let mut mesh = signed_mesh(outputs);
+            for (k, w) in faces.iter().enumerate() {
+                let mut new = signed_mesh(outputs);
+                new.smooth_for(w, 1.5, 0.0);
+                assert!(new.settled);
+                for (before, gain) in faces[..k].iter().flat_map(|f| [(f, 1.5), (f, 0.0)]) {
+                    mesh.rest(before, 1.5);
+                    // With a gain of 0 the whole way is made at 2 per second, from 1 to -1 at most.
+                    assert!(mesh.rest(w, gain) <= 102);
+                    assert!(difference(&mesh.answer, &new.answer) < 1e-9);
+                }
+            }
+        }
+    });
+}
+
+/// Where the better side changes, the value goes through 0 in small steps. `Exact` jumps there.
+#[test]
+fn the_side_changes_continuously() {
+    on_every_processor(|| {
+        let faces: Vec<_> = signed_motion(2400, 25).into_iter().step_by(80).collect();
+        let largest_step = |smooth: bool, steps: usize| {
+            let mut largest = 0.0_f64;
+            for ends in faces.as_chunks::<2>().0 {
+                let mut mesh = signed_mesh(SMALL);
+                let mut last: Option<Vec<f64>> = None;
+                for step in 0..=steps {
+                    let part = step as f64 / steps as f64;
+                    let w = ends[0].iter().zip(&ends[1]).map(|(a, b)| a + (b - a) * part);
+                    let w: Vec<_> = w.collect();
+                    // So much time passes that there is no limit of the speed.
+                    if smooth {
+                        mesh.smooth_for(&w, 1.5, 100.0)
+                    } else {
+                        mesh.exact_for(&w)
+                    };
+                    let sent = mesh.sent();
+                    largest = largest.max(last.map_or(0.0, |last| difference(&sent, &last)));
+                    last = Some(sent);
+                }
+            }
+            largest
+        };
+        assert!(largest_step(false, 3000) > 0.2);
+        // Ten times smaller steps of the face give about ten times smaller steps of the output. A jump would stay.
+        let (coarse, fine) = (largest_step(true, 300), largest_step(true, 3000));
+        assert!(coarse < 0.03 && fine < 0.2 * coarse, "{coarse} {fine}");
+    });
+}
+
+/// `v2/EyeLidLeft` has to go twice as far as each of its shapes, and must not be late.
+#[test]
+fn wide_eyes_close_in_time() {
+    on_every_processor(|| {
+        for outputs in [LIDS, SMALL, FEW, SIGNED] {
+            let mut mesh = signed_mesh(outputs);
+            for closed in [0.0, 0.0, 0.3, 0.7, 1.0, 1.0, 0.5, 0.0, 1.0] {
+                let w = face(&[("EyeWide*", 1.0 - closed), ("EyeClosed*", closed)]);
+                mesh.smooth_for(&w, 1.5, 2.0 * FRAME);
+                if closed == 1.0 {
+                    let lid = mesh.sent()[0];
+                    assert!((lid + 1.0).abs() < 1e-9, "{outputs}: {lid}");
+                }
+            }
+        }
+    });
+}
+
+/// In the real matrices the cosine between two halves is from -0.98 to 0. Here it is almost -1 and almost 1. The
+/// solver itself needs columns that differ by more than 0.001.
+#[test]
+fn halves_can_be_almost_opposite_or_almost_equal() {
+    on_every_processor(|| {
+        for sign in [-1.0, 1.0] {
+            for small in [1e-1, 1e-2, 3e-3] {
+                let r = [[1.0, sign, 0.3], [0.0, small, 0.2], [0.0, 0.0, 1.0]];
+                let product = |i: usize, j: usize| r.iter().map(|row| row[i] * row[j]).sum::<f64>();
+                let matrix = Box::leak(Box::new(ShapeMatrix {
+                    shapes: Parameter::ALL[..3].to_vec(),
+                    products: (0..9).map(|k| product(k / 3, k % 3)).collect(),
+                }));
+                let mut mesh = mesh(matrix, single(vec![0, 1]));
+                mesh = Mesh::new(MeshPlan { pairs: vec![[0, 1]], ..mesh.plan });
+                for k in 0..2000 {
+                    let w = [3.0, 7.0, 11.0].map(|f| (f64::from(k) / f).sin().max(0.0));
+                    let last = mesh.sent()[0];
+                    let x = mesh.smooth_for(&w, 0.5, 0.01);
+                    assert!(x[0] == 0.0 || x[1] == 0.0);
+                    assert!(k == 0 || (mesh.sent()[0] - last).abs() < 0.6, "{sign} {small} {k}");
+                }
+                let steps = mesh.rest(&[0.7, 0.1, 0.9], 1.5);
+                assert!(steps <= 101);
+            }
+        }
+    });
+}
+
+/// Every shape is sent, some of them through signed outputs.
+#[test]
+fn signed_outputs_with_all_shapes_pass_the_input() {
+    const PAIRS: &str = "EyeWide*/EyeClosed* MouthCornerPull*/MouthFrown* JawRight/JawLeft CheekPuff*/CheekSuck* \
+        MouthTightener*/MouthStretch*";
+    on_every_processor(|| {
+        let taken = signed_mesh(PAIRS).plan.variables.concat();
+        let names = FACE.shapes.iter().enumerate().filter(|(row, _)| !taken.contains(row));
+        let others: String = names.map(|(_, shape)| format!(" {shape:?}")).collect();
+        let mut mesh = signed_mesh(&format!("{PAIRS}{others}"));
+        assert!(mesh.direct);
+        let (mut equal, mut both) = (0, 0);
+        for w in signed_motion(600, 28) {
+            let answer = mesh.smooth_for(&w, 1.5, 2.0 * FRAME);
+            let input: Vec<_> = mesh.plan.variables.iter().map(|v| w[v[0]]).collect();
+            if mesh.plan.pairs.iter().any(|[a, b]| input[*a] > 0.0 && input[*b] > 0.0) {
+                both += 1;
+            } else if mesh.settled {
+                assert_eq!(answer, input);
+                equal += 1;
+            }
+        }
+        assert!(both > 50 && equal > 50, "{both} {equal}");
+        // A gain below 1 asks for a delay.
+        mesh.smooth_for(&vec![0.0; 85], 0.5, 1.0);
+        mesh.smooth_for(&vec![0.0; 85], 0.5, 1.0);
+        let late = mesh.smooth_for(&face(&[("JawOpen", 1.0), ("JawRight", 1.0)]), 0.5, 0.01);
+        assert!(late.iter().all(|x| *x <= 0.51 + 1e-12) && late.iter().any(|x| *x > 0.5));
+    });
+}
+
+/// The first two ways to treat a signed output when both halves are above 0: "again" lowers the smaller
+/// number and solves again, "difference" sends the difference. Both were replaced by the rule in `calculator.rs`.
 #[test]
 #[ignore = "a measurement, run with --release"]
 fn signed_outputs() {

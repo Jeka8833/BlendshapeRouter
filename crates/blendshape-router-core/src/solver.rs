@@ -189,16 +189,34 @@ impl Solver {
         self.high[variable] = self.low[variable];
     }
 
+    /// Sets the bounds of one variable for the next answers.
+    pub(crate) fn set_bounds(&mut self, variable: usize, low: f64, high: f64) {
+        (self.low[variable], self.high[variable]) = (low, high);
+    }
+
+    /// Takes `x` as the last answer if it is inside of the bounds.
+    pub(crate) fn accept(&mut self, x: &[f64]) -> bool {
+        let bounds = self.low.iter().zip(&self.high);
+        let fits = x.iter().zip(bounds).all(|(x, (low, high))| low <= x && x <= high);
+        if fits {
+            self.x.copy_from_slice(x);
+        }
+        fits
+    }
+
     /// Whether the last answer would be the same without `limit`: no variable is stopped by a bound
     /// that is inside of `[0, 1]`.
     pub(crate) fn is_settled(&self) -> bool {
-        self.state.iter().zip(self.low.iter().zip(&self.high)).all(|(state, (low, high))| {
-            match state {
-                State::Low => *low <= 0.0,
-                State::High => *high >= 1.0,
-                State::Free => true,
-            }
-        })
+        (0..self.count).all(|i| !self.is_stopped(i, 1.0))
+    }
+
+    /// Whether the variable stands on a bound that is inside of `[0, highest]`.
+    pub(crate) fn is_stopped(&self, variable: usize, highest: f64) -> bool {
+        match self.state[variable] {
+            State::Low => self.low[variable] > 0.0,
+            State::High => self.high[variable] < highest,
+            State::Free => false,
+        }
     }
 
     /// Takes the input `w` for the next answers.
