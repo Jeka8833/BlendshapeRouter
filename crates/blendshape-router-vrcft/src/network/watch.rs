@@ -204,7 +204,7 @@ impl Network {
         if !other && parameters == worn.parameters {
             return false;
         }
-        lock(&game.wanted).take_if(|w| w.0 == new);
+        game.got(&new);
         self.use_avatar(id, game, &new, &parameters);
         *worn = Worn { id: Some(new), name, parameters };
         true

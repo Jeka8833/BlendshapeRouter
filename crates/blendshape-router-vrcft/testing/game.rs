@@ -32,6 +32,8 @@ pub struct FakeGame {
     /// An avatar that is written is put on at once. Otherwise only its ID is shown, as VRChat does while
     /// the avatar is loading and also after a refusal.
     pub accepts: Arc<AtomicBool>,
+    /// Does not notice messages, like a game that is busy.
+    pub busy: Arc<AtomicBool>,
     /// Does not understand `%XX` in a question, like ChilloutVR.
     pub raw_paths: Arc<AtomicBool>,
     /// The program has ended.
@@ -63,6 +65,7 @@ impl FakeGame {
             nodes: Arc::default(),
             silent: Arc::default(),
             accepts: Arc::default(),
+            busy: Arc::default(),
             raw_paths: Arc::default(),
             stopped: Arc::default(),
             received: Arc::default(),
@@ -97,12 +100,12 @@ impl FakeGame {
             }
         });
         let (received, stopped) = (game.received.clone(), game.stopped.clone());
-        let (nodes, accepts) = (game.nodes.clone(), game.accepts.clone());
+        let (nodes, accepts, busy) = (game.nodes.clone(), game.accepts.clone(), game.busy.clone());
         std::thread::spawn(move || {
             let mut buffer = [0; 65536];
             loop {
                 let Ok(size) = osc.recv(&mut buffer) else { continue };
-                if !stopped.load(SeqCst) {
+                if !stopped.load(SeqCst) && !busy.load(SeqCst) {
                     let (_, packet) = rosc::decoder::decode_udp(&buffer[..size]).unwrap();
                     Self::write(&packet, &mut lock(&nodes), accepts.load(SeqCst));
                     Self::take(packet, &received);

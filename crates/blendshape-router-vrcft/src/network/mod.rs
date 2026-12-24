@@ -22,6 +22,8 @@ use watch::Network;
 
 /// The write queue of a connection holds so many messages.
 const MAXIMUM_WRITES: usize = 1024;
+/// The game shows the ID of a refused avatar until the message with the next one arrives.
+const REPLACED_TIME: Duration = Duration::from_secs(5);
 
 /// Settings of VRChat connections.
 #[derive(Clone, Debug, PartialEq)]
@@ -122,8 +124,9 @@ struct Game {
     /// Everything that the game has shown.
     nodes: Mutex<Vec<OscNode>>,
     writes: Mutex<VecDeque<Vec<u8>>>,
-    /// The avatar that the application has asked for, and when.
-    wanted: Mutex<Option<(String, Instant)>>,
+    /// The avatars that the application has asked for, and when. The last one counts, and for `REPLACED_TIME`
+    /// also the ones before it.
+    wanted: Mutex<Vec<(String, Instant)>>,
 }
 
 impl Game {
@@ -133,9 +136,29 @@ impl Game {
     fn set_addresses(&self, addresses: Addresses) {
         *lock(&self.addresses) = Arc::new(addresses);
     }
+    /// Before the message is sent: the game shows the ID at once.
+    fn want(&self, id: &str) {
+        let mut wanted = lock(&self.wanted);
+        if wanted.last().is_some_and(|last| last.1.elapsed() >= REPLACED_TIME) {
+            let last = wanted.len() - 1;
+            wanted.drain(..last);
+        }
+        wanted.push((id.into(), Instant::now()));
+    }
     /// How long ago the application has asked for this avatar.
     fn wanted(&self, id: &str) -> Option<Duration> {
-        lock(&self.wanted).as_ref().filter(|w| w.0 == id).map(|w| w.1.elapsed())
+        let wanted = lock(&self.wanted);
+        let place = wanted.iter().rposition(|w| w.0 == id)?;
+        let next = wanted.get(place + 1);
+        let replaced = next.is_some_and(|next| next.1.elapsed() >= REPLACED_TIME);
+        (!replaced).then(|| wanted[place].1.elapsed())
+    }
+    /// The avatar is worn: this question and the ones before it are answered.
+    fn got(&self, id: &str) {
+        let mut wanted = lock(&self.wanted);
+        if let Some(place) = wanted.iter().rposition(|w| w.0 == id) {
+            wanted.drain(..=place);
+        }
     }
     fn next_write(&self) -> Option<Vec<u8>> {
         lock(&self.writes).pop_front()
@@ -240,8 +263,7 @@ fn write(router: &Router, id: ConnectionId, writes: &[OscWrite], check: bool) ->
     }
     let avatar = writes.iter().rfind(|w| w.address == "/avatar/change");
     if let Some([OscValue::Text(id)]) = avatar.map(|w| w.values.as_slice()) {
-        // Before the message: the game shows the ID at once.
-        *lock(&game.wanted) = Some((id.clone(), Instant::now()));
+        game.want(id);
     }
     game.write(messages)?;
     handle.work(id, &tags)
