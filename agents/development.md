@@ -52,7 +52,7 @@ Packing needs a C compiler (Visual Studio, clang), JDK 21 (`JAVA_HOME`), JDK 8 (
 
 ## Packages and release
 
-Three variants for every language: full, `vrcft`, `general`. `tools/package.py` has names, descriptions and licences. `.github/workflows/ci.yml` tests everything on all systems, but only when it is started by hand: Actions, CI, Run workflow, or `gh workflow run ci.yml --ref <branch>`. Its job `Whole library` is green only if all others are. A pull request shows the result if its last commit was tested, so start it before a merge. `.github/workflows/release.yml` is started by hand, builds and checks all packages, and
+Three variants for every language: full, `vrcft`, `general`. `tools/package.py` has names, descriptions and licences. `.github/workflows/ci.yml` tests everything on all systems, but only when it is started by hand: Actions, CI, Run workflow, or `gh workflow run ci.yml --ref <branch>`. Its job `Whole library` is green only if all others are. It writes the result to the commit as the status `Whole library`, because GitHub does not show runs started by hand in a pull request. After a new commit start it again, and always before a merge. `.github/workflows/release.yml` is started by hand, builds and checks all packages, and
 publishes only if that was chosen.
 
 1. The version: `[workspace.package]` and the four lines `blendshape-router-*` in `[workspace.dependencies]` of `Cargo.toml`, then `cargo check`.

@@ -1,5 +1,5 @@
 # All tests on all systems. Publishes nothing. Never starts by itself: Actions, CI, "Run workflow" and the branch. A pull request shows the
-# result if its last commit was tested. release.yml runs it too.
+# result as "Whole library" if its last commit was tested. release.yml runs it too.
 name: CI
 
 on:
@@ -7,7 +7,7 @@ on:
   workflow_call:
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.sha }}
 
 permissions:
   contents: read
@@ -21,6 +21,22 @@ defaults:
     shell: bash
 
 jobs:
+  # GitHub does not show a run that was started by hand in a pull request, only the status of its last commit. So the run writes this
+  # status itself: here that it has started, and in the job `all` the result.
+  start:
+    name: Status for the pull request
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      statuses: write
+    steps:
+      - name: The tests are running
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" --silent -f context="Whole library" -f state=pending \
+            -f description="The tests are running" -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
   rust:
     name: Rust (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
@@ -142,14 +158,27 @@ jobs:
   # A job that was cancelled or skipped has checked nothing, so it counts as broken too.
   all:
     name: Whole library
-    needs: [rust, bindings, compatibility]
+    needs: [start, rust, bindings, compatibility]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    permissions:
+      statuses: write
     steps:
       - name: Every job was successful
+        id: result
         env:
           JOBS: ${{ toJSON(needs) }}
         run: |
           jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$JOBS"
           jq -e 'all(.[]; .result == "success")' <<< "$JOBS" > /dev/null || { echo "::error::Something is broken, see the red jobs"; exit 1; }
+      - name: Status for the pull request
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GOOD: ${{ steps.result.outcome == 'success' }}
+        run: |
+          if [ "$GOOD" = true ]; then state=success text="Rust, C#, Java and Python work on Linux, Windows and macOS"
+          else state=failure text="Something is broken or was cancelled, see the red jobs"; fi
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" --silent -f context="Whole library" -f state=$state \
+            -f description="$text" -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

@@ -28,7 +28,7 @@ def source():
     if f'default: "{boltffi}"' not in action:
         problems.append(f"setup-boltffi installs another version than boltffi {boltffi} of Cargo.lock")
     for file in [*(ROOT / ".github/workflows").glob("*.yml"), *(ROOT / ".github/actions").rglob("*.yml")]:
-        for use in re.findall(r"uses: (\S+)", file.read_text("utf-8")):
+        for use in re.findall(r"\buses: (\S+)", file.read_text("utf-8")):
             if not use.startswith("./") and not re.search(r"@[0-9a-f]{40}$", use):
                 problems.append(f"{file.name}: {use} is not pinned to a commit")
     url = tomllib.loads((ROOT / "Cargo.toml").read_text("utf-8"))["workspace"]["package"]["repository"]
