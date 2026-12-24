@@ -10,7 +10,8 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"; source "$root/tools/env.sh"; load_compiler
 cd "$root/crates/blendshape-router-ffi"; variant="${VARIANT:-full}"; dist="dist/$variant"; logs="$root/target/pack/$variant"; mkdir -p "$logs"
 venv="$root/target/venv-build"
-[ -d "$venv" ] || "$PYTHON" -m venv "$venv"
+# Not only the folder: the cache of CI brings it back empty.
+[ -x "$venv/$bin/python$exe" ] || "$PYTHON" -m venv --clear "$venv"
 # 77 knows the licence fields of pyproject.toml.
 "$venv/$bin/python" -c "import setuptools, sys, wheel; sys.exit(int(setuptools.__version__.split('.')[0]) < 77)" 2>/dev/null ||
   "$venv/$bin/python" -m pip install -q --disable-pip-version-check -U "setuptools>=77" wheel
