@@ -61,9 +61,6 @@ jobs:
   tests:
     name: Tests
     needs: version
-    permissions:
-      contents: read
-      statuses: write # ci.yml writes its result to the commit
     uses: ./.github/workflows/ci.yml
 
   # C#: the library itself. Java: the library with the code for the JVM.
