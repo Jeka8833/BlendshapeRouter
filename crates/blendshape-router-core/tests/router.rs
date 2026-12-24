@@ -397,48 +397,54 @@ fn a_test_moves_only_one_output() {
     router.submit(source, &[0.8, 0.5]).unwrap();
     wait_for("the face", || recorder.last(JAW) == Some(0.8));
     millis(50);
+    recorder.take();
 
     router.start_test(id, SIDE).unwrap();
-    millis(100);
+    wait_for("the test", || recorder.last(SIDE).is_some());
     recorder.take();
-    for _ in 0..70 {
+    let values = |sent: &[Sent]| -> Vec<(i64, f32)> {
+        sent.iter().filter_map(|s| Some((s.time.as_nanos(), s.value(SIDE)?))).collect()
+    };
+    wait_for("the whole range", || {
         // Frames of the application do not disturb it.
         router.submit(source, &[0.8, 0.5]).unwrap();
         millis(16);
-    }
+        let values = values(&recorder.all());
+        let reached = |end: f32| values.iter().any(|v| v.1 * end > 0.95);
+        values.len() > 40 && reached(-1.0) && reached(1.0)
+    });
     let sent = recorder.take();
-    let values: Vec<_> = sent.iter().filter_map(|s| s.value(SIDE)).collect();
-    let (low, high) =
-        (values.iter().copied().fold(1.0, f32::min), values.iter().copied().fold(-1.0, f32::max));
-    assert!(low < -0.95 && high > 0.95 && values.len() > 40, "{low} {high} {}", values.len());
-    assert!(values.windows(2).all(|w| (w[0] - w[1]).abs() < 0.6), "smooth");
+    // A sine with a period of one second. A slow computer makes longer steps, but not a faster movement.
+    let fits = |w: &[(i64, f32)]| {
+        let seconds = (w[1].0 - w[0].0) as f32 / 1e9;
+        (w[1].1 - w[0].1).abs() < std::f32::consts::TAU * seconds + 0.001
+    };
+    let values = values(&sent);
+    assert!(values.windows(2).all(fits), "smooth: {values:?}");
     assert!(sent.iter().all(|s| s.value(JAW) == Some(0.0)));
 
     router.stop_test(id).unwrap();
     wait_for("the face again", || recorder.last(JAW) == Some(0.8));
     wait_for("the tested output is neutral", || recorder.last(SIDE) == Some(0.0));
-    millis(200);
-    recorder.take();
-    millis(300);
-    assert!(recorder.take().iter().all(|s| s.value(SIDE).is_none()));
+    // Everything that stays is sent again every 250 ms.
+    wait_for("the tested output is not sent any more", || {
+        let all = recorder.all();
+        let last = all.iter().rev().find(|s| s.value(SIDE).is_some());
+        last.is_some_and(|s| s.at.elapsed() > Duration::from_millis(300))
+    });
 
     // The tongue is visible only with an open mouth.
     router.start_test(id, TONGUE).unwrap();
-    millis(100);
-    assert_eq!(recorder.last(JAW), Some(1.0));
+    wait_for("the open mouth", || recorder.last(JAW) == Some(1.0));
     // A rotation makes a small circle.
     router.start_test(id, HEAD).unwrap();
-    millis(100);
-    recorder.take();
-    millis(1100);
-    let head = recorder
-        .take()
-        .iter()
-        .flat_map(|s| s.values.clone())
-        .filter(|v| v.0 == HEAD)
-        .map(|v| v.1.abs())
-        .fold(0.0, f32::max);
-    assert!((14.0..=15.0).contains(&head), "{head}");
+    let head = || {
+        let values = recorder.all().into_iter().flat_map(|s| s.values);
+        values.filter(|v| v.0 == HEAD).map(|v| v.1.abs()).fold(0.0, f32::max)
+    };
+    wait_for("the edge of the circle", || head() > 14.0);
+    millis(1000);
+    assert!(head() <= 15.0, "{}", head());
     assert_eq!(router.start_test(id, OutputId::new(77)).unwrap_err().code(), ErrorCode::NotFound);
 }
 
