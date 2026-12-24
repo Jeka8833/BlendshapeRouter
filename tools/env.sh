@@ -19,5 +19,10 @@ _python="$HOME/AppData/Local/Programs/Python/Python311/python.exe"
 [ -x "$_python" ] || { [ -n "$windows" ] && _python=python || _python=python3; }
 export PYTHON="${PYTHON:-$_python}" DOTNET_CLI_TELEMETRY_OPTOUT=1
 [ -x "$_root/target/tools/bin/boltffi$exe" ] && BOLTFFI="${BOLTFFI:-$_root/target/tools/bin/boltffi$exe}"; export BOLTFFI="${BOLTFFI:-boltffi}"
+# A Python environment. The cache of CI brings back an old one without its files, but on Linux and macOS still with the link to Python. That one
+# would install into the Python of the system, so it is not enough to look for the folder or the program.
+make_venv() {
+  "$1/$bin/python$exe" -c "import pip, sys; sys.exit(sys.prefix == sys.base_prefix)" 2>/dev/null || "$PYTHON" -m venv --clear "$1"
+}
 # A path for programs that are not from Git Bash.
 native_path() { if [ -n "$windows" ]; then cygpath -m "$1"; else echo "$1"; fi; }
