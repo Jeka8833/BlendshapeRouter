@@ -52,7 +52,7 @@ Packing needs a C compiler (Visual Studio, clang), JDK 21 (`JAVA_HOME`), JDK 8 (
 
 ## Packages and release
 
-Three variants for every language: full, `vrcft`, `general`. `tools/package.py` has names, descriptions and licences. `.github/workflows/ci.yml` tests every push. `.github/workflows/release.yml` is started by hand, builds and checks all packages, and
+Three variants for every language: full, `vrcft`, `general`. `tools/package.py` has names, descriptions and licences. `.github/workflows/ci.yml` tests every push and pull request, its job `Whole library` is green only if all others are. `.github/workflows/release.yml` is started by hand, builds and checks all packages, and
 publishes only if that was chosen.
 
 1. The version: `[workspace.package]` and the four lines `blendshape-router-*` in `[workspace.dependencies]` of `Cargo.toml`, then `cargo check`.

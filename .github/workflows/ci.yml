@@ -142,3 +142,19 @@ jobs:
           for crate in core vrcft general build; do
             cargo semver-checks --package "blendshape-router-$crate" --baseline-rev "$last"
           done
+
+  # One result for the whole library: a pull request shows at once if something is broken, and the rules of a branch need only this name.
+  # A job that was cancelled or skipped has checked nothing, so it counts as broken too.
+  all:
+    name: Whole library
+    needs: [rust, bindings, compatibility]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Every job was successful
+        env:
+          JOBS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$JOBS"
+          jq -e 'all(.[]; .result == "success")' <<< "$JOBS" > /dev/null || { echo "::error::Something is broken, see the red jobs"; exit 1; }
