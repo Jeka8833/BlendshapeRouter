@@ -103,7 +103,7 @@ router.set_connection_filter(callback(allow))  # `callback` is needed around eve
 router.set_avatar_configurator(callback(settings))
 ```
 
-They run in a thread of the library and must answer within 2 seconds.
+They run in a thread of the library and must answer within 2 seconds. At the end of the program Python waits for a callback that still runs, also at most 2 seconds.
 
 ## Events
 
