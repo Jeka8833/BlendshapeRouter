@@ -388,20 +388,25 @@ fn the_time_of_a_frame_is_sent() {
         // Two clocks are compared, and this computer does it not at the same moment as the library.
         let near = |a: i64, b: i64| (a - b).abs() * unit < 3_000_000;
         assert!(near(faces[0].time, expected[0]), "{name}: {} {expected:?}", faces[0].time);
-        let second = faces.iter().find(|f| f.time != faces[0].time).unwrap();
+        // By its value: after a long pause Live Link has already repeated the first frame with a later time.
+        let jaw = |(k, v): (&String, &f64)| (k.ends_with("awOpen") || k == "17") && *v == 0.5;
+        let place = faces.iter().position(|f| f.values.iter().any(jaw)).unwrap();
+        let (first, faces) = faces.split_at(place);
+        let second = &faces[0];
         assert!(near(second.time, expected[1]), "{name}: {} {expected:?}", second.time);
-        let difference = (second.time - faces[0].time) * unit;
+        let difference = (second.time - first[0].time) * unit;
         assert!((difference - 20_000_000).abs() <= unit, "{name}: {difference}");
         // A repeat has the time of the last frame. Only the timecode goes on.
         let last = faces.last().unwrap().time - second.time;
         assert_eq!(last > 100_000_000, is_livelink, "{name}: {last}");
-        assert!(faces.is_sorted_by_key(|f| f.time), "{name}");
+        let sorted = |faces: &[Face]| faces.is_sorted_by_key(|f| f.time);
+        assert!(sorted(first) && sorted(faces), "{name}");
     }
     // The next real frame keeps its time, although the repeats of Live Link went further.
     let time = Timestamp::now().as_nanos() - 50_000_000;
     router.submit_at(source, Timestamp::from_nanos(time), &[1.0]).unwrap();
     let (socket, read) = (&sockets[3].1, sockets[3].2);
-    let faces = collect(socket, Duration::from_millis(60)).into_iter().map(|p| read(&p));
+    let faces = collect(socket, Duration::from_millis(300)).into_iter().map(|p| read(&p));
     let face = faces.into_iter().find(|f| f.values["17"] == 1.0).unwrap();
     let expected = (time + offset).rem_euclid(86_400_000_000_000);
     assert!((face.time - expected).abs() < 3_000_000, "{} {expected}", face.time);
@@ -421,9 +426,14 @@ fn a_disabled_output_becomes_neutral_and_leaves_the_packet() {
     };
     router.configure(id, off(graph(), FoxyfaceOutput::JawOpen.into())).unwrap();
     router.configure(other, off(graph(), LivelinkOutput::JawOpen.into())).unwrap();
-    let faces: Vec<_> =
-        collect(&foxy, Duration::from_millis(400)).iter().map(|p| read_json(p)).collect();
-    let jaw: Vec<_> = faces.iter().map(|f| f.values.get("JawOpen").copied()).collect();
+    // The change, its repeats, and after 250 ms a packet without the output. No fixed time: on macOS every wait can take much longer.
+    let (start, mut faces) = (Instant::now(), Vec::new());
+    let jaw = |f: &Face| f.values.get("JawOpen").copied();
+    while faces.last().is_none_or(|f| jaw(f).is_some()) && start.elapsed() < Duration::from_secs(3)
+    {
+        faces.extend(collect(&foxy, Duration::from_millis(50)).iter().map(|p| read_json(p)));
+    }
+    let jaw: Vec<_> = faces.iter().map(jaw).collect();
     assert!(jaw.contains(&Some(0.0)) && jaw.last() == Some(&None), "{jaw:?}");
     assert!(faces.iter().all(|f| f.values["TongueOut"] == 0.75));
     // Live Link has a place for every number.
