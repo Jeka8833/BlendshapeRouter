@@ -26,7 +26,7 @@ if (!router.Config(connection).Enabled.SequenceEqual([Output.VrcNativeEyesClosed
 settings.Mode = "exception";
 Avatar("avtr_a");
 Wait("the default settings", () => router.Config(connection).Disabled.Length == 0);
-if (!Failed(router, "from the avatar callback")) throw new Exception("no event");
+Wait("the event", () => Failed(router, "from the avatar callback")); // it comes after the settings
 settings.Mode = "late";
 Avatar("avtr_b");
 Wait("the end of the time", () => Failed(router, "no answer"));

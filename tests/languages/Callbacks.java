@@ -80,7 +80,7 @@ public class Callbacks {
         mode = "exception";
         avatar(router, connection, "avtr_a");
         await("the default settings", () -> router.config(connection).disabled.isEmpty());
-        if (!failed(router, "CALLBACK: the avatar callback failed: ")) throw new IllegalStateException("no event");
+        await("the event", () -> failed(router, "CALLBACK: the avatar callback failed: ")); // it comes after the settings
         mode = "late";
         avatar(router, connection, "avtr_b");
         await("the end of the time", () -> failed(router, "no answer"));

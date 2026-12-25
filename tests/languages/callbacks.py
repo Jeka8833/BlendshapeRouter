@@ -80,7 +80,9 @@ assert Output.VRC_V2_EYE_LEFT_X not in router.outputs(connection) and errors(rou
 mode = "exception"
 avatar(router, connection, "avtr_a")
 wait("the default settings", lambda: router.config(connection).disabled == [])
-code, message = errors(router)[0]
+found = []
+wait("the event", lambda: found.extend(errors(router)) or found)  # it comes after the settings
+code, message = found[0]
 assert code == ErrorCode.CALLBACK and "from the avatar callback" in message, message
 
 # Longer than 2 s, and a late answer. Then a new avatar while the callback thinks.

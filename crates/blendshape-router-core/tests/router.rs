@@ -197,17 +197,45 @@ fn frames_stay_in_order_and_whole() {
         wait_for("the last frame", || recorder.last(JAW) == Some(number(last)));
         let sent: Vec<_> = recorder.all().into_iter().filter(|s| !s.idle).collect();
         assert!(sent.windows(2).all(|w| w[0].time <= w[1].time));
+        let mut before = None;
         for packet in sent {
-            // Between frames the time of `EveryFrame` goes on.
-            if kind == Delivery::Snapshot || !packet.repeated {
-                let jaw = packet.value(JAW).unwrap();
-                assert_eq!((jaw, packet.value(TONGUE).unwrap()), (number(packet.time), jaw / 2.0));
+            let jaw = packet.value(JAW).unwrap();
+            assert_eq!(packet.value(TONGUE).unwrap(), jaw / 2.0);
+            // Between frames the time of `EveryFrame` goes on, and a frame that is older waits for it.
+            let moved = packet.repeated || before == Some(packet.time);
+            if kind == Delivery::Snapshot || !moved {
+                assert_eq!(jaw, number(packet.time));
             }
+            before = Some(packet.time);
         }
     }
     // The slow connection left frames out, the fast one has seen nearly all of them.
     let skipped = |k: usize| router.diagnostics(ids[k]).unwrap().skipped_frames;
     assert!(skipped(2) > 2 * skipped(0), "{} {}", skipped(0), skipped(2));
+}
+
+/// Without frames the time of `EveryFrame` goes on. The next frame can be older than that: its values are sent,
+/// but the time does not go back.
+#[test]
+fn a_late_frame_does_not_turn_the_time_back() {
+    let router = Router::new();
+    let source = router.add_source(&[JawOpen]).unwrap();
+    let recorder = Recorder::default();
+    recorder.open(&router, Delivery::EveryFrame, SolverMode::Graph);
+    let start = Timestamp::now();
+    let at = |nanos: i64| Timestamp::from_nanos(start.as_nanos() + nanos);
+    router.submit_at(source, start, &[0.25]).unwrap();
+    wait_for("a repeat", || recorder.all().iter().any(|s| s.repeated && s.time > at(10_000_000)));
+    router.submit_at(source, at(1), &[0.5]).unwrap();
+    wait_for("the late frame", || recorder.last(JAW) == Some(0.5));
+    // From here on the frames are in time again, and their time is exactly the given one.
+    let later = Timestamp::now();
+    router.submit_at(source, later, &[0.75]).unwrap();
+    wait_for("the next frame", || recorder.last(JAW) == Some(0.75));
+    let sent: Vec<_> = recorder.all().into_iter().filter(|s| !s.idle).collect();
+    assert!(sent.windows(2).all(|w| w[0].time <= w[1].time));
+    let frame = sent.iter().find(|s| s.value(JAW) == Some(0.75)).unwrap();
+    assert_eq!(frame.time, later);
 }
 
 #[test]

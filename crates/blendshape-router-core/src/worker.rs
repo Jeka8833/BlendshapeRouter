@@ -163,6 +163,8 @@ struct Run {
     frame: Option<(Timestamp, Timestamp)>,
     /// The last step of the smoothing without frames.
     last_step: Timestamp,
+    /// `EveryFrame`: the time of the last packet.
+    last_packet: Option<Timestamp>,
     foreign: Vec<u32>,
     values: Vec<(OutputId, f32)>,
     messages: Vec<PacketMessage>,
@@ -193,6 +195,7 @@ impl Worker {
             inputs: Inputs::default(),
             frame: None,
             last_step: now,
+            last_packet: None,
             foreign: Vec::new(),
             values: Vec::new(),
             messages: Vec::new(),
@@ -394,7 +397,7 @@ impl Run {
                 let failures = self.old_failures + active.view.failures();
                 self.worker.link.solver_failures.store(failures, Relaxed);
                 if due {
-                    // A new frame has not waited, so here its time is exactly the given one.
+                    // A new frame has not waited, so here its time is exactly the given one. `send` can move it.
                     let time = if self.worker.kind == Delivery::EveryFrame { moved } else { time };
                     let reason = if fresh { Reason::Frame } else { Reason::Repeat };
                     self.send(&mut active, time, now, reason);
@@ -424,6 +427,13 @@ impl Run {
         if self.messages.is_empty() {
             cache.finish(view, now, true);
             return;
+        }
+        let mut time = time;
+        if self.worker.kind == Delivery::EveryFrame && reason != Reason::Idle {
+            // Without frames the time goes on. A frame that comes later than usual can be older than that,
+            // but the receiver must never see the time go back.
+            time = self.last_packet.map_or(time, |last| time.max(last));
+            self.last_packet = Some(time);
         }
         let repeated = reason != Reason::Frame;
         let packet = Packet { time, values: &self.values, messages: &self.messages, repeated };
