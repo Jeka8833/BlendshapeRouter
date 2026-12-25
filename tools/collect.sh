@@ -14,12 +14,16 @@ for v in ${@:-full vrcft general}; do
   "${MVN:-mvn}" -B -q -ntp -f target/package/maven-$v/pom.xml "-Dmaven.repo.local=$(native_path "$root")/target/m2" package
   cp target/package/maven-$v/target/*.jar $ready/
 done
-# Every package must have the licences and the files for agents inside.
+# Every package must have its README, the licences and the files for agents inside.
 "$PYTHON" - $ready <<'EOF'
 import pathlib, sys, zipfile
 files = sorted(p for p in pathlib.Path(sys.argv[1]).iterdir() if not p.name.endswith(("-sources.jar", "-javadoc.jar")))
 for file in files:
-    names = [n.rsplit("/", 1)[-1] for n in zipfile.ZipFile(file).namelist()]
+    archive = zipfile.ZipFile(file)
+    names = [n.rsplit("/", 1)[-1] for n in archive.namelist()]
+    # A wheel has it inside of METADATA.
+    readme = next(n for n in archive.namelist() if n.endswith(".dist-info/METADATA" if file.suffix == ".whl" else "README.md"))
+    assert "# BlendshapeRouter" in archive.read(readme).decode("utf-8"), f"{file.name}: no README"
     for text in ("LICENSE", "NOTICE.md", "THIRD_PARTY_LICENSES.txt", "NVIDIA-Open-Model-License.txt", "ICT-FaceKit.txt", "OneEuroFilter.txt", "AGENTS.md", "api.md"):
         assert text in names, f"{file.name}: no {text}"
     libraries = [n for n in zipfile.ZipFile(file).namelist() if n.endswith((".dll", ".so", ".dylib"))]

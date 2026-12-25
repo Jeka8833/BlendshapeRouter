@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 342" width="880" height="342" role="img">
+  <title>BlendshapeRouter sends to Unreal Engine on port 11111, to Warudo and similar programs on port 49983, and to VRCFaceTracking: the modules MeowFace and FoxyFace are found by themselves, Project Babble is on port 8888.</title>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #1f2328; font-size: 16px; }
+    .b { font-weight: 600; }
+    .s { font-size: 13.5px; fill: #59636e; }
+    .n { font-size: 13.5px; fill: #3730a3; font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; }
+    .m { text-anchor: middle; }
+    .back { fill: #f6f8fa; stroke: #d1d9e0; }
+    .card { fill: #ffffff; stroke: #d1d9e0; }
+    .main { fill: #e0e7ff; stroke: #4f46e5; stroke-width: 1.5; }
+    .line { fill: none; stroke: #4f46e5; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .icon { fill: none; stroke: #59636e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dot { fill: #4f46e5; }
+    .dotText { fill: #ffffff; font-size: 13px; font-weight: 700; text-anchor: middle; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #f0f6fc; }
+      .s { fill: #9198a1; }
+      .n { fill: #a5b4fc; }
+      .back { fill: #151b23; stroke: #3d444d; }
+      .card { fill: #212830; stroke: #3d444d; }
+      .main { fill: #272a5c; stroke: #a5b4fc; }
+      .line { stroke: #a5b4fc; }
+      .icon { stroke: #9198a1; }
+      .dot { fill: #a5b4fc; }
+      .dotText { fill: #151b23; }
+    }
+  </style>
+  <rect class="back" x="0.5" y="0.5" width="879" height="341" rx="14"/>
+  <rect class="main" x="28" y="40" width="226" height="262" rx="14"/>
+  <g transform="translate(117 108) scale(1.5)"><path class="line" d="M7 16h6M13 16c6 0 5-9 12-9M13 16h12M13 16c6 0 5 9 12 9"/><circle class="dot" cx="6" cy="16" r="4"/><circle class="dot" cx="26" cy="7" r="3"/><circle class="dot" cx="26" cy="16" r="3"/><circle class="dot" cx="26" cy="25" r="3"/></g>
+  <text class="b m" x="141" y="194">BlendshapeRouter</text>
+  <text class="s m" x="141" y="218">in your program</text>
+  <path class="line" d="M266 69H592M585 63L592 69L585 75"/>
+  <text class="s m" x="429" y="60">you give the address</text>
+  <text class="n m" x="429" y="88">port 11111</text>
+  <rect class="card" x="604" y="40" width="248" height="58" rx="10"/>
+  <text class="b m" x="728" y="66">Unreal Engine</text>
+  <text class="s m" x="728" y="87">Live Link Face</text>
+  <path class="line" d="M266 137H592M585 131L592 137L585 143"/>
+  <text class="s m" x="429" y="128">address or found by itself</text>
+  <text class="n m" x="429" y="156">port 49983</text>
+  <rect class="card" x="604" y="108" width="248" height="58" rx="10"/>
+  <text class="b m" x="728" y="134">Warudo and similar</text>
+  <text class="s m" x="728" y="155">iFacialMocap, Facemotion3D</text>
+  <path class="line" d="M266 205H592M585 199L592 205L585 211"/>
+  <text class="s m" x="429" y="196">found by itself</text>
+  <text class="n m" x="429" y="224">ports 21412, 57130</text>
+  <rect class="card" x="604" y="176" width="248" height="58" rx="10"/>
+  <text class="b m" x="728" y="202">VRCFaceTracking</text>
+  <text class="s m" x="728" y="223">module MeowFace or FoxyFace</text>
+  <path class="line" d="M266 273H592M585 267L592 273L585 279"/>
+  <text class="s m" x="429" y="264">you give the address</text>
+  <text class="n m" x="429" y="292">port 8888</text>
+  <rect class="card" x="604" y="244" width="248" height="58" rx="10"/>
+  <text class="b m" x="728" y="270">VRCFaceTracking</text>
+  <text class="s m" x="728" y="291">module of Project Babble</text>
+</svg>

@@ -10,8 +10,8 @@
   <description>@DESCRIPTION@</description>
   <url>@URL@</url>
   <licenses><license><name>@LICENSE@</name><url>https://opensource.org/license/mit</url></license></licenses>
-  <developers><developer><name>@AUTHOR@</name></developer></developers>
-  <scm><url>@URL@</url><connection>scm:git:@URL@.git</connection></scm>
+  <developers><developer><id>@AUTHOR@</id><name>@AUTHOR@</name><url>https://github.com/@AUTHOR@</url></developer></developers>
+  <scm><url>@URL@</url><connection>scm:git:@URL@.git</connection><developerConnection>scm:git:@URL@.git</developerConnection></scm>
   <issueManagement><system>GitHub</system><url>@URL@/issues</url></issueManagement>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

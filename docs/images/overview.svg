@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" width="880" height="330" role="img">
+  <title>A webcam, a VR headset or an iPhone gives numbers to BlendshapeRouter in your program. It sends them to VRChat and ChilloutVR, Unreal Engine, Warudo and similar programs, and VRCFaceTracking.</title>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #1f2328; font-size: 16px; }
+    .b { font-weight: 600; }
+    .s { font-size: 13.5px; fill: #59636e; }
+    .n { font-size: 13.5px; fill: #3730a3; font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; }
+    .m { text-anchor: middle; }
+    .back { fill: #f6f8fa; stroke: #d1d9e0; }
+    .card { fill: #ffffff; stroke: #d1d9e0; }
+    .main { fill: #e0e7ff; stroke: #4f46e5; stroke-width: 1.5; }
+    .line { fill: none; stroke: #4f46e5; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .icon { fill: none; stroke: #59636e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dot { fill: #4f46e5; }
+    .dotText { fill: #ffffff; font-size: 13px; font-weight: 700; text-anchor: middle; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #f0f6fc; }
+      .s { fill: #9198a1; }
+      .n { fill: #a5b4fc; }
+      .back { fill: #151b23; stroke: #3d444d; }
+      .card { fill: #212830; stroke: #3d444d; }
+      .main { fill: #272a5c; stroke: #a5b4fc; }
+      .line { stroke: #a5b4fc; }
+      .icon { stroke: #9198a1; }
+      .dot { fill: #a5b4fc; }
+      .dotText { fill: #151b23; }
+    }
+  </style>
+  <rect class="back" x="0.5" y="0.5" width="879" height="329" rx="14"/>
+  <rect class="card" x="28" y="92" width="170" height="52" rx="10"/>
+  <g class="icon" transform="translate(46 106)"><circle cx="12" cy="10" r="8"/><circle cx="12" cy="10" r="3"/><path d="M12 18v3M7 22h10"/></g>
+  <text class="b" x="84" y="124">Webcam</text>
+  <path class="line" d="M204 118C259 118 259 186 314 186M307 180L314 186L307 192"/>
+  <rect class="card" x="28" y="160" width="170" height="52" rx="10"/>
+  <g class="icon" transform="translate(46 174)"><path d="M2 8a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-3l-2.5-3h-3L8 18H5a3 3 0 0 1-3-3z"/></g>
+  <text class="b" x="84" y="192">VR headset</text>
+  <path class="line" d="M204 186H314M307 180L314 186L307 192"/>
+  <rect class="card" x="28" y="228" width="170" height="52" rx="10"/>
+  <g class="icon" transform="translate(46 242)"><rect x="6" y="1" width="12" height="22" rx="3"/><path d="M11 19.500h2"/></g>
+  <text class="b" x="84" y="260">iPhone</text>
+  <path class="line" d="M204 254C259 254 259 186 314 186M307 180L314 186L307 192"/>
+  <text class="s m" x="113" y="60">Your tracker</text>
+  <text class="s m" x="430" y="60">Your program</text>
+  <text class="s m" x="733" y="60">Every program at the same time</text>
+  <rect class="main" x="322" y="92" width="216" height="188" rx="14"/>
+  <g transform="translate(406 104) scale(1.5)"><path class="line" d="M7 16h6M13 16c6 0 5-9 12-9M13 16h12M13 16c6 0 5 9 12 9"/><circle class="dot" cx="6" cy="16" r="4"/><circle class="dot" cx="26" cy="7" r="3"/><circle class="dot" cx="26" cy="16" r="3"/><circle class="dot" cx="26" cy="25" r="3"/></g>
+  <text class="b m" x="430" y="180">BlendshapeRouter</text>
+  <text class="s m" x="430" y="206">takes the numbers once,</text>
+  <text class="s m" x="430" y="225">gives every program</text>
+  <text class="s m" x="430" y="244">its own form</text>
+  <path class="line" d="M546 186C577 186 577 101 608 101M601 95L608 101L601 107"/>
+  <rect class="card" x="616" y="76" width="236" height="50" rx="10"/>
+  <text class="b m" x="734" y="98">VRChat, ChilloutVR</text>
+  <text class="s m" x="734" y="119">OSC</text>
+  <path class="line" d="M546 186C577 186 577 161 608 161M601 155L608 161L601 167"/>
+  <rect class="card" x="616" y="136" width="236" height="50" rx="10"/>
+  <text class="b m" x="734" y="158">Unreal Engine</text>
+  <text class="s m" x="734" y="179">Live Link Face</text>
+  <path class="line" d="M546 186C577 186 577 221 608 221M601 215L608 221L601 227"/>
+  <rect class="card" x="616" y="196" width="236" height="50" rx="10"/>
+  <text class="b m" x="734" y="218">Warudo and similar</text>
+  <text class="s m" x="734" y="239">iFacialMocap, Facemotion3D</text>
+  <path class="line" d="M546 186C577 186 577 281 608 281M601 275L608 281L601 287"/>
+  <rect class="card" x="616" y="256" width="236" height="50" rx="10"/>
+  <text class="b m" x="734" y="278">VRCFaceTracking</text>
+  <text class="s m" x="734" y="299">MeowFace, FoxyFace, Babble</text>
+</svg>

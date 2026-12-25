@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 312" width="880" height="312" role="img">
+  <title>Your numbers go through the filters. Then for every program by itself: the closest face, its own numbers, the network.</title>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #1f2328; font-size: 16px; }
+    .b { font-weight: 600; }
+    .s { font-size: 13.5px; fill: #59636e; }
+    .n { font-size: 13.5px; fill: #3730a3; font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; }
+    .m { text-anchor: middle; }
+    .back { fill: #f6f8fa; stroke: #d1d9e0; }
+    .card { fill: #ffffff; stroke: #d1d9e0; }
+    .main { fill: #e0e7ff; stroke: #4f46e5; stroke-width: 1.5; }
+    .line { fill: none; stroke: #4f46e5; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .icon { fill: none; stroke: #59636e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dot { fill: #4f46e5; }
+    .dotText { fill: #ffffff; font-size: 13px; font-weight: 700; text-anchor: middle; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #f0f6fc; }
+      .s { fill: #9198a1; }
+      .n { fill: #a5b4fc; }
+      .back { fill: #151b23; stroke: #3d444d; }
+      .card { fill: #212830; stroke: #3d444d; }
+      .main { fill: #272a5c; stroke: #a5b4fc; }
+      .line { stroke: #a5b4fc; }
+      .icon { stroke: #9198a1; }
+      .dot { fill: #a5b4fc; }
+      .dotText { fill: #151b23; }
+    }
+  </style>
+  <rect class="back" x="0.5" y="0.5" width="879" height="311" rx="14"/>
+  <rect class="card" x="24" y="126" width="128" height="60" rx="10"/>
+  <text class="b m" x="88" y="153">Your numbers</text>
+  <text class="s m" x="88" y="174">one array</text>
+  <path class="line" d="M158 156H184M177 150L184 156L177 162"/>
+  <rect class="card" x="192" y="126" width="128" height="60" rx="10"/>
+  <text class="b m" x="256" y="153">Filters</text>
+  <text class="s m" x="256" y="174">if you want</text>
+  <path class="line" d="M326 156C344 156 344 80 362 80M355 74L362 80L355 86"/>
+  <rect class="main" x="370" y="50" width="132" height="60" rx="10"/>
+  <text class="b m" x="436" y="77">Closest face</text>
+  <text class="s m" x="436" y="98">for VRChat</text>
+  <path class="line" d="M508 80H534M527 74L534 80L527 86"/>
+  <rect class="card" x="542" y="50" width="144" height="60" rx="10"/>
+  <text class="b m" x="614" y="75">Its own numbers</text>
+  <text class="n m" x="614" y="96">v2/JawOpen 0.5</text>
+  <path class="line" d="M692 80H718M711 74L718 80L711 86"/>
+  <rect class="card" x="726" y="50" width="130" height="60" rx="10"/>
+  <text class="b m" x="791" y="86">VRChat</text>
+  <path class="line" d="M326 156H362M355 150L362 156L355 162"/>
+  <rect class="main" x="370" y="126" width="132" height="60" rx="10"/>
+  <text class="b m" x="436" y="153">Closest face</text>
+  <text class="s m" x="436" y="174">for Unreal Engine</text>
+  <path class="line" d="M508 156H534M527 150L534 156L527 162"/>
+  <rect class="card" x="542" y="126" width="144" height="60" rx="10"/>
+  <text class="b m" x="614" y="151">Its own numbers</text>
+  <text class="n m" x="614" y="172">JawOpen 0.5</text>
+  <path class="line" d="M692 156H718M711 150L718 156L711 162"/>
+  <rect class="card" x="726" y="126" width="130" height="60" rx="10"/>
+  <text class="b m" x="791" y="162">Unreal Engine</text>
+  <path class="line" d="M326 156C344 156 344 232 362 232M355 226L362 232L355 238"/>
+  <rect class="main" x="370" y="202" width="132" height="60" rx="10"/>
+  <text class="b m" x="436" y="229">Closest face</text>
+  <text class="s m" x="436" y="250">for Warudo</text>
+  <path class="line" d="M508 232H534M527 226L534 232L527 238"/>
+  <rect class="card" x="542" y="202" width="144" height="60" rx="10"/>
+  <text class="b m" x="614" y="227">Its own numbers</text>
+  <text class="n m" x="614" y="248">jawOpen-50</text>
+  <path class="line" d="M692 232H718M711 226L718 232L711 238"/>
+  <rect class="card" x="726" y="202" width="130" height="60" rx="10"/>
+  <text class="b m" x="791" y="238">Warudo</text>
+</svg>

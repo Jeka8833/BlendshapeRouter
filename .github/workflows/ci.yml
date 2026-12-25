@@ -55,6 +55,18 @@ jobs:
           done
       - name: Tests
         run: cargo test --locked --workspace --no-fail-fast
+      # Only the crates for Rust: the packages of the other languages have no 32-bit libraries.
+      - name: Tests in 32 bits
+        if: runner.os != 'macOS'
+        run: |
+          target=i686-pc-windows-msvc
+          if [ "$RUNNER_OS" = Linux ]; then
+            target=i686-unknown-linux-gnu
+            sudo apt-get update && sudo apt-get install -y --no-install-recommends gcc-multilib
+          fi
+          rustup target add $target
+          cargo test --locked --no-fail-fast --target $target \
+            -p blendshape-router-core -p blendshape-router-build -p blendshape-router-vrcft -p blendshape-router-general
       - name: Documentation
         run: cargo doc --locked --workspace --no-deps
         env:
@@ -137,6 +149,8 @@ jobs:
       - name: Versions agree
         run: python tools/check_release.py
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: The crates build from their own files, as on crates.io
+        run: cargo package --locked -p blendshape-router-core -p blendshape-router-build -p blendshape-router-vrcft -p blendshape-router-general
       - name: Rust API against the last release
         run: |
           last="$(git tag --list 'v*' --sort=-v:refname --merged HEAD | head -1)"

@@ -1,7 +1,7 @@
 """Everything about the packages that BoltFFI does not know: names, descriptions, licences. Works on Windows, Linux and macOS.
 
 package.py version             the version from Cargo.toml
-package.py texts               the files for agents and the licences for the packages, into target/package
+package.py texts               the README of every package, the files for agents and the licences, into target/package
 package.py python VARIANT      the metadata of the Python package, after `boltffi pack python`
 package.py maven VARIANT       a Maven project in target/package/maven-VARIANT from dist/VARIANT/java. Every folder in
                                dist/VARIANT/java/native is one platform
@@ -23,6 +23,8 @@ ABOUT = {
     "vrcft": "Only VRChat and ChilloutVR, with the calculation without network.",
     "general": "Only iFacialMocap, MeowFace, FoxyFace, Live Link Face and Project Babble.",
 }
+README = {"full": "README.md", "vrcft": "crates/blendshape-router-vrcft/README.md", "general": "crates/blendshape-router-general/README.md"}
+LANGUAGES = {"csharp": "C#", "java": "Java", "python": "Python"}
 PLATFORMS = ["x86_64-pc-windows-msvc", "aarch64-pc-windows-msvc", "x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu",
              "x86_64-apple-darwin", "aarch64-apple-darwin"]
 ALLOWED = {"MIT", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-3-Clause", "ISC", "Unicode-3.0"}
@@ -71,9 +73,37 @@ def third_party(data):
         f"\n{line}\n" + "\n".join(names) + f"\n{line}\n{text}\n" for text, names in texts.items())
 
 
+def readme(variant, language, p):
+    """The README of a package has only its own language, and only Markdown: many editors do not show HTML. The links lead to the tag of
+    the version, so an old package keeps its pictures."""
+    source = ROOT / README[variant]
+    text = re.sub(r"(?s)<!-- only GitHub -->\n.*?<!-- /only GitHub -->\n+", "", source.read_text("utf-8"))
+    text = re.sub(r"(?ms)^<details(?: open)?>\n<summary><b>(.+?)</b></summary>\n+(.*?)^</details>\n\n?",
+                  lambda m: m[2] if m[1] == LANGUAGES[language] else "", text)
+
+    def link(match):
+        path, sign, place = match[1].partition("#")
+        file = (source.parent / path).resolve()
+        assert file.exists(), f"{README[variant]}: {path} does not exist"
+        place = f"v{p['version']}/{file.relative_to(ROOT).as_posix()}{sign}{place}"
+        if file.suffix in (".svg", ".webp"):
+            return f"]({p['repository'].replace('//github.com/', '//raw.githubusercontent.com/')}/{place})"
+        return f"]({p['repository']}/{'tree' if file.is_dir() else 'blob'}/{place})"
+
+    text = re.sub(r"\]\((?!https?:|#)([^)\s]+)\)", link, text)
+    wrong = re.findall(r"</?[a-z]+[ >].*|<!--.*", re.sub(r"(?ms)^```.*?^```", "", text))
+    assert not wrong and f"\n```{language}\n" in text, f"{README[variant]}: {wrong or 'no code for ' + language}"
+    return text
+
+
 def texts():
     data = metadata()
     OUT.mkdir(parents=True, exist_ok=True)
+    for variant in README:
+        for language in LANGUAGES:
+            folder = OUT / "readme" / variant / language
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / "README.md").write_text(readme(variant, language, package(data)), "utf-8", newline="\n")
     # A coding agent looks into the installed package. `development` is only for this repository.
     shutil.rmtree(OUT / "agents", ignore_errors=True)
     shutil.copytree(ROOT / "agents", OUT / "agents", ignore=shutil.ignore_patterns("development.md"))
@@ -98,16 +128,17 @@ def python(variant):
     setup, count = re.subn(r'"\*\.so"\]', '"*.so", "AGENTS.md", "agents/*.md"]', setup)
     assert count == 1, "setup.py of BoltFFI has changed: package_data"
     (folder / "setup.py").write_text(setup, "utf-8", newline="\n")
+    shutil.copy(OUT / "readme" / variant / "python/README.md", folder)
     shutil.copy(OUT / "AGENTS.md", folder / "blendshape_router")
     shutil.copytree(OUT / "agents", folder / "blendshape_router/agents", dirs_exist_ok=True)
     licences = sorted(f.relative_to(OUT / "licenses").as_posix() for f in (OUT / "licenses").rglob("*") if f.is_file())
     shutil.copytree(OUT / "licenses", folder, dirs_exist_ok=True)
-    urls = {"Repository": p["repository"], "Issues": f"{p['repository']}/issues", "Releases": f"{p['repository']}/releases"}
+    urls = {"Documentation": p["homepage"], "Repository": p["repository"], "Issues": f"{p['repository']}/issues", "Releases": f"{p['repository']}/releases"}
     quote = json.dumps  # a string of JSON is a string of TOML
     lines = [
         "[build-system]", 'requires = ["setuptools>=77"]', 'build-backend = "setuptools.build_meta"', "", "[project]",
         f'name = "blendshape-router{SUFFIX[variant]}"', f"version = {quote(p['version'])}",
-        f"description = {quote(p['description'] + '. ' + ABOUT[variant])}", 'readme = "blendshape_router/AGENTS.md"', 'requires-python = ">=3.11"',
+        f"description = {quote(p['description'] + '. ' + ABOUT[variant])}", 'readme = "README.md"', 'requires-python = ">=3.11"',
         f"license = {quote(p['license'])}", f"license-files = {quote(licences)}",
         f"authors = [{', '.join(f'{{ name = {quote(a)} }}' for a in p['authors'])}]",
         'keywords = ["vrchat", "face tracking", "osc", "unified expressions", "live link"]',
@@ -125,7 +156,8 @@ def maven(variant):
     shutil.copytree(java / "io", folder / "src/main/java/io")
     shutil.copytree(java / "native", folder / "src/main/resources/native")
     shutil.copytree(OUT / "licenses", folder / "src/main/resources/META-INF")
-    shutil.copy(OUT / "AGENTS.md", folder / "src/main/resources/META-INF")
+    for file in (OUT / "readme" / variant / "java/README.md", OUT / "AGENTS.md"):
+        shutil.copy(file, folder / "src/main/resources/META-INF")
     shutil.copytree(OUT / "agents", folder / "src/main/resources/META-INF/agents")
     values = {
         "ARTIFACT": f"blendshape-router{SUFFIX[variant]}", "VERSION": p["version"], "DESCRIPTION": f"{p['description']}. {ABOUT[variant]}",

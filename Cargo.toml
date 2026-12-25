@@ -3,19 +3,22 @@ resolver = "3"
 members = ["crates/*", "examples/rust"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.100"
 license = "MIT"
 description = "Real-time router from Unified Expressions face tracking to VRChat and other programs"
 authors = ["Jeka8833"]
 repository = "https://github.com/Jeka8833/BlendshapeRouter"
+homepage = "https://blendshaperouter.jeka8833.pp.ua/"
+keywords = ["vrchat", "face-tracking", "osc", "blendshapes", "vtuber"]
+categories = ["multimedia", "game-development", "network-programming"]
 
 [workspace.dependencies]
-blendshape-router-build = { path = "crates/blendshape-router-build", version = "0.1.0" }
-blendshape-router-core = { path = "crates/blendshape-router-core", version = "0.1.0" }
-blendshape-router-general = { path = "crates/blendshape-router-general", version = "0.1.0" }
-blendshape-router-vrcft = { path = "crates/blendshape-router-vrcft", version = "0.1.0", default-features = false }
+blendshape-router-build = { path = "crates/blendshape-router-build", version = "0.1.1" }
+blendshape-router-core = { path = "crates/blendshape-router-core", version = "0.1.1" }
+blendshape-router-general = { path = "crates/blendshape-router-general", version = "0.1.1" }
+blendshape-router-vrcft = { path = "crates/blendshape-router-vrcft", version = "0.1.1", default-features = false }
 boltffi = "=0.33.1"
 
 [workspace.lints.rust]

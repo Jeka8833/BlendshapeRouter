@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 132" width="880" height="132" role="img">
+  <title>Your numbers go into VrchatCalculator. It gives the numbers for the avatar, and your own OSC code sends them.</title>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #1f2328; font-size: 16px; }
+    .b { font-weight: 600; }
+    .s { font-size: 13.5px; fill: #59636e; }
+    .n { font-size: 13.5px; fill: #3730a3; font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; }
+    .m { text-anchor: middle; }
+    .back { fill: #f6f8fa; stroke: #d1d9e0; }
+    .card { fill: #ffffff; stroke: #d1d9e0; }
+    .main { fill: #e0e7ff; stroke: #4f46e5; stroke-width: 1.5; }
+    .line { fill: none; stroke: #4f46e5; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .icon { fill: none; stroke: #59636e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dot { fill: #4f46e5; }
+    .dotText { fill: #ffffff; font-size: 13px; font-weight: 700; text-anchor: middle; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #f0f6fc; }
+      .s { fill: #9198a1; }
+      .n { fill: #a5b4fc; }
+      .back { fill: #151b23; stroke: #3d444d; }
+      .card { fill: #212830; stroke: #3d444d; }
+      .main { fill: #272a5c; stroke: #a5b4fc; }
+      .line { stroke: #a5b4fc; }
+      .icon { stroke: #9198a1; }
+      .dot { fill: #a5b4fc; }
+      .dotText { fill: #151b23; }
+    }
+  </style>
+  <rect class="back" x="0.5" y="0.5" width="879" height="131" rx="14"/>
+  <rect class="card" x="24" y="34" width="146" height="64" rx="10"/>
+  <text class="b m" x="97" y="63">Your numbers</text>
+  <text class="s m" x="97" y="84">one array</text>
+  <rect class="main" x="206" y="34" width="182" height="64" rx="10"/>
+  <text class="b m" x="297" y="63">VrchatCalculator</text>
+  <text class="s m" x="297" y="84">no network, no threads</text>
+  <path class="line" d="M176 66H198M191 60L198 66L191 72"/>
+  <rect class="card" x="424" y="34" width="202" height="64" rx="10"/>
+  <text class="b m" x="525" y="63">Numbers for the avatar</text>
+  <text class="s m" x="525" y="84">v2/JawOpen = 0.5</text>
+  <path class="line" d="M394 66H416M409 60L416 66L409 72"/>
+  <rect class="card" x="662" y="34" width="194" height="64" rx="10"/>
+  <text class="b m" x="759" y="63">Your own OSC code</text>
+  <text class="s m" x="759" y="84">or VRCFaceTracking</text>
+  <path class="line" d="M632 66H654M647 60L654 66L647 72"/>
+</svg>

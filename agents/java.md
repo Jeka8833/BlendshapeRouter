@@ -1,7 +1,7 @@
 # Java
 
-Java 8 or newer. `io.github.jeka8833:blendshape-router`, or `-vrcft`, `-general` for one half. The package is always `io.github.jeka8833.blendshaperouter`, free functions are in the class `BlendshapeRouter`. The JAR has the
-native libraries inside. Not for Windows on ARM64 and not for Android.
+Java 8 or newer. In Maven Central: `io.github.jeka8833:blendshape-router`, or `-vrcft`, `-general` for one half. The package is always `io.github.jeka8833.blendshaperouter`, free functions are in the class `BlendshapeRouter`. The JAR has the
+native libraries inside. Not for an ARM64 Java on Windows (an x64 Java that Windows 11 emulates should work, not tried) and not for Android.
 
 The blocks below are one `main` method that `throws Exception`: every next one goes on with the program before it.
 

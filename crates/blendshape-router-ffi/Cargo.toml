@@ -7,6 +7,9 @@ license.workspace = true
 description.workspace = true
 authors.workspace = true
 repository.workspace = true
+homepage.workspace = true
+# It is only for the packages of C#, Java and Python.
+publish = false
 
 [lib]
 name = "blendshape_router_ffi"

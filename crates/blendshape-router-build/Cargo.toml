@@ -7,6 +7,9 @@ license.workspace = true
 description = "Build-time compiler of protocol formulas for blendshape-router-core"
 authors.workspace = true
 repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
 
 [dependencies]
 blendshape-router-core.workspace = true

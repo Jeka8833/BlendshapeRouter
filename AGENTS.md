@@ -26,14 +26,13 @@ sources.
 |---|---|---|---|
 | NuGet (.NET 10) | `BlendshapeRouter` | `BlendshapeRouter.Vrcft` | `BlendshapeRouter.General` |
 | PyPI (3.11+) | `blendshape-router` | `blendshape-router-vrcft` | `blendshape-router-general` |
-| Maven (Java 8+), group `io.github.jeka8833` | `blendshape-router` | `blendshape-router-vrcft` | `blendshape-router-general` |
-| Rust crates | both | `blendshape-router-core` + `-vrcft` | `blendshape-router-core` + `-general` |
+| Maven Central (Java 8+), group `io.github.jeka8833` | `blendshape-router` | `blendshape-router-vrcft` | `blendshape-router-general` |
+| crates.io (Rust 1.100+) | `blendshape-router-core` + `-vrcft` + `-general` | `blendshape-router-core` + `-vrcft` | `blendshape-router-core` + `-general` |
 
 - Take exactly one package in a program. The small ones have the same names of types, only without the other half. For both halves take the full one, never the two small ones together.
 - In Python all three are `import blendshape_router`. In C# the namespace is always `BlendshapeRouter`, in Java the package `io.github.jeka8833.blendshaperouter`.
-- If a registry does not have the package, take the files from <https://github.com/Jeka8833/BlendshapeRouter/releases>, or build them from the source code. GitHub Packages asks for a token even for public
-  packages, the releases page does not.
-- Platforms: Windows x64, Linux x64 and ARM64 with glibc 2.28 or newer, macOS. Windows on ARM64 only for C#. No 32-bit systems, no Android.
+- If a registry does not have the package, take the files from <https://github.com/Jeka8833/BlendshapeRouter/releases>, or build them from the source code.
+- Platforms: Windows x64, Linux x64 and ARM64 with glibc 2.28 or newer, macOS. Windows on ARM64 only for C# and Rust; Java and Python only as x64 programs that Windows 11 emulates as a whole, not tried. 32-bit Windows and Linux (x86) only for Rust. Rust also compiles for 32-bit ARM, Android and iOS, not tried. No WebAssembly.
 
 ## The model in five words
 

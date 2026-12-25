@@ -33,12 +33,21 @@ def source():
                 problems.append(f"{file.name}: {use} is not pinned to a commit")
     package = tomllib.loads((ROOT / "Cargo.toml").read_text("utf-8"))["workspace"]["package"]
     url, version = package["repository"], package["version"]
-    tags = re.findall(r'\btag = "(.+?)"', (ROOT / "agents/rust.md").read_text("utf-8"))
-    if not tags or set(tags) != {f"v{version}"}:
-        problems.append(f"agents/rust.md must take the crates from the tag v{version}, found: {', '.join(tags) or 'nothing'}")
-    for file in ("AGENTS.md", "agents/rust.md", "agents/development.md", "crates/blendshape-router-ffi/Directory.Build.props"):
+    readmes = ("README.md", "crates/blendshape-router-vrcft/README.md", "crates/blendshape-router-general/README.md")
+    for file in (*readmes, "agents/rust.md"):
+        found = set(re.findall(r'blendshape-router(?:-\w+)?(?: = "|:)(\d[^"]*)"', (ROOT / file).read_text("utf-8")))
+        if found != {version}:
+            problems.append(f"{file} must name the version {version}, found: {', '.join(sorted(found)) or 'nothing'}")
+    for file in (*readmes, "AGENTS.md", "agents/development.md", "crates/blendshape-router-ffi/Directory.Build.props"):
         if url not in (ROOT / file).read_text("utf-8"):
             problems.append(f"{file} has another address of the repository than Cargo.toml: {url}")
+    # A crate has only the files of its own folder.
+    copies = {f"blendshape-router-{c}/LICENSE": "LICENSE" for c in ("core", "build", "vrcft", "general")} | {"blendshape-router-core/NOTICE.md": "NOTICE.md"}
+    copies |= {f"blendshape-router-core/licenses/{p.name}": f"licenses/{p.name}" for p in (ROOT / "licenses").iterdir()}
+    for copy, original in copies.items():
+        file = ROOT / "crates" / copy
+        if not file.exists() or file.read_text("utf-8") != (ROOT / original).read_text("utf-8"):
+            problems.append(f"crates/{copy} must be a copy of {original}")
     here = os.environ.get("GITHUB_REPOSITORY")
     if here and url != f"https://github.com/{here}":
         print(f"::warning::this is {here}, but the packages will name {url}. Right for a fork, wrong after a rename: change Cargo.toml")

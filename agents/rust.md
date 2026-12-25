@@ -1,12 +1,12 @@
 # Rust
 
-Rust 1.100, edition 2024. The crates are not on crates.io, take them from the tag of a release:
+Rust 1.100, edition 2024. The crates are on crates.io:
 
 ```toml
 [dependencies]
-blendshape-router-core = { git = "https://github.com/Jeka8833/BlendshapeRouter", tag = "v0.1.0" }
-blendshape-router-vrcft = { git = "https://github.com/Jeka8833/BlendshapeRouter", tag = "v0.1.0" }     # VRChat and ChilloutVR
-blendshape-router-general = { git = "https://github.com/Jeka8833/BlendshapeRouter", tag = "v0.1.0" }   # all other programs
+blendshape-router-core = "0.1.1"
+blendshape-router-vrcft = "0.1.1"     # VRChat and ChilloutVR
+blendshape-router-general = "0.1.1"   # all other programs
 ```
 
 `blendshape-router-vrcft` without its default feature `network` has only `VrchatCalculator` and no dependencies for the network. Protocol functions are free functions with the router in front: `discover_vrchat(&router, ...)`.

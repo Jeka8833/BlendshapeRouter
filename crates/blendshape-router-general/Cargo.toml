@@ -4,9 +4,12 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
-description.workspace = true
+description = "Sends a tracked face to Unreal Engine (Live Link Face), Warudo (iFacialMocap) and VRCFaceTracking. A part of BlendshapeRouter"
 authors.workspace = true
 repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
 
 [dependencies]
 blendshape-router-core.workspace = true

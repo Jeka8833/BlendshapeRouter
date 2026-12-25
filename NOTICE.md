@@ -10,6 +10,6 @@ BlendshapeRouter is released under the [MIT License](LICENSE), © 2026 Jeka8833.
 | Names and order of the 88 shapes | [VRCFaceTracking](https://github.com/benaclejames/VRCFaceTracking), © benaclejames | Apache License 2.0, only names were taken |
 | Rust crates that are linked into the library | `THIRD_PARTY_LICENSES.txt` in every package | MIT, Apache 2.0 and similar |
 
-The matrices are not the original models. They were calculated from them, and only the matrices are distributed.
+The matrices are not the original models. They were calculated from them, and only the matrices are distributed. The pictures of faces in `docs/images` show the same two models, moved by the library.
 
 **Licensed by NVIDIA Corporation under the NVIDIA Open Model License.** This notice is about the source data of the tongue.
