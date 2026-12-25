@@ -114,13 +114,14 @@ impl Network {
         poll: Duration,
     ) {
         let network = self.clone();
+        let mut searches = self.searches.subscribe();
         self.runtime.spawn(async move {
-            let _used = network.use_server(server);
+            let used = network.use_server(server);
             let mut reported = false;
             while !network.is_gone(id) {
                 let answered = network.watch(id, &game, server, poll).await;
                 if network.is_gone(id) {
-                    return;
+                    break;
                 }
                 if answered || !reported {
                     reported = true;
@@ -129,6 +130,11 @@ impl Network {
                 }
                 network.handle.clear_avatar(id);
                 sleep(poll).await;
+            }
+            // The application has closed it, so a search that already runs must not open it again.
+            if used.is_some() {
+                searches.mark_unchanged();
+                network.leave_closed(server, searches).await;
             }
         });
     }
@@ -357,7 +363,7 @@ impl Network {
                 && let Some(_used) = self.use_server(server)
                 && !*stopped.borrow()
             {
-                self.connect(&name, server, &options).await;
+                self.connect(&name, server, &options, &stopped).await;
             }
             // After a minute without an answer the program has probably ended.
             sleep(if silent < 12 { SLOW_POLL } else { 6 * SLOW_POLL }).await;
@@ -366,7 +372,13 @@ impl Network {
 
     /// Returns when the game is gone or a new search has started. Until then the answer of the filter is
     /// remembered.
-    async fn connect(self: &Arc<Self>, name: &str, server: SocketAddr, options: &VrchatOptions) {
+    async fn connect(
+        self: &Arc<Self>,
+        name: &str,
+        server: SocketAddr,
+        options: &VrchatOptions,
+        stopped: &watch::Receiver<bool>,
+    ) {
         let here = is_this_computer(server.ip());
         let Ok(Some(info)) = oscquery::ask(server, "/", "?HOST_INFO", ASK_TIME).await else {
             return;
@@ -377,11 +389,22 @@ impl Network {
         let is_known = |c: &blendshape_router_core::ConnectionInfo| {
             c.protocol == ProtocolId::VRCHAT && c.address == osc
         };
-        if connections.iter().any(is_known) {
+        let mut searches = self.searches.subscribe();
+        if let Some(known) = connections.iter().find(|c| is_known(c)) {
+            while !self.is_gone(known.id) {
+                if *stopped.borrow() {
+                    return;
+                }
+                sleep(options.avatar_poll).await;
+            }
+            // After its end it stays closed, like one that was found.
+            searches.mark_unchanged();
+            return self.leave_closed(server, searches).await;
+        }
+        if *stopped.borrow() {
             return;
         }
         let request = self.handle.request(ProtocolId::VRCHAT, name.into(), osc, here);
-        let mut searches = self.searches.subscribe();
         let (sender, answer) = oneshot::channel();
         self.handle.ask(request.clone(), move |decision| drop(sender.send(decision)));
         let decision = match tokio::time::timeout(Handle::CALLBACK_TIME, answer).await {
@@ -389,6 +412,10 @@ impl Network {
             Ok(Err(_)) => return, // The router is shut down.
             Err(_) => Err(Handle::no_answer()),
         };
+        // After a stop nobody waits for the answer.
+        if *stopped.borrow() {
+            return;
+        }
         if self.handle.is_allowed(&request, decision) {
             match open(&self.handle, name, osc, Some(server), options) {
                 Ok((id, game)) => {
@@ -404,6 +431,11 @@ impl Network {
                 Err(error) => self.handle.report(&request, EventKind::Failed, Some(&error)),
             }
         }
+        self.leave_closed(server, searches).await;
+    }
+
+    /// Returns when the game is gone or a new search has started.
+    async fn leave_closed(&self, server: SocketAddr, mut searches: watch::Receiver<()>) {
         let mut failures = 0;
         while failures < 2 && !self.handle.is_closed() {
             tokio::select! {

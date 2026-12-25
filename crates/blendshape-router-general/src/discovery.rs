@@ -54,7 +54,7 @@ enum State {
     /// The filter of the application thinks since this moment.
     Asked(Instant, ConnectionRequest),
     Open(ConnectionId, Arc<AtomicBool>),
-    /// Refused, or closed by the application. The last time when the receiver was heard.
+    /// Refused, or closed by the application, whoever has opened it. The last time when the receiver was heard.
     Closed(Instant),
 }
 
@@ -205,6 +205,18 @@ impl Active {
     fn look_after(&self) {
         let Ok(open) = self.handle.connections() else { return };
         let mut known = lock(&self.known);
+        // Also what the application has connected by its address: after its end it must stay closed like the others.
+        // The receiver itself may be silent as long as it gets a face.
+        for connection in open.iter().filter(|c| c.protocol == self.kind.protocol) {
+            let is_same = |s: &State| matches!(s, State::Open(id, _) if *id == connection.id);
+            if !known.values().any(is_same) {
+                let state = known.entry(receiver(connection.address));
+                let state = state.or_insert(State::Closed(Instant::now()));
+                if matches!(state, State::Closed(_)) {
+                    *state = State::Open(connection.id, Arc::default());
+                }
+            }
+        }
         let forget = FORGET + self.kind.silence;
         known.retain(|_, state| match state {
             State::Asked(since, request) if since.elapsed() >= Handle::CALLBACK_TIME => {

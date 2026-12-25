@@ -379,6 +379,47 @@ fn a_signed_output_goes_to_the_other_side_without_frames() {
     assert!(packets <= 10, "{packets}");
 }
 
+/// Messages of the application wake the thread more often than the smoothing makes a step.
+#[test]
+fn own_messages_do_not_stop_the_smoothing() {
+    let router = Router::new();
+    let source = router.add_source(&[JawRight, JawLeft]).unwrap();
+    let recorder = Recorder::default();
+    let id = recorder.open(&router, Delivery::Changes, SolverMode::Smooth);
+    router.configure(id, ConnectionConfig::new().with_smoothing(0.0, 5.0).unwrap()).unwrap();
+    router.submit(source, &[1.0, 0.0]).unwrap();
+    wait_for("the right side", || recorder.last(SIDE).is_some_and(|v| v > 0.999));
+    // The last frame. The way to the other side takes 0.4 s.
+    router.submit(source, &[0.0, 1.0]).unwrap();
+    let handle = router.internal_handle();
+    wait_for("the left side", || {
+        handle.work(id, &[]).unwrap();
+        recorder.last(SIDE).unwrap() < -0.999
+    });
+}
+
+/// "No data" is not a frame: the time goes on and does not start again from the last frame.
+#[test]
+fn the_time_goes_on_after_clear() {
+    let router = Router::new();
+    let source = router.add_source(&[JawOpen]).unwrap();
+    let recorder = Recorder::default();
+    recorder.open(&router, Delivery::EveryFrame, SolverMode::Graph);
+    router.submit(source, &[0.5]).unwrap();
+    wait_for("the face", || recorder.last(JAW) == Some(0.5));
+    millis(800);
+    router.clear_all().unwrap();
+    wait_for("the neutral face", || recorder.last(JAW) == Some(0.0));
+    millis(400);
+    let sent = recorder.all();
+    let first = sent.iter().find(|s| s.value(JAW) == Some(0.5)).unwrap();
+    for packet in sent.iter().filter(|s| s.at > first.at) {
+        let time = (packet.time.as_nanos() - first.time.as_nanos()) as f64 / 1e9;
+        let real = (packet.at - first.at).as_secs_f64();
+        assert!((time - real).abs() < 0.2, "{time} s instead of {real} s");
+    }
+}
+
 #[test]
 fn errors_of_sending_are_reported_once_and_repaired() {
     let router = Router::new();
@@ -715,6 +756,39 @@ fn a_new_avatar_during_the_answer() {
     // "b" was already gone when its turn came.
     assert_eq!(*calls.lock().unwrap(), ["a", "c"]);
     assert_eq!(game.errors(), []);
+}
+
+/// A test that is started while the avatar changes belongs to the old avatar. It must end with it, otherwise
+/// the new one would not get the face.
+#[test]
+fn a_test_does_not_outlive_its_avatar() {
+    let game = Game::new();
+    let message = |tag, output| Message { tag, output, show: Show::Numbers };
+    let mut started = 0;
+    for round in 0..60 {
+        // Only the old avatar has a tongue.
+        let messages = vec![message(0, JAW), message(1, TONGUE)];
+        let layout = Layout { messages, ..Layout::default() };
+        game.handle().set_avatar(game.id, "old", layout);
+        let (router, id) = (game.router.clone(), game.id);
+        let test = std::thread::spawn(move || router.start_test(id, TONGUE));
+        // Another moment of the start in every round.
+        let moment = Instant::now() + Duration::from_micros(round * 10);
+        while Instant::now() < moment {
+            std::hint::spin_loop();
+        }
+        game.avatar("new");
+        match test.join().unwrap() {
+            Ok(()) => started += 1,
+            Err(error) => assert_eq!(error.code(), ErrorCode::NotFound),
+        }
+        millis(10);
+        game.recorder.take();
+        // Longer than two steps of a test.
+        millis(40);
+        assert_eq!(game.recorder.last(TONGUE), None, "round {round}");
+    }
+    assert!(started > 0, "the avatar was always faster");
 }
 
 /// Methods of the library inside of a callback, even the shutdown.

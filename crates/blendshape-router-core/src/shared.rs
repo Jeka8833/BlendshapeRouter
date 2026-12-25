@@ -258,6 +258,13 @@ impl Shared {
         }
     }
 
+    /// Gives the inputs to all connections after a part of them was cleared.
+    pub(crate) fn spread_cleared(state: &State) {
+        if let Some((inputs, _)) = state.input.current() {
+            state.connections.values().for_each(|connection| connection.link.clear(inputs));
+        }
+    }
+
     // ---- Settings and avatars.
 
     pub(crate) fn configure(
@@ -393,16 +400,21 @@ impl Shared {
     pub(crate) fn start_test(&self, id: ConnectionId, output: OutputId) -> Result<()> {
         let task = self.with(id, |c| {
             let layout = c.layout.clone()?;
-            Some((c.formulas?, layout, c.config.clone(), c.link.clone()))
+            Some((c.formulas?, layout, c.config.clone(), c.avatar_version))
         })?;
-        let Some((formulas, layout, config, link)) = task else {
+        let Some((formulas, layout, config, avatar)) = task else {
             return Err(Error::new(ErrorCode::Unsupported, "there is no avatar yet"));
         };
         if !layout.messages.iter().any(|m| m.output == output) {
             return Err(Error::new(ErrorCode::NotFound, "the connection has no such output"));
         }
-        link.start_test(View::new_test(formulas, &layout, &config, output)?);
-        Ok(())
+        let view = View::new_test(formulas, &layout, &config, output)?;
+        // The avatar can have changed meanwhile. A new one stops a test, so this one has already ended.
+        self.with(id, |c| {
+            if c.avatar_version == avatar {
+                c.link.start_test(view);
+            }
+        })
     }
 
     // ---- Callbacks.

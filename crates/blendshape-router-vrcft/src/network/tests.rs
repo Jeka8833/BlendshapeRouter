@@ -6,7 +6,7 @@ use blendshape_router_core::{
 };
 use serde_json::json;
 use std::collections::HashMap;
-use std::sync::atomic::Ordering::SeqCst;
+use std::sync::atomic::{AtomicBool, Ordering::SeqCst};
 use std::thread::sleep;
 use std::time::Instant;
 use vrchat_osc::rosc;
@@ -585,6 +585,63 @@ fn a_new_search_asks_again() {
     third.send(true).unwrap();
     let _fourth = search();
     wait_for("the game after a new search", 8, is_open);
+}
+
+/// The search is stopped while the filter thinks: its answer comes too late.
+#[test]
+fn a_stopped_search_opens_nothing() {
+    let game = FakeGame::new();
+    game.wear("avtr_1", &["v2/JawOpen"]);
+    let router = Router::new();
+    let (asked, answered) = (Arc::new(AtomicBool::new(false)), Arc::new(AtomicBool::new(false)));
+    let (ask, answer) = (asked.clone(), answered.clone());
+    router
+        .set_connection_filter(move |_| {
+            ask.store(true, SeqCst);
+            sleep(Duration::from_millis(500));
+            answer.store(true, SeqCst);
+            Ok(Decision::Allow)
+        })
+        .unwrap();
+    let network = Network::of(&router.internal_handle()).unwrap();
+    let stop = network.follow_for_test([("a game".into(), game.http)].into_iter(), graph());
+    wait_for("the question", 5, || asked.load(SeqCst));
+    stop.send(true).unwrap();
+    wait_for("the answer", 5, || answered.load(SeqCst));
+    sleep(Duration::from_millis(300));
+    assert!(router.connections().unwrap().is_empty());
+    assert!(router.poll_events(100).is_empty());
+}
+
+/// The search must not open a connection again that the application has opened by its address and closed.
+#[test]
+fn a_connection_by_address_stays_closed() {
+    std::thread::scope(|scope| {
+        for with_oscquery in [true, false] {
+            scope.spawn(move || {
+                let game = FakeGame::new();
+                game.wear("avtr_1", &["v2/JawOpen"]);
+                let router = Router::new();
+                let oscquery = with_oscquery.then_some(game.http);
+                let id = connect_vrchat(&router, game.osc, oscquery, graph()).unwrap();
+                let network = Network::of(&router.internal_handle()).unwrap();
+                let search =
+                    || network.follow_for_test([("a game".into(), game.http)].into_iter(), graph());
+                let first = search();
+                sleep(Duration::from_millis(500));
+                assert_eq!(router.connections().unwrap().len(), 1);
+                router.disconnect(id).unwrap();
+                // Longer than the pause between two questions.
+                sleep(Duration::from_millis(6500));
+                assert!(router.connections().unwrap().is_empty(), "OSCQuery: {with_oscquery}");
+                first.send(true).unwrap();
+                let _second = search();
+                wait_for("the game after a new search", 8, || {
+                    !router.connections().unwrap().is_empty()
+                });
+            });
+        }
+    });
 }
 
 /// The whole discovery with real mDNS.

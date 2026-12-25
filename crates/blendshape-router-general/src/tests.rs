@@ -638,6 +638,36 @@ fn one_program_with_two_addresses_gets_one_connection() {
     assert!(addresses().is_empty());
 }
 
+/// The discovery must not open a connection again that the application has opened by its address and closed.
+#[test]
+fn a_connection_by_address_stays_closed() {
+    // While a program gets a face, it does not tell about itself: then it is heard only after the end.
+    for heard_before in [true, false] {
+        let router = Router::new();
+        let port = free_port();
+        let options = FoxyfaceOptions::new().with_discovery_port(port);
+        discover_foxyface(&router, options.clone()).unwrap();
+        let to = SocketAddr::from(([127, 0, 0, 1], free_port()));
+        let id = connect_foxyface(&router, to, FoxyfaceOptions::new()).unwrap();
+        let text = format!(r#"{{"Port":{}}}"#, to.port());
+        if heard_before {
+            announce(&text, port);
+        }
+        sleep(Duration::from_millis(300));
+        assert_eq!(router.connections().unwrap().len(), 1);
+        router.disconnect(id).unwrap();
+        for _ in 0..5 {
+            announce(&text, port);
+            sleep(Duration::from_millis(100));
+        }
+        assert!(router.connections().unwrap().is_empty(), "heard before: {heard_before}");
+        // Only a new discovery opens it.
+        discover_foxyface(&router, options).unwrap();
+        announce(&text, port);
+        wait_for("the connection", 2, || router.connections().unwrap().len() == 1);
+    }
+}
+
 #[test]
 fn the_filter_decides() {
     let router = Router::new();

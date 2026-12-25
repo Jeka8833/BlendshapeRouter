@@ -56,7 +56,7 @@ impl Router {
     pub fn clear(&self, parameters: &[Parameter]) -> Result<()> {
         let mut state = self.shared.state()?;
         state.input.clear(parameters);
-        Shared::spread(&state);
+        Shared::spread_cleared(&state);
         Ok(())
     }
 

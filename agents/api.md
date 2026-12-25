@@ -22,7 +22,7 @@ A connection is a number (`ulong`, `long`, `int`), a source too (`uint`, `int`, 
 | `config(connection)`, `configure(connection, config)` | Reads and replaces the settings, at any moment |
 | `start_test(connection, output)`, `stop_test(connection)` | Moves one output by itself, the others stay neutral |
 | `diagnostics(connection)` | Counters: `frames`, `skipped_frames`, `packets`, `send_errors`, `solver_failures` |
-| `disconnect(connection)` | Closes it. A program that was found is not opened again while it stays visible, only by `connect_*` or a new `discover_*` |
+| `disconnect(connection)` | Closes it. While the program stays visible, a discovery that already runs does not open it again, also if it was opened by `connect_*`: only `connect_*` or a new `discover_*` does |
 | `poll_events(maximum)` | Takes the oldest events. The queue keeps the newest 1024 |
 | `osc_nodes`, `osc_write`, `osc_write_unchecked`, async `osc_read(connection, address, timeout_ms)` | Any address of VRChat. `osc_write` checks address, type and access; several messages in one call; `AddressInUse` if the face data controls the address |
 | `shutdown()` | Stops everything, at most 1 s. Later calls give `Closed`, only `poll_events` still gives what is left |

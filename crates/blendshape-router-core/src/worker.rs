@@ -28,7 +28,7 @@ pub struct PacketMessage {
 #[derive(Debug, Default)]
 pub(crate) struct Slot {
     inputs: Inputs,
-    /// Time of the inputs. `None`: there was no data yet.
+    /// Time of a frame that the worker has not taken yet.
     time: Option<Timestamp>,
     /// The worker has not taken the inputs yet.
     fresh: bool,
@@ -79,12 +79,20 @@ impl Link {
 
     /// Replaces the last inputs. A frame that was not taken is skipped.
     pub(crate) fn submit(&self, inputs: &Inputs, time: Timestamp) {
+        self.replace(inputs, Some(time));
+    }
+    /// The last inputs without what the application has cleared. It is not a frame, so the time goes on.
+    pub(crate) fn clear(&self, inputs: &Inputs) {
+        self.replace(inputs, None);
+    }
+    fn replace(&self, inputs: &Inputs, time: Option<Timestamp>) {
         self.tell(|slot| {
             if slot.fresh {
                 self.skipped_frames.fetch_add(1, Relaxed);
             }
             slot.inputs.clone_from(inputs);
-            (slot.time, slot.fresh) = (Some(time), true);
+            slot.time = time.or(slot.time);
+            slot.fresh = true;
         });
     }
     /// The avatar has changed: nothing is sent until `use_view`. The callback must answer until
@@ -123,7 +131,12 @@ impl Link {
     pub(crate) fn work(&self, foreign: &[u32]) {
         self.tell(|slot| {
             slot.work = true;
-            slot.foreign.extend(foreign);
+            // An application can write the same address many times per second, for hours.
+            for tag in foreign {
+                if !slot.foreign.contains(tag) {
+                    slot.foreign.push(*tag);
+                }
+            }
         });
     }
     pub(crate) fn close(&self) {
@@ -255,7 +268,7 @@ impl Run {
         if fresh {
             self.inputs.clone_from(&slot.inputs);
         }
-        let time = slot.time;
+        let time = slot.time.take();
         let (view, test) = (slot.view.take(), slot.test.take());
         let smoothing = slot.smoothing.take();
         let work = std::mem::take(&mut slot.work);
@@ -300,7 +313,7 @@ impl Run {
             }
             None => {}
         }
-        if fresh && let Some(time) = time {
+        if let Some(time) = time {
             if self.frame.is_none() {
                 // Until now the receiver got something else.
                 self.start_again();
@@ -402,14 +415,16 @@ impl Run {
                 if fresh || again || smoothing && between(self.last_step, now) >= STEP {
                     active.view.calculate(&self.inputs, moved);
                     due = active.cache.frame(&active.view, now);
+                    // Not without a calculation: messages of the application wake the thread too.
+                    self.last_step = now;
                 } else if silent >= STOPPED {
                     due = active.cache.tick(now);
                 }
-                self.last_step = now;
                 let failures = self.old_failures + active.view.failures();
                 self.worker.link.solver_failures.store(failures, Relaxed);
                 if due {
-                    // A new frame has not waited, so here its time is exactly the given one. `send` can move it.
+                    // A new frame has not waited, so here its time is exactly the given one. After `clear` the time goes on.
+                    // `send` can move it.
                     let time = if self.worker.kind == Delivery::EveryFrame { moved } else { time };
                     let reason = if fresh { Reason::Frame } else { Reason::Repeat };
                     self.send(&mut active, time, now, reason);
@@ -516,6 +531,17 @@ mod tests {
         let off = [OutputId::new(1)].into_iter().filter(|_| !is_on);
         let config = config.with_disabled(off, OutputPart::Whole, DisableMode::Remove);
         View::new(&FORMULAS, layout, &config).unwrap()
+    }
+
+    /// The application can move a disabled output by itself for hours, many times per second.
+    #[test]
+    fn own_values_do_not_fill_the_memory() {
+        let link = Link::default();
+        for _ in 0..1000 {
+            link.work(&[3, 5]);
+            link.work(&[5, 5, 7]);
+        }
+        assert_eq!(lock(&link.slot).foreign, [3, 5, 7]);
     }
 
     /// Without outputs the thread must sleep until there is news, not turn around as fast as it can.
