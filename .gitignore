@@ -5,3 +5,17 @@
 obj/
 __pycache__/
 jni_glue.*
+
+# Files of IDEs
+.idea/
+*.iml
+.vscode/
+.vs/
+*.user
+*.suo
+.fleet/
+.zed/
+.settings/
+.classpath
+.project
+*.swp
