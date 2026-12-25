@@ -98,7 +98,13 @@ pub(crate) fn layout(parameters: &[(&str, &[OscType])]) -> Layout {
     let lids = lids.filter(|pair| pair.iter().all(has));
     let replaced =
         lids.map(|pair| (VrchatOutput::NativeEyesClosedAmount.into(), pair.into())).collect();
-    Layout { messages, replaced }
+    // Without them VRChat blinks and looks around by itself, after 10 s. Zeros from a tracker that sees only the
+    // mouth would stop that.
+    let only_with_data =
+        [VrchatOutput::NativeEyesClosedAmount, VrchatOutput::NativeLeftRightPitchYaw]
+            .map(OutputId::from)
+            .into();
+    Layout { messages, replaced, only_with_data }
 }
 
 fn find(address: &str, types: &[OscType]) -> Option<(&'static OutputFormula, Part)> {

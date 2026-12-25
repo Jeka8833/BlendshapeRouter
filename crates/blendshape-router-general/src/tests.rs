@@ -752,6 +752,41 @@ fn the_variant_of_facemotion3d() {
     assert!(has("jawOpen-0|"));
     switch.store(true, SeqCst);
     assert!(has("jawOpen&0|"));
+    // The way for a discovery that finds the connection already open.
+    let id = router.connections().unwrap()[0].id;
+    let same = router.internal_handle().extension::<AtomicBool>(id).unwrap();
+    assert!(Arc::ptr_eq(&same, &switch));
+}
+
+/// A connection keeps its switch when the discovery starts again, and the one by address has it too.
+#[test]
+fn a_new_discovery_can_change_the_variant() {
+    for by_address in [false, true] {
+        let router = Router::new();
+        let port = free_port();
+        let options = IfacialmocapOptions::new().with_discovery_port(port);
+        let text = "iFacialMocap_sahuasouryya9218sauhuiayeta91555dy3719";
+        let v2 = format!("{text}|sendDataVersion=v2");
+        if by_address {
+            connect_ifacialmocap(&router, ([127, 0, 0, 1], 49983).into(), options.clone()).unwrap();
+        } else {
+            discover_ifacialmocap(&router, options.clone()).unwrap();
+            announce(&v2, port);
+        }
+        wait_for("the connection", 2, || !router.connections().unwrap().is_empty());
+        discover_ifacialmocap(&router, options).unwrap();
+        let id = router.connections().unwrap()[0].id;
+        let switch = router.internal_handle().extension::<AtomicBool>(id).unwrap();
+        assert!(switch.load(SeqCst));
+        for (text, facemotion3d) in [(text, false), (&v2, true), (text, false)] {
+            wait_for("the other variant", 2, || {
+                announce(text, port);
+                sleep(Duration::from_millis(20));
+                switch.load(SeqCst) == facemotion3d
+            });
+        }
+        assert_eq!(router.connections().unwrap().len(), 1);
+    }
 }
 
 /// From `submit` to the received packet, all protocols at the same time.

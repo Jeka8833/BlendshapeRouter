@@ -132,7 +132,9 @@ impl InputState {
         let mut pupils_changed = false;
         for (parameter, values) in split(parameters, values) {
             let index = parameter as usize;
-            let chain = self.running[index].as_mut();
+            // A filter would turn "no data" into a small pupil, and the limits would remember it for ever.
+            let no_data = PUPILS.contains(&parameter) && values[0] <= 0.0;
+            let chain = self.running[index].as_mut().filter(|_| !no_data);
             // An own step could return a number that is not finite. Then the old value stays.
             let mut accepted = true;
             if let Some(new) = quaternion(values) {
@@ -200,8 +202,13 @@ impl InputState {
     /// Calculates what was not given from what was given.
     fn complete(&mut self) {
         let mut inputs = self.given.clone();
+        inputs.known = self.present;
         for eye in &EYES {
             let index = eye.rotation as usize;
+            let known = self.present[index] || eye.look.iter().any(|p| self.present[*p as usize]);
+            for parameter in eye.look.into_iter().chain([eye.rotation]) {
+                inputs.known[parameter as usize] = known;
+            }
             let [up, down, right, left] = eye.look.map(Variable::Parameter);
             // The rotation is above the four numbers.
             let gaze = if self.present[index] {
@@ -492,5 +499,41 @@ mod tests {
         assert_eq!(dilation(&state), 0.0);
         state.clear(&[PupilDiameterRight]);
         assert_eq!(dilation(&state), 0.5);
+    }
+
+    /// 0 is "no data", so a filter must not see it as a pupil that gets smaller.
+    #[test]
+    fn a_blink_does_not_change_the_limits_of_a_filtered_pupil() {
+        /// Moves half of the way.
+        #[derive(Clone, Default)]
+        struct Half(Option<f64>);
+        impl crate::Step<f64> for Half {
+            fn apply(&mut self, value: f64, _: Timestamp) -> f64 {
+                let last = self.0.unwrap_or(value);
+                *self.0.insert((last + value) / 2.0)
+            }
+        }
+        let pupils = [PupilDiameterLeft, PupilDiameterRight];
+        let (mut state, ids) = state(&[&pupils]);
+        state.set_chain(&pupils, Chain::new().number(Half::default())).unwrap();
+        let mut time = 0;
+        let mut show = |diameter: f32, count: usize| {
+            for _ in 0..count {
+                time += 1;
+                state.submit(ids[0], at(time), &[diameter; 2]).unwrap();
+            }
+            (get(&state, PupilDiameterLeft), state.inputs().get(Variable::PupilDilation))
+        };
+        show(0.25, 1);
+        show(0.75, 60);
+        let near = |a: (f64, f64), b: (f64, f64)| {
+            assert!((a.0 - b.0).abs() + (a.1 - b.1).abs() < 1e-6, "{a:?}, not {b:?}");
+        };
+        near(show(0.5, 60), (0.5, 0.5));
+        // The diameter is 0 at once, the dilation stays.
+        near(show(0.0, 1), (0.0, 0.5));
+        near(show(0.0, 9), (0.0, 0.5));
+        near(show(0.5, 1), (0.5, 0.5));
+        near(show(0.25, 60), (0.25, 0.0));
     }
 }

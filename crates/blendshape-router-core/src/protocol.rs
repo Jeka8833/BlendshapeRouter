@@ -107,12 +107,18 @@ impl Setup {
         self.fits = fits;
         self
     }
+    /// Only for the protocol crates of this project: `Handle::extension` gives this object back.
+    #[doc(hidden)]
+    pub fn internal_extension(mut self, extension: Arc<dyn Any + Send + Sync>) -> Self {
+        self.extension = Some(extension);
+        self
+    }
     /// Only for the protocol crates of this project: the messages come later from
-    /// `Handle::set_avatar`, and the extension is given back by `Handle::extension`.
+    /// `Handle::set_avatar`. With the extension like [`Setup::internal_extension`].
     #[doc(hidden)]
     pub fn internal_by_avatar(mut self, extension: Arc<dyn Any + Send + Sync>) -> Self {
-        (self.by_avatar, self.extension) = (true, Some(extension));
-        self
+        self.by_avatar = true;
+        self.internal_extension(extension)
     }
     /// Sets the name.
     pub fn with_name(mut self, name: impl Into<String>) -> Self {

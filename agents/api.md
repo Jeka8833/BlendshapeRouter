@@ -62,9 +62,13 @@ numbers of the frame rate go together: `with_frame_rate(30000, 1001)`. The times
 tracker: that is for filters.
 
 **Disabling.** `OutputPart` Whole, Upper or Lower: one side of an output that goes from -1 to 1. `DisableMode` Replace: the other outputs imitate the movement. Remove: it disappears. An output without two sides gives `Unsupported` for a half.
-`with_enabled` brings outputs back.
+`with_enabled` brings outputs back. An output of another protocol gives `NotFound`, in both lists.
 
-**Eyelids of VRChat.** `Output.VRC_NATIVE_EYES_CLOSED_AMOUNT`, one value for both eyes, is off by itself while the avatar has a parameter for each eyelid. `with_enabled([...])` sends it always.
+**Eyelids of VRChat.** `Output.VRC_NATIVE_EYES_CLOSED_AMOUNT`, one value for both eyes, is off by itself while the avatar has a parameter for each eyelid. `with_enabled([...])` sends it also then.
+
+**Eyes of VRChat without data.** `VRC_NATIVE_EYES_CLOSED_AMOUNT` and `VRC_NATIVE_LEFT_RIGHT_PITCH_YAW` are sent only while there is data for them: `EyeClosed*` for the first, `EyeRotation*` or `EyeLook*` for the second. VRChat blinks and looks around by itself
+after 10 s without them, so a tracker of the mouth alone does not stop the eyes. They stay in `outputs(connection)`. After `clear` the eyes become neutral, then nothing follows. `VrchatCalculator` always gives a number for them: a program that sends OSC
+itself must leave these two addresses out while it has no data for the eyes. 0 is data: do not submit parameters that the tracker does not have.
 
 ## Steps of a chain
 

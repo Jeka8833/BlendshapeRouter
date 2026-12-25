@@ -122,12 +122,17 @@ pub struct Inputs {
     values: [f64; NUMBERS + DERIVED.len()],
     /// Head, right eye, left eye: the order of the parameters.
     pub(crate) rotations: [Rotation; 3],
+    /// Whether the application has given data for a parameter. The look of an eye counts as a whole.
+    pub(crate) known: [bool; Parameter::ALL.len()],
 }
 
 impl Default for Inputs {
     fn default() -> Self {
-        let mut inputs =
-            Self { values: [0.0; NUMBERS + DERIVED.len()], rotations: [Rotation::IDENTITY; 3] };
+        let mut inputs = Self {
+            values: [0.0; NUMBERS + DERIVED.len()],
+            rotations: [Rotation::IDENTITY; 3],
+            known: [false; Parameter::ALL.len()],
+        };
         inputs.set(Variable::PupilDilation, Variable::PupilDilation.neutral());
         inputs
     }

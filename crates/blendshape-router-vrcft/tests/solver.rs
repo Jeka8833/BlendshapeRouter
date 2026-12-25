@@ -236,6 +236,8 @@ fn settings_that_do_not_fit_are_errors() {
     assert_eq!(error(&half(V2JawOpen.into())), ErrorCode::Unsupported);
     assert_eq!(error(&half(V2EyeOpenLeft.into())), ErrorCode::Unsupported);
     assert_eq!(error(&half(OutputId::new(3000))), ErrorCode::NotFound);
+    let enabled = ConnectionConfig::new().with_enabled([OutputId::new(3000)]);
+    assert_eq!(error(&enabled), ErrorCode::NotFound);
     assert!(Calculator::new(VrchatOutput::formulas(), &[], &half(V2JawX.into())).is_ok());
 }
 

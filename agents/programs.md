@@ -34,7 +34,7 @@ What the user has to switch on, and what the code has to do. "Tried" means in th
 router.connect_ifacialmocap("127.0.0.1:49983", IfacialmocapOptions.defaults().with_facemotion3d(False))
 ```
 
-- `facemotion3d` chooses between two ways to write numbers. Warudo needs `False`; with the default `True` its head moves and the face stands still. Discovery finds it out by itself.
+- `facemotion3d` chooses between two ways to write numbers. Warudo needs `False`; with the default `True` its head moves and the face stands still. Discovery finds it out by itself, also for a connection that was opened by its address.
 - On the same computer use the address: the receiver and the discovery need the same port 49983. If it is taken, `discover_ifacialmocap` fails with `Network`.
 - On another computer: `discover_ifacialmocap`, a connection filter, and in the receiver the IP address of the computer with the tracker, where it asks for the iPhone.
 - Warudo brings the character back to the middle some seconds after the head was moved to the side. That is Warudo.

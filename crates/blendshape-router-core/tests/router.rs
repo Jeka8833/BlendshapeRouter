@@ -939,3 +939,76 @@ fn a_test_takes_an_own_address() {
     game.router.stop_test(game.id).unwrap();
     wait_for("the neutral value", || game.recorder.last(SIDE) == Some(0.0));
 }
+
+/// A receiver that moves something by itself while it gets nothing, as VRChat with the eyes.
+#[test]
+fn an_output_that_needs_data_is_silent_without_it() {
+    let game = Game::new();
+    let message = |tag, output| Message { tag, output, show: Show::Numbers };
+    let messages = vec![message(0, JAW), message(2, TONGUE)];
+    let layout = Layout { messages, only_with_data: vec![TONGUE], ..Layout::default() };
+    let graph = || ConnectionConfig::new().with_mode(SolverMode::Graph);
+    game.router.configure(game.id, graph()).unwrap();
+    game.handle().set_avatar(game.id, "a", layout);
+    let last = || game.recorder.last(TONGUE);
+    let silent = |what: &str| {
+        game.recorder.take();
+        millis(400);
+        assert_eq!(last(), None, "{what}");
+        assert!(game.recorder.last(JAW).is_some(), "{what}: the others go on");
+    };
+    wait_for("the face", || game.recorder.last(JAW) == Some(0.5));
+    assert_eq!(last(), None);
+    silent("no data");
+
+    let source = game.router.add_source(&[TongueOut]).unwrap();
+    game.router.submit(source, &[0.75]).unwrap();
+    wait_for("the data", || last() == Some(0.75));
+    game.recorder.take();
+    wait_for("the refresh", || last() == Some(0.75));
+    // New settings do not disturb it.
+    let config = graph().with_disabled([JAW], OutputPart::Whole, DisableMode::Remove);
+    game.recorder.take();
+    game.router.configure(game.id, config).unwrap();
+    millis(200);
+    game.router.configure(game.id, graph()).unwrap();
+    millis(200);
+    let all = game.recorder.all();
+    assert!(all.iter().flat_map(|s| &s.values).all(|v| v.0 != TONGUE || v.1 == 0.75), "{all:?}");
+
+    // No data again: neutral with repeats, then nothing.
+    game.recorder.take();
+    game.router.clear(&[TongueOut]).unwrap();
+    millis(200);
+    let all = game.recorder.take();
+    let sent: Vec<_> = all.iter().flat_map(|s| &s.values).filter(|v| v.0 == TONGUE).collect();
+    assert!(sent.len() >= 3 && sent.iter().all(|v| v.1 == 0.0), "{sent:?}");
+    silent("after clear");
+    // 0 is data.
+    game.router.submit(source, &[0.0]).unwrap();
+    wait_for("the zero", || last() == Some(0.0));
+    game.router.clear(&[TongueOut]).unwrap();
+    millis(200);
+
+    // A test of another output leaves it alone, its own test moves it.
+    game.recorder.take();
+    game.router.start_test(game.id, JAW).unwrap();
+    millis(300);
+    assert_eq!(last(), None);
+    game.router.start_test(game.id, TONGUE).unwrap();
+    wait_for("the test", || last().is_some_and(|v| v > 0.5));
+    game.router.stop_test(game.id).unwrap();
+    wait_for("neutral after the test", || last() == Some(0.0));
+    millis(200);
+    silent("after the test");
+
+    // The data goes away together with the start of a test: it must not keep the last value.
+    game.router.submit(source, &[0.75]).unwrap();
+    wait_for("the data", || last() == Some(0.75));
+    game.router.clear(&[TongueOut]).unwrap();
+    game.router.start_test(game.id, JAW).unwrap();
+    wait_for("neutral during the test", || last() == Some(0.0));
+    game.router.stop_test(game.id).unwrap();
+    millis(200);
+    silent("at the end");
+}

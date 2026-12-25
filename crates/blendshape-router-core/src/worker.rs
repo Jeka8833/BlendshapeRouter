@@ -190,14 +190,24 @@ struct Run {
     broken: bool,
 }
 
-/// `view` comes after `old`: what it does not send becomes neutral, also what `old` had not finished.
-fn hand_over(old: Active, view: &View, cache: &mut Cache) {
+/// Whether the view sends this message now.
+fn is_sent(view: &View, tag: u32) -> bool {
+    view.messages().iter().enumerate().any(|(k, m)| m.tag == tag && !view.is_absent(k))
+}
+
+/// `view` comes after `old`: what it does not send becomes neutral.
+fn leave(old: &Active, view: &View, cache: &mut Cache) {
     let neutral: Vec<f32> = old.view.neutral().collect();
-    let is_sent = |tag| view.messages().iter().any(|m| m.tag == tag);
-    let gone = old.view.messages().iter().filter(|m| !is_sent(m.tag));
-    cache.leave(gone.map(|m| (*m, neutral[m.start..m.start + m.count].to_vec())));
+    let messages = old.view.messages().iter().enumerate();
+    let gone = messages.filter(|(k, m)| old.cache.is_in_use(*k) && !is_sent(view, m.tag));
+    cache.leave(gone.map(|(_, m)| (*m, neutral[m.start..m.start + m.count].to_vec())));
+}
+
+/// The same, also with what `old` had not finished.
+fn hand_over(old: Active, view: &View, cache: &mut Cache) {
+    leave(&old, view, cache);
     cache.take_leaving(old.cache);
-    cache.forget_leaving(is_sent);
+    cache.forget_leaving(|tag| is_sent(view, tag));
 }
 
 /// Why a packet is sent.
@@ -299,10 +309,13 @@ impl Run {
             active.view.calculator().set_smoothing(gain, drift);
         }
         match test {
-            Some(NewTest::Start(view)) => {
+            Some(NewTest::Start(mut view)) => {
+                view.find_absent(&self.inputs);
                 let mut cache = self.new_cache(&view);
                 if let Some(old) = self.test.take() {
                     hand_over(old, &view, &mut cache);
+                } else if let Some(active) = &self.active {
+                    leave(active, &view, &mut cache);
                 }
                 self.test = Some(Active { view: *view, cache });
                 (self.test_start, self.last_test) = (now, None);
@@ -343,7 +356,8 @@ impl Run {
         if let Some(old) = &old {
             self.old_failures += old.view.failures();
         }
-        let NewView::Use { view, same } = new else { return };
+        let NewView::Use { mut view, same } = new else { return };
+        view.find_absent(&self.inputs);
         let mut cache = self.new_cache(&view);
         if let Some(old) = old.filter(|_| same) {
             hand_over(old, &view, &mut cache);
@@ -354,6 +368,9 @@ impl Run {
 
     fn stop_test(&mut self) {
         let Some(test) = self.test.take() else { return };
+        if let Some(active) = &mut self.active {
+            active.view.find_absent(&self.inputs);
+        }
         self.start_again();
         // The tested output can be a disabled one.
         if let Some(Active { view, cache }) = &mut self.active {
@@ -383,7 +400,8 @@ impl Run {
             if self.last_test.is_none_or(|last| between(last, now) >= TEST_STEP) {
                 self.last_test = Some(now);
                 let passed = between(self.test_start, now) % TEST_PERIOD;
-                test.view.calculate_test(passed as f64 / TEST_PERIOD as f64, now);
+                let phase = passed as f64 / TEST_PERIOD as f64;
+                test.view.calculate_test(phase, &self.inputs, now);
                 test.cache.frame(&test.view, now);
                 self.send(&mut test, now, now, Reason::Frame);
             }
@@ -548,10 +566,20 @@ mod tests {
     #[test]
     fn without_outputs_the_thread_sleeps() {
         let (all, none) = (Layout::all(&FORMULAS), Layout::default());
+        let absent = Layout { only_with_data: vec![OutputId::new(1)], ..all.clone() };
         for kind in [Delivery::Changes, Delivery::Snapshot, Delivery::EveryFrame] {
             for has_frame in [false, true] {
                 // An avatar without a face, everything disabled, and everything disabled later.
-                for (layout, was_on) in [(&none, false), (&all, false), (&all, true)] {
+                // Then an output without the data that it needs.
+                for (layout, was_on, is_on) in [
+                    (&none, false, false),
+                    (&all, false, false),
+                    (&all, true, false),
+                    (&absent, false, true),
+                ] {
+                    if is_on && kind != Delivery::Changes {
+                        continue;
+                    }
                     let link = Arc::<Link>::default();
                     let mut run = Run::new(Worker {
                         id: ConnectionId::new(1),
@@ -569,7 +597,7 @@ mod tests {
                         link.submit(&Inputs::default(), Timestamp::now());
                         assert!(run.step());
                     }
-                    link.use_view(view(layout, false), |_| false);
+                    link.use_view(view(layout, is_on), |_| false);
                     assert!(run.step());
                     // What was on becomes neutral, with some repeats.
                     let mut steps = 0;

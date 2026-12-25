@@ -32,6 +32,16 @@ struct State {
     left: u8,
     /// It goes with the next packet. Stays after a failed one.
     due: bool,
+    /// See `View::is_absent`. Then only what the receiver has already got becomes neutral, with the usual
+    /// repeats, and nothing follows.
+    absent: bool,
+}
+
+impl State {
+    /// Nothing is sent, now and later, until there is data.
+    fn is_silent(&self) -> bool {
+        self.absent && self.left == 0 && !self.due
+    }
 }
 
 /// A message that is not sent any more. The receiver would keep its last value forever, so it gets the
@@ -70,11 +80,12 @@ pub(crate) fn between(from: Timestamp, to: Timestamp) -> i64 {
 
 impl Cache {
     pub(crate) fn new(kind: Delivery, refresh: i64, view: &View) -> Self {
+        let state = |k| State { absent: view.is_absent(k), ..State::default() };
         Self {
             kind,
             refresh: refresh.max(STEP),
             sent: view.values().to_vec(),
-            states: vec![State::default(); view.messages().len()],
+            states: (0..view.messages().len()).map(state).collect(),
             left: 0,
             leaving: Vec::new(),
             next: 0,
@@ -107,11 +118,25 @@ impl Cache {
         self.leaving.retain(|l| !forget(l.message.tag));
     }
 
+    /// The receiver has something from the message with this place, or gets it soon.
+    pub(crate) fn is_in_use(&self, message: usize) -> bool {
+        !self.states[message].is_silent()
+    }
+
     /// There are new values. Returns whether a packet has to be sent.
     pub(crate) fn frame(&mut self, view: &View, now: Timestamp) -> bool {
         let times = self.times();
         let mut changed = false;
-        for (message, state) in view.messages().iter().zip(&mut self.states) {
+        for (k, (message, state)) in view.messages().iter().zip(&mut self.states).enumerate() {
+            let was_absent = std::mem::replace(&mut state.absent, view.is_absent(k));
+            if state.absent && !state.known {
+                (state.left, state.due) = (0, false);
+                continue;
+            }
+            if was_absent && !state.absent {
+                state.known = false;
+                self.leaving.retain(|l| l.message.tag != message.tag);
+            }
             let mut numbers = message.start..message.start + message.count;
             if !state.known || numbers.any(|k| view.is_change(k, self.sent[k])) {
                 state.left = times;
@@ -139,7 +164,7 @@ impl Cache {
 
     /// There is nothing to send, now and later.
     pub(crate) fn is_empty(&self) -> bool {
-        self.states.is_empty() && self.leaving.is_empty()
+        self.states.iter().all(State::is_silent) && self.leaving.is_empty()
     }
 
     /// When `tick` has something to do. `None`: nothing was sent yet, or there is nothing to send.
@@ -148,7 +173,7 @@ impl Cache {
         let repeats = self.left > 0 || self.states.iter().any(|s| s.left > 0 || s.due);
         let repeat = (repeats || !self.leaving.is_empty()).then(|| after(last_packet, STEP));
         let refresh = match self.kind {
-            _ if self.states.is_empty() => None,
+            _ if self.states.iter().all(|s| s.absent) => None,
             Delivery::Changes => self.last_refresh.map(|last| after(last, REFRESH_STEP)),
             _ => Some(after(last_packet, self.refresh)),
         };
@@ -178,7 +203,7 @@ impl Cache {
             self.last_refresh = Some(now);
             self.credit += count as f64 * passed as f64 / (self.refresh as f64 * RESERVE);
             while self.credit >= 1.0 && count > 0 {
-                self.states[self.next].due = true;
+                self.states[self.next].due |= !self.states[self.next].absent;
                 self.next = (self.next + 1) % count;
                 // A long pause must not become several rounds at once.
                 self.credit = (self.credit - 1.0).min(count as f64);
@@ -203,7 +228,8 @@ impl Cache {
             if every || state.due {
                 let numbers = message.start..message.start + message.count;
                 self.sent[numbers.clone()].copy_from_slice(&view.values()[numbers]);
-                *state = State { known: true, left: state.left.saturating_sub(1), due: false };
+                (state.known, state.due) = (true, false);
+                state.left = state.left.saturating_sub(1);
             }
         }
         self.left = self.left.saturating_sub(1);

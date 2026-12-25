@@ -68,7 +68,8 @@ macro_rules! options {
 options!(
     /// Settings of iFacialMocap connections.
     IfacialmocapOptions, 250, {
-    /// Sends the Facemotion3D variant. Discovery finds out by itself. Default: true.
+    /// Sends the Facemotion3D variant. Discovery finds out by itself, also for a connection that was opened by its
+    /// address. Default: true.
     with_facemotion3d facemotion3d: bool = true,
     /// Sets the port where receivers are awaited.
     with_discovery_port discovery_port: u16 = 49983,
@@ -139,6 +140,8 @@ fn open_ifacialmocap(
 ) -> Result<ConnectionId> {
     let formulas = IfacialmocapOutput::formulas();
     let setup = setup(ProtocolId::IFACIALMOCAP, address, Delivery::Snapshot, formulas, common);
+    // A discovery that finds the connection already open needs the switch too.
+    let setup = setup.internal_extension(facemotion3d.clone());
     let sender = ifacialmocap::Sender::new(Udp::new(address)?, facemotion3d);
     handle.open(setup.with_name(name), Box::new(sender))
 }

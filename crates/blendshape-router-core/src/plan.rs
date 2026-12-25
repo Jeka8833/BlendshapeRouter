@@ -79,12 +79,18 @@ fn halves(config: &ConnectionConfig, output: OutputId) -> Halves {
 
 /// Checks that the settings fit the outputs.
 pub(crate) fn check(formulas: &Formulas, config: &ConnectionConfig) -> Result<()> {
-    for disabled in config.disabled() {
-        let number = disabled.output.number();
-        let Some(output) = formulas.find(disabled.output) else {
+    let find = |output: OutputId| {
+        formulas.find(output).ok_or_else(|| {
+            let number = output.number();
             let message = format!("the protocol has no output with the number {number}");
-            return Err(Error::new(ErrorCode::NotFound, message));
-        };
+            Error::new(ErrorCode::NotFound, message)
+        })
+    };
+    for enabled in config.enabled() {
+        find(*enabled)?;
+    }
+    for disabled in config.disabled() {
+        let output = find(disabled.output)?;
         if disabled.part != OutputPart::Whole
             && (output.upper.is_empty() || output.lower.is_empty())
         {

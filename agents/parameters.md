@@ -30,7 +30,7 @@ SoftPalateClose, ThroatSwallow, NeckFlexRight, NeckFlexLeft
 | `EyeClosedRight`, `EyeClosedLeft` | 1 | 0 = open, 1 = closed. `EyeWide*` is separate and opens the eye more than usual |
 | `EyeRotationRight`, `EyeRotationLeft` | 4 | The look, a quaternion. The usual way to give a gaze: `gaze_to_quaternion(x, y)` with x to the own right, y up, both -1 to 1, where 1 is 30 degrees |
 | `EyeLookUp*`, `EyeLookDown*`, `EyeLookIn*`, `EyeLookOut*` | 1 | The look as eight shapes, 0 to 1. Only for trackers without a rotation. `In` is towards the nose |
-| `PupilDiameterRight`, `PupilDiameterLeft` | 1 | **Centimetres**, 0 to 1. 4 mm is 0.4. 0 = no data |
+| `PupilDiameterRight`, `PupilDiameterLeft` | 1 | **Centimetres**, 0 to 1. 4 mm is 0.4. 0 = no data, it does not go through the chain |
 | `HeadRotation` | 4 | Quaternion |
 | `HeadPositionX`, `HeadPositionY`, `HeadPositionZ` | 1 | -1 to 1. X to the own right, Y up, Z forward. Protocols with metres get 1 as 0.5 m |
 

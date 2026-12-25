@@ -211,6 +211,48 @@ fn the_native_look_is_pitch_and_yaw() {
     wait_for("the left eye down, the right one to the left", 3, || sent([30.0, 0.0, 0.0, -30.0]));
 }
 
+/// VRChat blinks and looks around by itself after 10 s without data, for the eyelids and the look apart. Zeros of
+/// a tracker without eyes would stop that for ever.
+#[test]
+fn without_eyes_the_native_eyes_get_nothing() {
+    const LIDS: &str = "/tracking/eye/EyesClosedAmount";
+    const LOOK: &str = "/tracking/eye/LeftRightPitchYaw";
+    let game = FakeGame::new();
+    game.wear("avtr_1", &["v2/JawOpen"]);
+    lock(&game.nodes).push((LIDS.into(), "f", 2, json!(null)));
+    lock(&game.nodes).push((LOOK.into(), "ffff", 2, json!(null)));
+    let (router, id) = connected(&game);
+    let count = |address: &str| lock(&game.received).iter().filter(|r| r.0 == address).count();
+    // Longer than the refresh of all values.
+    let after_a_second = || {
+        game.clear();
+        sleep(Duration::from_millis(1300));
+        assert!(game.is("v2/JawOpen", 0.5));
+        [count(LIDS) > 0, count(LOOK) > 0]
+    };
+    wait_for("the face", 3, || game.is("v2/JawOpen", 0.5));
+    assert_eq!([count(LIDS), count(LOOK)], [0, 0]);
+    assert_eq!(after_a_second(), [false, false]);
+    assert_eq!(router.outputs(id).unwrap().len(), 3);
+    // The eyelids alone, then also the look of one eye.
+    let lids = router.add_source(&[Parameter::EyeClosedLeft]).unwrap();
+    router.submit(lids, &[1.0]).unwrap();
+    assert_eq!(after_a_second(), [true, false]);
+    let look = router.add_source(&[Parameter::EyeLookUpLeft]).unwrap();
+    router.submit(look, &[1.0]).unwrap();
+    assert_eq!(after_a_second(), [true, true]);
+    // The device is lost: the eyes open, then VRChat takes over.
+    router.clear(&[Parameter::EyeClosedLeft, Parameter::EyeLookUpLeft]).unwrap();
+    let is_open = || {
+        let all = lock(&game.received);
+        let last = all.iter().rev().find(|r| r.0 == LIDS).map(|r| r.1[0].clone());
+        last == Some(rosc::OscType::Float(0.0))
+    };
+    wait_for("open eyes", 3, is_open);
+    sleep(Duration::from_millis(200));
+    assert_eq!(after_a_second(), [false, false]);
+}
+
 /// The face tracking of VRChat itself, if the avatar has it.
 #[test]
 fn an_avatar_with_the_native_face() {
@@ -224,6 +266,8 @@ fn an_avatar_with_the_native_face() {
     };
     wear(false);
     let (router, id) = connected(&game);
+    let lids = router.add_source(&[Parameter::EyeClosedLeft, Parameter::EyeClosedRight]).unwrap();
+    router.submit(lids, &[0.0, 0.0]).unwrap();
     let sent = |address: &str| {
         let all = lock(&game.received);
         all.iter().rev().find(|r| r.0 == address).map(|r| r.1[0].clone())

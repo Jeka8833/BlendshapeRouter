@@ -1,7 +1,7 @@
 //! What a receiver sees: the numbers of the calculator, cut into the messages that the receiver takes.
 //! VRChat can take one output as a number, as a bool and as several bits at the same time.
 use crate::calculator::Calculator;
-use crate::formula::{Formulas, Inputs, Variable};
+use crate::formula::{Formula, Formulas, Inputs, OutputFormula, Variable};
 use crate::plan::Selected;
 use crate::{
     ConnectionConfig, DisableMode, OutputId, OutputPart, Parameter, Result, SolverMode, Timestamp,
@@ -47,18 +47,21 @@ pub struct Layout {
     /// Outputs that are not needed while all the outputs in their list are sent. Then they are off
     /// until the settings enable them.
     pub replaced: Vec<(OutputId, Vec<OutputId>)>,
+    /// Outputs that are sent only while the application gives data for them, because the receiver does
+    /// something by itself when it gets nothing. Only for `Delivery::Changes`.
+    pub only_with_data: Vec<OutputId>,
 }
 
 impl Layout {
     /// Every output of the protocol as numbers. The tag is the place in the list.
     pub fn all(formulas: &Formulas) -> Self {
-        let message = |(tag, o): (usize, &crate::formula::OutputFormula)| Message {
+        let message = |(tag, o): (usize, &OutputFormula)| Message {
             tag: tag as u32,
             output: OutputId::new(o.number),
             show: Show::Numbers,
         };
         let messages = formulas.outputs().iter().enumerate().map(message).collect();
-        Self { messages, replaced: Vec::new() }
+        Self { messages, ..Self::default() }
     }
 
     /// The different outputs, in the order of the messages.
@@ -111,6 +114,10 @@ pub struct ViewMessage {
 pub struct View {
     calculator: Calculator,
     messages: Vec<ViewMessage>,
+    /// For every message: it is sent only with data for one of these parameters. Empty: always.
+    needs: Vec<Vec<Parameter>>,
+    /// For every message: there is no data that it needs.
+    absent: Vec<bool>,
     entries: Vec<Entry>,
     /// Results of the last frame.
     values: Vec<f32>,
@@ -177,6 +184,7 @@ impl View {
 
         let sources: Vec<_> = calculator.outputs().collect();
         let (mut messages, mut entries) = (Vec::new(), Vec::new());
+        let mut needs = Vec::new();
         for message in &layout.messages {
             let wants_binary = matches!(message.show, Show::Negative | Show::Bit { .. });
             let own_binary = sources.contains(&(message.output, true));
@@ -196,6 +204,9 @@ impl View {
             }
             let count = entries.len() - start;
             if count > 0 {
+                let only_with_data = layout.only_with_data.contains(&message.output);
+                let found = formulas.find(message.output).filter(|_| only_with_data);
+                needs.push(found.map_or_else(Vec::new, parameters));
                 messages.push(ViewMessage {
                     tag: message.tag,
                     output: message.output,
@@ -205,7 +216,8 @@ impl View {
             }
         }
         let values = entries.iter().map(|e| e.neutral).collect();
-        Ok(Self { calculator, messages, entries, values, test: None })
+        let absent = needs.iter().map(|n| !n.is_empty()).collect();
+        Ok(Self { calculator, messages, needs, absent, entries, values, test: None })
     }
 
     /// Shows only the movement of one output through its whole range, also if a half of it or the
@@ -224,6 +236,12 @@ impl View {
             maximum: found.maximum as f32,
             face: test_face(found),
         });
+        for (message, needs) in view.messages.iter().zip(&mut view.needs) {
+            if message.output == output {
+                needs.clear();
+            }
+        }
+        view.find_absent(&Inputs::default());
         Ok(view)
     }
 
@@ -231,6 +249,17 @@ impl View {
     pub(crate) fn is_tested(&self, tag: u32) -> bool {
         let output = self.test.as_ref().map(|test| test.output);
         self.messages.iter().any(|m| m.tag == tag && Some(m.output) == output)
+    }
+
+    /// Finds the messages that have no data.
+    pub(crate) fn find_absent(&mut self, inputs: &Inputs) {
+        for (absent, needs) in self.absent.iter_mut().zip(&self.needs) {
+            *absent = !needs.is_empty() && !needs.iter().any(|p| inputs.known[*p as usize]);
+        }
+    }
+    /// The message with this place in the list has no data: the receiver must get nothing.
+    pub(crate) fn is_absent(&self, message: usize) -> bool {
+        self.absent[message]
     }
 
     /// The messages that are sent.
@@ -269,14 +298,17 @@ impl View {
     /// Calculates a frame.
     pub fn calculate(&mut self, inputs: &Inputs, time: Timestamp) {
         self.calculator.calculate(inputs, time);
+        self.find_absent(inputs);
         self.encode();
     }
 
-    /// Calculates a moment of the test. `phase` goes from 0 to 1 and starts again.
-    pub(crate) fn calculate_test(&mut self, phase: f64, time: Timestamp) {
+    /// Calculates a moment of the test. `phase` goes from 0 to 1 and starts again. `inputs` is the face of
+    /// the application, only to know what it gives.
+    pub(crate) fn calculate_test(&mut self, phase: f64, inputs: &Inputs, time: Timestamp) {
         let Some(test) = &self.test else { return };
         self.calculator.calculate(&test.face, time);
         let test = (test.output, test.minimum, test.maximum);
+        self.find_absent(inputs);
         self.encode();
         let angle = phase * std::f64::consts::TAU;
         for message in self.messages.iter().filter(|m| m.output == test.0) {
@@ -300,11 +332,23 @@ impl View {
         for (value, entry) in self.values.iter_mut().zip(&self.entries) {
             *value = encode(numbers[entry.source], entry.show);
         }
+        // The solver could imitate something with them, and the smoothing could still be on its way.
+        for (message, _) in self.messages.iter().zip(&self.absent).filter(|m| *m.1) {
+            for k in message.start..message.start + message.count {
+                self.values[k] = self.entries[k].neutral;
+            }
+        }
     }
 }
 
+/// The parameters that an output shows.
+fn parameters(output: &OutputFormula) -> Vec<Parameter> {
+    let variables = output.values.iter().chain(&output.binary).flat_map(Formula::variables);
+    variables.flat_map(|v| [true, false].map(|up| v.parameters(up))).flatten().collect()
+}
+
 /// Some movements are visible only with an open mouth.
-fn test_face(output: &crate::formula::OutputFormula) -> Inputs {
+fn test_face(output: &OutputFormula) -> Inputs {
     use Parameter::*;
     let formulas = output.values.iter().chain(&output.binary);
     let shapes: Vec<_> = formulas

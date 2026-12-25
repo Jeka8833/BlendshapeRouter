@@ -213,7 +213,9 @@ impl Active {
                 let state = known.entry(receiver(connection.address));
                 let state = state.or_insert(State::Closed(Instant::now()));
                 if matches!(state, State::Closed(_)) {
-                    *state = State::Open(connection.id, Arc::default());
+                    // Only iFacialMocap has a switch.
+                    let facemotion3d = self.handle.extension(connection.id).unwrap_or_default();
+                    *state = State::Open(connection.id, facemotion3d);
                 }
             }
         }

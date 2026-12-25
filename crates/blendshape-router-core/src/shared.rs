@@ -509,7 +509,7 @@ impl Handle {
     pub fn connections(&self) -> Result<Vec<ConnectionInfo>> {
         self.0.infos()
     }
-    /// The extension from `Setup::internal_by_avatar`.
+    /// The extension from `Setup::internal_extension` or `Setup::internal_by_avatar`.
     pub fn extension<T: Any + Send + Sync>(&self, id: ConnectionId) -> Result<Arc<T>> {
         let extension = self.0.with(id, |c| c.extension.clone())?;
         let other = || Error::new(ErrorCode::Unsupported, "the connection has another protocol");
