@@ -42,7 +42,7 @@
 //! - Helpers of the same file. Other outputs cannot be used: the solver changes them.
 //! - All numbers of `Parameter`.
 //! - `GazeLeftX`, `GazeLeftY`, `GazeRightX`, `GazeRightY`: -1 to 1, + is right and up, 30 degrees is 1.
-//! - `HeadYaw`, `HeadPitch`, `HeadRoll`: `zxy` angles in radians, limited to -1 to 1.
+//! - `HeadYaw`, `HeadPitch`, `HeadRoll`: `zxy` angles, 90 degrees are 1, limited to -1 to 1.
 //! - `PupilDilation`: the diameter between the smallest and the largest one seen so far, 0.5 at the start.
 //! - `angle(rotation, order, axis)`: Euler angle in radians as in SciPy, `zxy` is extrinsic, `YXZ` intrinsic.
 //!   Rotations: `HeadRotation`, `EyeRotationLeft`, `EyeRotationRight`.

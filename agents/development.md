@@ -46,7 +46,7 @@ Packing needs a C compiler (Visual Studio, clang), JDK 21 (`JAVA_HOME`), JDK 8 (
 
 ## Add something
 
-- **An output**: a line in `crates/*/formulas/<protocol>.toml` with a new number, then `cargo test -p blendshape-router-ffi`.
+- **An output**: a line in `crates/*/formulas/<protocol>.toml` with a new number, then `cargo test -p blendshape-router-ffi`. The test also wants the right values in `crates/blendshape-router-ffi/tests/data/formulas.bin`, calculated without our Rust code and TOML files by `tools/reference/formulas.py`. For VRChat add the formula to `tools/reference/composite-blendshapes.md` first. The script needs the old Python project, which only the owner has: without it leave this step to the owner and say so.
 - **A step for all languages**: `crates/blendshape-router-core/src/steps.rs` with a test in `crates/blendshape-router-core/tests/chains.rs`, `StepKind` and a constructor of `Step` in `crates/blendshape-router-ffi/src/types.rs`, `agents/api.md`.
 - **A protocol for all languages**: `crates/blendshape-router-general/formulas/<name>.toml` with a free range of numbers below 10000 and its line in `crates/blendshape-router-general/build.rs`; `crates/blendshape-router-general/src/<name>.rs`; `crates/blendshape-router-ffi/src/general.rs`; tests with packets from an independent source; `agents/programs.md`.
 
@@ -78,4 +78,4 @@ Needed once:
 
 **In a private repository** minutes of GitHub Actions cost money, on macOS ten times more than on Linux, and `ci.yml` started by hand and `release.yml` use all systems. `release.yml` refuses `everything` there: the links in the packages would lead nowhere.
 
-Before 1.0: copy `examples` to `tests/compat/1.0`. `ci.yml` builds and runs these copies with every later version, they are never changed.
+Before 1.0: copy `examples` to a new folder `tests/compat/1.0`. It does not exist yet, and CI goes on without it. `ci.yml` builds and runs these copies with every later version, they are never changed.

@@ -125,11 +125,12 @@ def documents():
 
 def paths():
     """Every `path/of/a/file` in the text must exist, written from the root of the repository. `*` and `<name>` stand for any name."""
-    # A file that the reader makes, and a folder that comes with version 1.0.
+    # A file that the reader makes, and a folder that comes with version 1.0. The documents say so.
     others = {"formulas/my_protocol.toml", "tests/compat/1.0"}
     folder, file = r"(?:agents|crates|examples|tests|tools|\.github|\.cargo)/[\w./*<>-]+", r"[\w.*<>-]+/[\w./*<>-]*\.(?:rs|toml|py|sh|md|yml|txt)\b"
     wrong, count = [], 0
-    for document in documents():
+    reference = [p.relative_to(ROOT).as_posix() for p in sorted((ROOT / "tools/reference").glob("*.*"))]
+    for document in documents() + reference:
         text = re.sub(r"(?ms)^ *```.*?^ *```", "", (ROOT / document).read_text("utf-8"))
         for code in re.findall(r"`([^`]+)`", text):
             for path in [] if "://" in code else re.findall(rf"(?<![\w./]){folder}|(?<![\w./]){file}", code):

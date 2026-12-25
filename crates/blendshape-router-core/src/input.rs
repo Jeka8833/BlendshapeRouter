@@ -5,6 +5,7 @@ use crate::formula::{Inputs, NUMBERS, Variable};
 use crate::rotation::{Axis, EulerOrder, Rotation};
 use crate::{Chain, Error, ErrorCode, Parameter, Quaternion, Result, Timestamp};
 use std::collections::HashMap;
+use std::f64::consts::FRAC_PI_2;
 
 /// Number of a data source inside one router.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -218,9 +219,10 @@ impl InputState {
             inputs.set(eye.gaze[1], gaze[1]);
         }
         for (variable, axis) in HEAD {
-            // Radians, not a part of 90 degrees.
+            // 90 degrees are 1, as in VRCFaceTracking and in the avatars.
             let angle = Variable::Angle(Parameter::HeadRotation, HEAD_ORDER, axis);
-            inputs.set(variable, inputs.get(angle).clamp(-1.0, 1.0));
+            let part = inputs.get(angle) / FRAC_PI_2;
+            inputs.set(variable, part.clamp(-1.0, 1.0));
         }
         inputs.set(Variable::PupilDilation, self.pupils.dilation());
         self.inputs = inputs;
@@ -428,6 +430,41 @@ mod tests {
         assert!((gaze(&state)[0] - 1.0).abs() < 1e-7 && gaze(&state)[1] == 0.0);
         state.submit(ids[0], at(2), &[0.0, 5.0 * 0.7, 0.0, 5.0]).unwrap();
         assert_eq!(gaze(&state)[0], 1.0);
+    }
+
+    /// Yaw, pitch and roll after a rotation by these degrees, in the order of Unity: `Ry * Rx * Rz`.
+    fn head(yaw: f64, pitch: f64, roll: f64) -> [f64; 3] {
+        let turn = |axis: usize, degrees: f64| {
+            let mut vector = [0.0; 3];
+            vector[axis] = degrees.to_radians();
+            Rotation::from_vector(vector)
+        };
+        let rotation = turn(1, yaw).then_inner(turn(0, pitch)).then_inner(turn(2, roll));
+        let q = Quaternion::from(rotation);
+        let (mut state, ids) = state(&[&[HeadRotation]]);
+        state.submit(ids[0], at(1), &[q.x, q.y, q.z, q.w]).unwrap();
+        [Variable::HeadYaw, Variable::HeadPitch, Variable::HeadRoll].map(|v| state.inputs().get(v))
+    }
+
+    #[test]
+    fn ninety_degrees_are_the_edge_of_the_head() {
+        let near = |actual: [f64; 3], expected: [f64; 3]| {
+            let close = actual.iter().zip(expected).all(|(a, b)| (a - b).abs() < 1e-6);
+            assert!(close, "{actual:?}, not {expected:?}");
+        };
+        for degrees in [-90.0, -57.3, -45.0, -15.0, 0.0, 15.0, 45.0, 57.3, 90.0] {
+            let part = degrees / 90.0;
+            near(head(degrees, 0.0, 0.0), [part, 0.0, 0.0]);
+            near(head(0.0, degrees, 0.0), [0.0, part, 0.0]);
+            near(head(0.0, 0.0, degrees), [0.0, 0.0, part]);
+        }
+        // Farther than the edge.
+        near(head(120.0, 0.0, 0.0), [1.0, 0.0, 0.0]);
+        near(head(0.0, 0.0, -120.0), [0.0, 0.0, -1.0]);
+        // Together: the angles that Unity puts together again in the avatar.
+        for [yaw, pitch, roll] in [[30.0, 20.0, 10.0], [-40.0, 25.0, -15.0], [60.0, -30.0, 45.0]] {
+            near(head(yaw, pitch, roll), [yaw, pitch, roll].map(|a| a / 90.0));
+        }
     }
 
     #[test]

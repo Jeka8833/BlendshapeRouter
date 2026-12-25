@@ -36,7 +36,7 @@ router.set_chain(&[Parameter::JawOpen, Parameter::JawLeft], Chain::new().number(
 
 Formulas say what the receiver gets, a small piece of Rust writes the packet. The solver, smoothing, disabling, tests, repeats and the thread come from the library.
 
-1. `formulas/my_protocol.toml`: the outputs. Own numbers start at 10000.
+1. `formulas/my_protocol.toml`, a new file in your own crate: the outputs. Own numbers start at 10000. The one of the example is `examples/rust/formulas/my_protocol.toml`.
 
    ```toml
    format = 1
@@ -82,7 +82,7 @@ A formula can use numbers, `pi`, `+ - * /`, brackets, `min(...)`, `max(...)`, `p
 |---|---|---|
 | all numbers of `Parameter` | as there | `JawOpen`, `EyeClosedLeft`, `EyeLookUpLeft`, `HeadPositionX` ... |
 | `GazeLeftX`, `GazeLeftY`, `GazeRightX`, `GazeRightY` | -1 to 1 | + is right and up, 30 degrees is 1 |
-| `HeadYaw`, `HeadPitch`, `HeadRoll` | -1 to 1 | `zxy` angles in radians, limited |
+| `HeadYaw`, `HeadPitch`, `HeadRoll` | -1 to 1 | `zxy` angles, limited: 90 degrees are 1. + is right, down, a tilt to the own left |
 | `PupilDilation` | 0 to 1 | the diameter between the smallest and the largest one seen so far, 0.5 at the start |
 | `angle(rotation, order, axis)` | radians | Euler angle as in SciPy: small letters `zxy` are extrinsic, capital letters `YXZ` intrinsic. Rotations: `HeadRotation`, `EyeRotationLeft`, `EyeRotationRight` |
 

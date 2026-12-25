@@ -18,6 +18,7 @@ What the user has to switch on, and what the code has to do. "Tried" means in th
 - The user: round menu, Options, OSC, Enabled. For avatars with the eye or face tracking of VRChat itself also in the settings, "Tracking & IK": "Disable Eye Look Tracking", "Disable Eye Lid Tracking" and "Disable Face Tracking" off.
 - The avatar needs parameters for face tracking of VRCFaceTracking (`v2/JawOpen`, with anything in front: `FT/v2/JawOpen`), or the face tracking of VRChat itself. The library finds out which.
 - Wait for `AvatarChanged` before using `outputs(connection)`.
+- `v2/Head/Yaw`, `Pitch`, `Roll`: 1 is 90 degrees to the own right, down, and a tilt to the own left; `v2/Head/PosX`, `PosY`, `PosZ`: 1 is half a metre. Avatars such as DeskyMode expect this.
 - VRChat on Windows answers questions about the avatar only to programs on its own computer.
 - Two programs that send the same parameters, for example VRCFaceTracking at the same time, make the face jump. Only one may run.
 

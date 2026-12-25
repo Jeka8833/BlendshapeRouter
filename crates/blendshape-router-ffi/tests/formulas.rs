@@ -12,7 +12,11 @@ use std::collections::{BTreeMap, BTreeSet};
 /// The value 255 of a component means the binary form.
 const BINARY: u8 = 255;
 
-/// Reads the file format from the end of `formulas.py`.
+/// Reads `data/formulas.bin`, made by `tools/reference/formulas.py`. All numbers are little-endian:
+/// - "BRRF", the number of frames (`u32`), the number of rows (`u32`);
+/// - for every frame 115 `f32`: `Parameter::ALL` in its order, a rotation of four zeros means "not given";
+/// - for every row the protocol and the output (a length as `u8` and the text) and the component (`u8`);
+/// - for every row one `f64` per frame, the right value.
 struct Reader<'a>(&'a [u8]);
 
 impl<'a> Reader<'a> {
@@ -112,6 +116,34 @@ fn every_formula_matches_the_reference() {
     }
     wrong.extend(expected.keys().map(|k| format!("{k:?}: there is no such output")));
     assert!(wrong.is_empty(), "{} wrong:\n{}", wrong.len(), wrong.join("\n"));
+}
+
+/// VRChat avatars and the module of FoxyFace turn the head by 90 degrees for 1.
+#[test]
+fn head_outputs_are_parts_of_90_degrees() {
+    let vrchat = [VrchatOutput::V2HeadPitch, VrchatOutput::V2HeadYaw, VrchatOutput::V2HeadRoll];
+    let foxyface = [FoxyfaceOutput::HeadPitch, FoxyfaceOutput::HeadYaw, FoxyfaceOutput::HeadRoll];
+    for axis in 0..3 {
+        for degrees in [-90.0_f32, -45.0, 0.0, 45.0, 90.0] {
+            let (sine, cosine) = (degrees.to_radians() / 2.0).sin_cos();
+            let mut rotation = [0.0, 0.0, 0.0, cosine];
+            rotation[axis] = sine;
+            let mut state = InputState::default();
+            let source = state.add_source(&[Parameter::HeadRotation]).unwrap();
+            state.submit(source, Timestamp::from_nanos(0), &rotation).unwrap();
+            for other in 0..3 {
+                let expected = if other == axis { f64::from(degrees) / 90.0 } else { 0.0 };
+                for (formulas, output) in [
+                    (VrchatOutput::formulas(), vrchat[other].into()),
+                    (FoxyfaceOutput::formulas(), foxyface[other].into()),
+                ] {
+                    let found = formulas.find(output).unwrap();
+                    let value = found.values[0].value(state.inputs());
+                    assert!((value - expected).abs() < 1e-6, "{} {degrees}: {value}", found.name);
+                }
+            }
+        }
+    }
 }
 
 /// Without data every output is neutral. Only the ones about open eyes and "in the middle" are not 0.
