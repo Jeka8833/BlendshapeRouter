@@ -110,7 +110,11 @@ impl Link {
         self.tell(|slot| slot.smoothing = Some((gain, drift)));
     }
     pub(crate) fn start_test(&self, view: View) {
-        self.tell(|slot| slot.test = Some(NewTest::Start(Box::new(view))));
+        self.tell(|slot| {
+            // What the application has written before must not stop the movement.
+            slot.foreign.retain(|tag| !view.is_tested(*tag));
+            slot.test = Some(NewTest::Start(Box::new(view)));
+        });
     }
     pub(crate) fn stop_test(&self) {
         self.tell(|slot| slot.test = Some(NewTest::Stop));
@@ -173,6 +177,16 @@ struct Run {
     broken: bool,
 }
 
+/// `view` comes after `old`: what it does not send becomes neutral, also what `old` had not finished.
+fn hand_over(old: Active, view: &View, cache: &mut Cache) {
+    let neutral: Vec<f32> = old.view.neutral().collect();
+    let is_sent = |tag| view.messages().iter().any(|m| m.tag == tag);
+    let gone = old.view.messages().iter().filter(|m| !is_sent(m.tag));
+    cache.leave(gone.map(|m| (*m, neutral[m.start..m.start + m.count].to_vec())));
+    cache.take_leaving(old.cache);
+    cache.forget_leaving(is_sent);
+}
+
 /// Why a packet is sent.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Reason {
@@ -185,9 +199,16 @@ enum Reason {
 
 impl Worker {
     pub(crate) fn run(self) {
+        let mut run = Run::new(self);
+        while run.step() {}
+    }
+}
+
+impl Run {
+    fn new(worker: Worker) -> Self {
         let now = Timestamp::now();
-        let mut run = Run {
-            worker: self,
+        Self {
+            worker,
             active: None,
             test: None,
             test_start: now,
@@ -201,12 +222,9 @@ impl Worker {
             messages: Vec::new(),
             old_failures: 0,
             broken: false,
-        };
-        while run.step() {}
+        }
     }
-}
 
-impl Run {
     /// Waits for something to do and does it. `false`: the connection is closed.
     fn step(&mut self) -> bool {
         let deadline = self.deadline();
@@ -269,7 +287,10 @@ impl Run {
         }
         match test {
             Some(NewTest::Start(view)) => {
-                let cache = self.new_cache(&view);
+                let mut cache = self.new_cache(&view);
+                if let Some(old) = self.test.take() {
+                    hand_over(old, &view, &mut cache);
+                }
                 self.test = Some(Active { view: *view, cache });
                 (self.test_start, self.last_test) = (now, None);
             }
@@ -312,12 +333,8 @@ impl Run {
         let NewView::Use { view, same } = new else { return };
         let mut cache = self.new_cache(&view);
         if let Some(old) = old.filter(|_| same) {
-            let neutral: Vec<f32> = old.view.neutral().collect();
-            let is_sent = |tag| view.messages().iter().any(|m| m.tag == tag);
-            let gone = old.view.messages().iter().filter(|m| !is_sent(m.tag));
-            cache.leave(gone.map(|m| (*m, neutral[m.start..m.start + m.count].to_vec())));
-            cache.take_leaving(old.cache);
-            cache.forget_leaving(|tag| is_sent(tag) || self.foreign.contains(&tag));
+            hand_over(old, &view, &mut cache);
+            cache.forget_leaving(|tag| self.foreign.contains(&tag));
         }
         self.active = Some(Active { view: *view, cache });
     }
@@ -326,14 +343,8 @@ impl Run {
         let Some(test) = self.test.take() else { return };
         self.start_again();
         // The tested output can be a disabled one.
-        if let Some(active) = &mut self.active {
-            let neutral: Vec<f32> = test.view.neutral().collect();
-            let is_sent = |tag| active.view.messages().iter().any(|m| m.tag == tag);
-            let gone = test.view.messages().iter().filter(|m| !is_sent(m.tag));
-            let gone: Vec<_> = gone.copied().collect();
-            let numbers =
-                |m: &crate::view::ViewMessage| neutral[m.start..m.start + m.count].to_vec();
-            active.cache.leave(gone.iter().map(|m| (*m, numbers(m))));
+        if let Some(Active { view, cache }) = &mut self.active {
+            hand_over(test, view, cache);
         }
     }
 
@@ -342,7 +353,8 @@ impl Run {
         if self.test.is_some() {
             return Some(self.last_test.map_or(self.test_start, |last| after(last, TEST_STEP)));
         }
-        let active = self.active.as_ref()?;
+        // Without outputs only news can change something.
+        let active = self.active.as_ref().filter(|active| !active.cache.is_empty())?;
         let now = Timestamp::now();
         let Some((_, received)) = self.frame else {
             return Some(active.cache.deadline().unwrap_or(now));
@@ -429,9 +441,9 @@ impl Run {
             return;
         }
         let mut time = time;
-        if self.worker.kind == Delivery::EveryFrame && reason != Reason::Idle {
-            // Without frames the time goes on. A frame that comes later than usual can be older than that,
-            // but the receiver must never see the time go back.
+        if self.worker.kind == Delivery::EveryFrame {
+            // Without frames the time goes on, also before the first one. A frame can be older than that, but
+            // the receiver must never see the time go back.
             time = self.last_packet.map_or(time, |last| time.max(last));
             self.last_packet = Some(time);
         }
@@ -468,5 +480,80 @@ pub(crate) fn run(worker: Worker) {
     if std::panic::catch_unwind(run).is_err() {
         shared.connection_failed(id, &Error::new(ErrorCode::Internal, "the protocol has panicked"));
         shared.close(id, "the protocol has panicked");
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::formula::{Formula, Formulas, OutputFormula, Variable};
+    use crate::view::Layout;
+    use crate::{ConnectionConfig, DisableMode, OutputPart, Parameter, Result};
+
+    static FORMULAS: Formulas = Formulas::new(&[OutputFormula {
+        number: 1,
+        name: "jaw",
+        minimum: 0.0,
+        maximum: 1.0,
+        upper: &[Parameter::JawOpen],
+        lower: &[],
+        values: &[Formula::Linear {
+            constant: 0.0,
+            terms: &[(1.0, Variable::Parameter(Parameter::JawOpen))],
+        }],
+        binary: None,
+    }]);
+
+    struct Nothing;
+    impl Protocol for Nothing {
+        fn send(&mut self, _: &Packet<'_>) -> Result<()> {
+            Ok(())
+        }
+    }
+
+    fn view(layout: &Layout, is_on: bool) -> View {
+        let config = ConnectionConfig::new();
+        let off = [OutputId::new(1)].into_iter().filter(|_| !is_on);
+        let config = config.with_disabled(off, OutputPart::Whole, DisableMode::Remove);
+        View::new(&FORMULAS, layout, &config).unwrap()
+    }
+
+    /// Without outputs the thread must sleep until there is news, not turn around as fast as it can.
+    #[test]
+    fn without_outputs_the_thread_sleeps() {
+        let (all, none) = (Layout::all(&FORMULAS), Layout::default());
+        for kind in [Delivery::Changes, Delivery::Snapshot, Delivery::EveryFrame] {
+            for has_frame in [false, true] {
+                // An avatar without a face, everything disabled, and everything disabled later.
+                for (layout, was_on) in [(&none, false), (&all, false), (&all, true)] {
+                    let link = Arc::<Link>::default();
+                    let mut run = Run::new(Worker {
+                        id: ConnectionId::new(1),
+                        shared: Arc::default(),
+                        link: link.clone(),
+                        protocol: Box::new(Nothing),
+                        kind,
+                        refresh: Duration::from_millis(20),
+                    });
+                    if was_on {
+                        link.use_view(view(layout, true), |_| false);
+                        assert!(run.step());
+                    }
+                    if has_frame {
+                        link.submit(&Inputs::default(), Timestamp::now());
+                        assert!(run.step());
+                    }
+                    link.use_view(view(layout, false), |_| false);
+                    assert!(run.step());
+                    // What was on becomes neutral, with some repeats.
+                    let mut steps = 0;
+                    while run.deadline().is_some() {
+                        steps += 1;
+                        assert!(steps < 20, "{kind:?}, frame: {has_frame}, was on: {was_on}");
+                        assert!(run.step());
+                    }
+                }
+            }
+        }
     }
 }

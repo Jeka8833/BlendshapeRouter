@@ -7,7 +7,7 @@ use blendshape_router_core::{
 };
 use std::collections::HashMap;
 use std::io::ErrorKind;
-use std::net::{IpAddr, Ipv4Addr, SocketAddr, UdpSocket};
+use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, UdpSocket};
 use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
 use std::sync::{Arc, Condvar, Mutex, MutexGuard, PoisonError, Weak};
 use std::thread::sleep;
@@ -56,6 +56,19 @@ enum State {
     Open(ConnectionId, Arc<AtomicBool>),
     /// Refused, or closed by the application. The last time when the receiver was heard.
     Closed(Instant),
+}
+
+/// The address of a receiver, the same for every address of this computer: a broadcast comes from the one in
+/// the network, although the program is known as `127.0.0.1`. The local one also survives a change of the
+/// network.
+fn receiver(address: SocketAddr) -> SocketAddr {
+    let local = if address.is_ipv4() {
+        IpAddr::V4(Ipv4Addr::LOCALHOST)
+    } else {
+        IpAddr::V6(Ipv6Addr::LOCALHOST)
+    };
+    let ip = if is_this_computer(address.ip()) { local } else { address.ip() };
+    SocketAddr::new(ip, address.port())
 }
 
 /// One discovery with its settings.
@@ -209,6 +222,7 @@ impl Active {
     }
 
     fn heard(self: &Arc<Self>, found: Found) {
+        let found = Found { address: receiver(found.address), ..found };
         let Ok(open) = self.handle.connections() else { return };
         let mut known = lock(&self.known);
         match known.get_mut(&found.address) {
@@ -220,13 +234,14 @@ impl Active {
             Some(state) => return *state = State::Closed(Instant::now()),
             None => {}
         }
-        let is_same =
-            |c: &ConnectionInfo| c.protocol == self.kind.protocol && c.address == found.address;
+        let is_same = |c: &ConnectionInfo| {
+            c.protocol == self.kind.protocol && receiver(c.address) == found.address
+        };
         // The application has already connected to it by its address.
         if known.len() >= MAXIMUM_KNOWN || open.iter().any(is_same) {
             return;
         }
-        let here = is_this_computer(found.address.ip());
+        let here = found.address.ip().is_loopback();
         let name = found.name.clone();
         let request = self.handle.request(self.kind.protocol, name, found.address, here);
         known.insert(found.address, State::Asked(Instant::now(), request.clone()));

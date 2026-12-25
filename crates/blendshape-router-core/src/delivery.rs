@@ -137,13 +137,18 @@ impl Cache {
         self.states.iter().any(|s| s.due) || step && !self.leaving.is_empty()
     }
 
-    /// When `tick` has something to do.
+    /// There is nothing to send, now and later.
+    pub(crate) fn is_empty(&self) -> bool {
+        self.states.is_empty() && self.leaving.is_empty()
+    }
+
+    /// When `tick` has something to do. `None`: nothing was sent yet, or there is nothing to send.
     pub(crate) fn deadline(&self) -> Option<Timestamp> {
-        let last_packet = self.last_packet?;
+        let last_packet = self.last_packet.filter(|_| !self.is_empty())?;
         let repeats = self.left > 0 || self.states.iter().any(|s| s.left > 0 || s.due);
         let repeat = (repeats || !self.leaving.is_empty()).then(|| after(last_packet, STEP));
         let refresh = match self.kind {
-            Delivery::Changes if self.states.is_empty() => None,
+            _ if self.states.is_empty() => None,
             Delivery::Changes => self.last_refresh.map(|last| after(last, REFRESH_STEP)),
             _ => Some(after(last_packet, self.refresh)),
         };

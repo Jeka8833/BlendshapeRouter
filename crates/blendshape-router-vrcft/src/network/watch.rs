@@ -43,6 +43,8 @@ pub(super) struct Network {
     runtime: tokio::runtime::Handle,
     /// OSCQuery servers that already have a connection.
     used: Mutex<Vec<SocketAddr>>,
+    /// Tells about every new search: it asks about refused and closed games again.
+    searches: watch::Sender<()>,
 }
 
 /// Belongs to a connection while it is watched.
@@ -63,6 +65,7 @@ impl Network {
                 handle: handle.clone(),
                 runtime: runtime.handle().clone(),
                 used: Mutex::default(),
+                searches: watch::Sender::default(),
             };
             let (stop, stopped) = oneshot::channel::<()>();
             // When the thread ends, the runtime drops all tasks and their sockets.
@@ -236,6 +239,7 @@ impl Network {
         if let Some(old) = self.handle.set_discovery(ProtocolId::VRCHAT, stop)? {
             old();
         }
+        self.searches.send_replace(());
         let network = self.clone();
         self.runtime.spawn(async move { network.find(options, stopped).await });
         Ok(())
@@ -313,6 +317,7 @@ impl Network {
         services: impl Iterator<Item = (String, SocketAddr)>,
         options: VrchatOptions,
     ) -> watch::Sender<bool> {
+        self.searches.send_replace(());
         let (stop, stopped) = watch::channel(false);
         for (name, server) in services {
             let addresses = Arc::new(Mutex::new(vec![server]));
@@ -359,7 +364,8 @@ impl Network {
         }
     }
 
-    /// Returns when the game is gone. Until then the answer of the filter is remembered.
+    /// Returns when the game is gone or a new search has started. Until then the answer of the filter is
+    /// remembered.
     async fn connect(self: &Arc<Self>, name: &str, server: SocketAddr, options: &VrchatOptions) {
         let here = is_this_computer(server.ip());
         let Ok(Some(info)) = oscquery::ask(server, "/", "?HOST_INFO", ASK_TIME).await else {
@@ -375,6 +381,7 @@ impl Network {
             return;
         }
         let request = self.handle.request(ProtocolId::VRCHAT, name.into(), osc, here);
+        let mut searches = self.searches.subscribe();
         let (sender, answer) = oneshot::channel();
         self.handle.ask(request.clone(), move |decision| drop(sender.send(decision)));
         let decision = match tokio::time::timeout(Handle::CALLBACK_TIME, answer).await {
@@ -391,13 +398,18 @@ impl Network {
                     {
                         return;
                     }
+                    // Only a search that starts after this moment opens it again.
+                    searches.mark_unchanged();
                 }
                 Err(error) => self.handle.report(&request, EventKind::Failed, Some(&error)),
             }
         }
         let mut failures = 0;
         while failures < 2 && !self.handle.is_closed() {
-            sleep(SLOW_POLL).await;
+            tokio::select! {
+                () = sleep(SLOW_POLL) => {}
+                _ = searches.changed() => return,
+            }
             let answer = oscquery::ask(server, "/avatar/change", "", ASK_TIME).await;
             failures = if answer.is_ok() { 0 } else { failures + 1 };
         }

@@ -1,16 +1,8 @@
 //! BoltFFI does not catch panics: a panic in an exported function ends the whole process of the user.
 
 /// Functions that cannot fail and call nothing that could panic. A new one needs a look before it gets here.
-const SIMPLE: [&str; 8] = [
-    "new",
-    "defaults",
-    "calculate", // only calls `calculate_at`
-    "version",
-    "now_ns",
-    "unified_expressions",
-    "poll_log",
-    "set_log_level",
-];
+const SIMPLE: [&str; 7] =
+    ["new", "defaults", "version", "now_ns", "unified_expressions", "poll_log", "set_log_level"];
 
 #[test]
 fn every_exported_function_catches_panics() {

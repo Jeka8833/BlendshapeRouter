@@ -214,6 +214,25 @@ fn frames_stay_in_order_and_whole() {
     assert!(skipped(2) > 2 * skipped(0), "{} {}", skipped(0), skipped(2));
 }
 
+/// Before the first data the packets have the current time, and the first frame was captured earlier.
+#[test]
+fn the_first_frame_does_not_turn_the_time_back() {
+    let router = Router::new();
+    let source = router.add_source(&[JawOpen]).unwrap();
+    let recorder = Recorder::default();
+    recorder.open(&router, Delivery::EveryFrame, SolverMode::Graph);
+    wait_for("a packet without data", || recorder.all().iter().any(|s| s.idle));
+    let captured = Timestamp::from_nanos(Timestamp::now().as_nanos() - 500_000_000);
+    router.submit_at(source, captured, &[0.5]).unwrap();
+    wait_for("the first frame", || recorder.last(JAW) == Some(0.5));
+    let later = Timestamp::now();
+    router.submit_at(source, later, &[0.75]).unwrap();
+    wait_for("the next frame", || recorder.last(JAW) == Some(0.75));
+    let sent = recorder.all();
+    assert!(sent.windows(2).all(|w| w[0].time <= w[1].time), "{sent:?}");
+    assert_eq!(sent.iter().find(|s| s.value(JAW) == Some(0.75)).unwrap().time, later);
+}
+
 /// Without frames the time of `EveryFrame` goes on. The next frame can be older than that: its values are sent,
 /// but the time does not go back.
 #[test]
@@ -474,6 +493,46 @@ fn a_test_moves_only_one_output() {
     millis(1000);
     assert!(head() <= 15.0, "{}", head());
     assert_eq!(router.start_test(id, OutputId::new(77)).unwrap_err().code(), ErrorCode::NotFound);
+}
+
+/// Another test starts without a stop of the first one.
+#[test]
+fn a_test_after_a_test_of_a_disabled_output() {
+    let router = Router::new();
+    let source = router.add_source(&[JawOpen]).unwrap();
+    for kind in [Delivery::Changes, Delivery::Snapshot, Delivery::EveryFrame] {
+        let recorder = Recorder::default();
+        let id = recorder.open(&router, kind, SolverMode::Graph);
+        let config = ConnectionConfig::new().with_disabled(
+            [JAW, SIDE],
+            OutputPart::Whole,
+            DisableMode::Remove,
+        );
+        router.configure(id, config).unwrap();
+        router.submit(source, &[0.0]).unwrap();
+        millis(50);
+        let moves = |output| recorder.last(output).is_some_and(|v| v.abs() > 0.3);
+        router.start_test(id, SIDE).unwrap();
+        wait_for("the first test", || moves(SIDE));
+        router.start_test(id, TONGUE).unwrap();
+        wait_for("the first output is neutral", || recorder.last(SIDE) == Some(0.0));
+        wait_for("the second test", || moves(TONGUE));
+        // Back at once: the output that moves again must not get the neutral value of the end.
+        router.start_test(id, SIDE).unwrap();
+        router.start_test(id, JAW).unwrap();
+        router.start_test(id, SIDE).unwrap();
+        wait_for("the first test again", || moves(SIDE));
+        for sent in recorder.all() {
+            assert!(sent.values.iter().filter(|v| v.0 == SIDE).count() <= 1, "{sent:?}");
+        }
+        // The end comes before the neutral value of the first output has been repeated.
+        router.start_test(id, JAW).unwrap();
+        router.stop_test(id).unwrap();
+        for output in [SIDE, JAW, TONGUE] {
+            wait_for("all are neutral", || recorder.last(output).is_none_or(|v| v == 0.0));
+        }
+        router.disconnect(id).unwrap();
+    }
 }
 
 // ---- Avatars and callbacks.
@@ -780,4 +839,29 @@ fn an_own_value_is_not_overwritten() {
     wait_for("the face again", || game.recorder.last(SIDE) == Some(0.25));
     assert_eq!(*handle.extension::<u32>(game.id).unwrap(), 7);
     assert_eq!(handle.extension::<i8>(game.id).unwrap_err().code(), ErrorCode::Unsupported);
+}
+
+/// A test moves a disabled output also if the application has written its address before.
+#[test]
+fn a_test_takes_an_own_address() {
+    let game = Game::new();
+    game.avatar("a");
+    wait_for("the face", || game.recorder.last(SIDE) == Some(0.25));
+    game.router.configure(game.id, only_jaw()).unwrap();
+    game.handle().work(game.id, &[1]).unwrap();
+    millis(100);
+    game.recorder.take();
+    game.router.start_test(game.id, SIDE).unwrap();
+    wait_for("the test", || game.recorder.last(SIDE).is_some_and(|v| v > 0.5));
+    // The application writes during the test: its value stays.
+    game.handle().work(game.id, &[1]).unwrap();
+    millis(50);
+    game.recorder.take();
+    millis(100);
+    assert_eq!(game.recorder.last(SIDE), None);
+    // Without that the output is neutral after the test.
+    game.router.start_test(game.id, SIDE).unwrap();
+    wait_for("the test again", || game.recorder.last(SIDE).is_some_and(|v| v > 0.5));
+    game.router.stop_test(game.id).unwrap();
+    wait_for("the neutral value", || game.recorder.last(SIDE) == Some(0.0));
 }

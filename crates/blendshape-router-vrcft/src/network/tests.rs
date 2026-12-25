@@ -554,6 +554,39 @@ fn found_programs_are_checked_and_the_filter_decides() {
     drop(stop);
 }
 
+/// A new search asks about a refused game again. A connection that the application has closed stays closed
+/// until then, also if the search was started again while it was open.
+#[test]
+fn a_new_search_asks_again() {
+    let game = FakeGame::new();
+    game.wear("avtr_1", &["v2/JawOpen"]);
+    let router = Router::new();
+    let filter = |decision| router.set_connection_filter(move |_| Ok(decision)).unwrap();
+    let network = Network::of(&router.internal_handle()).unwrap();
+    let search = || network.follow_for_test([("a game".into(), game.http)].into_iter(), graph());
+    let is_open = || !router.connections().unwrap().is_empty();
+
+    filter(Decision::Deny);
+    let first = search();
+    let is_denied = || router.poll_events(100).iter().any(|e| e.kind == EventKind::Denied);
+    wait_for("the refusal", 5, is_denied);
+    filter(Decision::Allow);
+    first.send(true).unwrap();
+    let second = search();
+    wait_for("the game after a refusal", 8, is_open);
+
+    second.send(true).unwrap();
+    let third = search();
+    sleep(Duration::from_millis(500));
+    router.disconnect(router.connections().unwrap()[0].id).unwrap();
+    // Longer than the pause between two questions.
+    sleep(Duration::from_millis(6500));
+    assert!(!is_open());
+    third.send(true).unwrap();
+    let _fourth = search();
+    wait_for("the game after a new search", 8, is_open);
+}
+
 /// The whole discovery with real mDNS.
 #[test]
 #[ignore = "needs multicast in the network of this computer"]

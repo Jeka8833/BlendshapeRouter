@@ -362,6 +362,23 @@ fn before_the_first_data() {
     }
 }
 
+/// A test without a tracker: after it the program must not keep the last moment of the test.
+#[test]
+fn a_test_before_the_first_data_ends_neutral() {
+    let router = Router::new();
+    let foxy = socket();
+    let id = PROTOCOLS[2].1(&router, foxy.local_addr().unwrap());
+    let jaw = |time| -> Vec<f64> {
+        let packets = collect(&foxy, Duration::from_millis(time));
+        packets.iter().filter_map(|p| read_json(p).values.get("JawOpen").copied()).collect()
+    };
+    assert!(jaw(100).is_empty());
+    router.start_test(id, FoxyfaceOutput::JawOpen.into()).unwrap();
+    assert!(jaw(300).iter().any(|v| *v > 0.5));
+    router.stop_test(id).unwrap();
+    assert_eq!(jaw(400).last(), Some(&0.0));
+}
+
 /// The time of the camera is in the packet, not the time of sending.
 #[test]
 fn the_time_of_a_frame_is_sent() {
@@ -579,6 +596,46 @@ fn receivers_are_found() {
     let start = Instant::now();
     router.shutdown();
     assert!(start.elapsed() < Duration::from_millis(500), "{:?}", start.elapsed());
+}
+
+/// A broadcast of a program on this computer comes from its address in the network, not from `127.0.0.1`.
+#[test]
+fn one_program_with_two_addresses_gets_one_connection() {
+    // Nothing is sent: the system only chooses the address.
+    let route = UdpSocket::bind("0.0.0.0:0").unwrap();
+    let own = route.connect("192.0.2.1:9").and_then(|()| route.local_addr()).map(|a| a.ip());
+    let Some(own) = own.ok().filter(|ip| !ip.is_loopback() && !ip.is_unspecified()) else {
+        return eprintln!("skipped: this computer has no network");
+    };
+    let port = free_port();
+    let router = Router::new();
+    discover_foxyface(&router, FoxyfaceOptions::new().with_discovery_port(port)).unwrap();
+    let announce_from = |ip: std::net::IpAddr, to: u16| {
+        let socket = UdpSocket::bind((ip, 0)).unwrap();
+        socket.send_to(format!(r#"{{"Port":{to}}}"#).as_bytes(), (ip, port)).unwrap();
+        sleep(Duration::from_millis(200));
+    };
+    let local = std::net::Ipv4Addr::LOCALHOST.into();
+    let addresses =
+        || -> Vec<SocketAddr> { router.connections().unwrap().iter().map(|c| c.address).collect() };
+    // Connected by hand with one address, heard from the other one.
+    for (by_hand, heard) in [(local, own), (own, local)] {
+        let to = SocketAddr::new(by_hand, free_port());
+        let id = connect_foxyface(&router, to, FoxyfaceOptions::new()).unwrap();
+        announce_from(heard, to.port());
+        assert_eq!(addresses(), [to]);
+        router.disconnect(id).unwrap();
+    }
+    // Found with both addresses. The local one works also after a change of the network.
+    let to = free_port();
+    announce_from(own, to);
+    announce_from(local, to);
+    assert_eq!(addresses(), [SocketAddr::new(local, to)]);
+    // Closed by the application: the other address does not open it again.
+    router.disconnect(router.connections().unwrap()[0].id).unwrap();
+    announce_from(own, to);
+    announce_from(local, to);
+    assert!(addresses().is_empty());
 }
 
 #[test]

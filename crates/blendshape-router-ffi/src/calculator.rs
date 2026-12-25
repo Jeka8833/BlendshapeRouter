@@ -48,6 +48,12 @@ pub struct CalculatedFrame {
     pub values: Vec<f32>,
 }
 
+impl From<vrcft::CalculatedFrame> for CalculatedFrame {
+    fn from(frame: vrcft::CalculatedFrame) -> Self {
+        Self { time_ns: frame.time.as_nanos(), values: frame.values }
+    }
+}
+
 /// Calculates VRChat avatar parameters without any network and threads, for programs that have
 /// their own, like VRCFaceTracking.
 #[export]
@@ -120,7 +126,8 @@ impl VrchatCalculator {
     }
     /// Gives a frame with the current time and returns the result.
     pub fn calculate(&self, source: u32, values: &[f32]) -> Result<CalculatedFrame, RouterError> {
-        self.calculate_at(source, core::Timestamp::now().as_nanos(), values)
+        // Not `calculate_at` with the current time: another thread could give a later frame before.
+        guard(|| Ok(self.inner.calculate(core::SourceId::new(source), values)?.into()))
     }
     /// Gives a frame with the time of capture and returns the result. Any clock that never goes back
     /// is fine here, for example `now_ns()`.
@@ -132,8 +139,7 @@ impl VrchatCalculator {
     ) -> Result<CalculatedFrame, RouterError> {
         guard(|| {
             let time = core::Timestamp::from_nanos(time_ns);
-            let frame = self.inner.calculate_at(core::SourceId::new(source), time, values)?;
-            Ok(CalculatedFrame { time_ns: frame.time.as_nanos(), values: frame.values })
+            Ok(self.inner.calculate_at(core::SourceId::new(source), time, values)?.into())
         })
     }
     /// Returns parameters to "no data".
@@ -159,5 +165,33 @@ impl VrchatCalculator {
     /// The processing steps of a parameter.
     pub fn chain(&self, parameter: Parameter) -> Result<Vec<Step>, RouterError> {
         guard(|| Ok(self.chains.get(parameter)))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_frame_without_a_time_is_never_rejected() {
+        let calculator = VrchatCalculator::new();
+        let source = calculator.add_source(vec![Parameter::JawOpen]).unwrap();
+        // The last frame is later than the clock.
+        let later = core::Timestamp::now().as_nanos() + 3_600_000_000_000;
+        calculator.calculate_at(source, later, &[0.5]).unwrap();
+        assert_eq!(calculator.calculate(source, &[0.5]).unwrap().time_ns, later + 1);
+
+        // Several threads: the time is taken in the same order as the frames.
+        let calculator = VrchatCalculator::new();
+        let source = calculator.add_source(vec![Parameter::JawOpen]).unwrap();
+        std::thread::scope(|scope| {
+            for _ in 0..4 {
+                scope.spawn(|| {
+                    for _ in 0..5000 {
+                        calculator.calculate(source, &[0.5]).unwrap();
+                    }
+                });
+            }
+        });
     }
 }

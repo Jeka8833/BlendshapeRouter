@@ -8,11 +8,13 @@ pub(crate) struct Sender {
     udp: Udp,
     time: Milliseconds,
     read_timeout_ms: u16,
+    /// The receiver has got a face: from the application or from a test.
+    has_face: bool,
 }
 
 impl Sender {
     pub(crate) fn new(udp: Udp, read_timeout_ms: u16) -> Self {
-        Self { udp, time: Milliseconds::default(), read_timeout_ms }
+        Self { udp, time: Milliseconds::default(), read_timeout_ms, has_face: false }
     }
 }
 
@@ -30,11 +32,16 @@ pub(crate) fn ping(read_timeout_ms: u16) -> Value {
 
 impl Protocol for Sender {
     fn send(&mut self, packet: &Packet<'_>) -> Result<()> {
+        self.has_face = true;
         let time = self.time.of(packet.time());
         let packet = encode(packet.values(), time, self.read_timeout_ms);
         self.udp.send(packet.to_string().as_bytes())
     }
-    fn send_idle(&mut self, _neutral: &Packet<'_>) -> Result<()> {
+    fn send_idle(&mut self, neutral: &Packet<'_>) -> Result<()> {
+        // After a test without data a ping would leave the last moment of the test.
+        if self.has_face {
+            return self.send(neutral);
+        }
         self.udp.send(ping(self.read_timeout_ms).to_string().as_bytes())
     }
 }

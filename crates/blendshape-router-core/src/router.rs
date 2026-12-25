@@ -143,7 +143,8 @@ impl Router {
     }
 
     /// Moves one output through its whole range, the rest of the face is neutral. Works also for a
-    /// disabled output or half. A new avatar stops the test.
+    /// disabled output or half, also if the application has written its address: after the test it is
+    /// neutral. A new avatar stops the test.
     pub fn start_test(&self, connection: ConnectionId, output: OutputId) -> Result<()> {
         self.shared.start_test(connection, output)
     }

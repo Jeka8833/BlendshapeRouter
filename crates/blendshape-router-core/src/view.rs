@@ -227,6 +227,12 @@ impl View {
         Ok(view)
     }
 
+    /// The message shows the tested output.
+    pub(crate) fn is_tested(&self, tag: u32) -> bool {
+        let output = self.test.as_ref().map(|test| test.output);
+        self.messages.iter().any(|m| m.tag == tag && Some(m.output) == output)
+    }
+
     /// The messages that are sent.
     pub fn messages(&self) -> &[ViewMessage] {
         &self.messages
