@@ -1,20 +1,18 @@
 """Small hand-written additions to the generated bindings. Only conversions, no logic, and a clean end of the program."""
 import atexit
-import threading
 import time
 
-_changed = threading.Condition()
-_running, _ended = 0, None  # callbacks that run now, and when the last one has ended
+from . import _native
 
 
 @atexit.register
-def _wait_for_callbacks():
-    """Python stops every other thread that wants to run its code after this. On Linux the whole program breaks with an error if
-    that happens in a callback. A callback has 2 s for its answer."""
-    with _changed:
-        _changed.wait_for(lambda: _running == 0, 2)
-    if _ended is not None:  # the way back from the callback into the library needs Python for a moment too
-        time.sleep(max(0.0, _ended + 0.1 - time.monotonic()))
+def _end_callbacks():
+    """From now on no thread of the library goes into Python. Python stops such a thread while it ends, on Linux the whole program breaks
+    with an error then, and a call after the end breaks the program everywhere. Callbacks that run now are finished first, they have 2 s
+    for the answer."""
+    end = time.monotonic() + 2
+    while _native._end_callbacks() and time.monotonic() < end:
+        time.sleep(0.001)
 
 
 class _Callback:
@@ -24,16 +22,8 @@ class _Callback:
         self._function = function
 
     def on_connection(self, request):
-        global _running, _ended
-        with _changed:
-            _running += 1
-        try:
-            # BoltFFI expects (success, value). An exception is reported by BoltFFI itself.
-            return True, self._function(request)
-        finally:
-            with _changed:
-                _running, _ended = _running - 1, time.monotonic()
-                _changed.notify_all()
+        # BoltFFI expects (success, value). An exception is reported by BoltFFI itself.
+        return True, self._function(request)
 
     on_avatar = on_connection
 

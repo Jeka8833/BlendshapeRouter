@@ -148,4 +148,38 @@ programs = [
 for program in programs:
     text = program.communicate(timeout=30)[0]
     assert (program.returncode, text.strip()) == (0, "answered"), (program.returncode, text)
+
+# A program that ends without a shutdown, and a callback or a thread keeps the router. The threads of the library still run then: they
+# need their code, and they must not call Python any more. The process waits in `getchar` after the end of Python, so there is time for
+# both mistakes. Python frees the native part only if the program has the module itself (`import blendshape_router`), not only its names.
+PROGRAM = """
+import ctypes, sys, threading, time
+import blendshape_router
+ctypes.pythonapi.Py_AtExit(ctypes.CDLL("ucrtbase" if sys.platform == "win32" else None).getchar)
+router = blendshape_router.Router()
+if sys.argv[3] == "callback":
+    router.set_avatar_configurator(blendshape_router.callback(lambda request: blendshape_router.ConnectionConfig.defaults()))
+else:
+    threading.Thread(target=lambda: time.sleep(60), daemon=True).start()
+router.connect_vrchat(sys.argv[1], sys.argv[2], blendshape_router.VrchatOptions(avatar_poll_ms=50))
+while router.connections()[0].state != blendshape_router.ConnectionState.ACTIVE:
+    time.sleep(0.01)
+print("ends", flush=True)
+"""
+router = Router()
+connection = router.connect_vrchat(osc, oscquery, OPTIONS)
+programs = [
+    subprocess.Popen([sys.executable, "-W", "error", "-c", PROGRAM, osc, oscquery, keeper], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    for keeper in ["callback", "thread"] * 2
+]
+for program in programs:
+    text = program.stdout.readline()
+    assert text == "ends\n", text
+time.sleep(0.5)  # now Python has ended there
+for new in ["avtr_f", "avtr_g"]:
+    avatar(router, connection, new)
+    time.sleep(0.3)
+results = [(program.communicate(timeout=30)[0], hex(program.returncode & 0xFFFFFFFF)) for program in programs]  # closes their input
+assert results == [("", "0x0")] * 4, results
+router.shutdown()
 print("python callbacks ok")

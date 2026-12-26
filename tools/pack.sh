@@ -66,6 +66,7 @@ python_() {
   rm -rf $dist/python
   "$BOLTFFI" ${overlay[@]+"${overlay[@]}"} generate python --deny-skipped
   "$python" extras/python/declare_parsers.py $dist/python/blendshape_router/_native.c
+  "$python" extras/python/clean_end.py $dist/python/blendshape_router/_native.c
   "$BOLTFFI" ${overlay[@]+"${overlay[@]}"} pack python --release --deny-skipped --regenerate false --python "$python"
   cp extras/python/_extras.py $dist/python/blendshape_router/
   printf '\nfrom ._extras import callback, check_version as _check_version\n\n__version__ = PACKAGE_VERSION\n_check_version(__version__, version())\n__all__.append("callback")\n' >> $dist/python/blendshape_router/__init__.py
