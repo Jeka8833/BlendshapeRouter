@@ -65,7 +65,7 @@ GitHub has too few Macs with Apple silicon (`macos-15`): a job that waits 15 min
 
 1. The version: `[workspace.package]` and the four lines `blendshape-router-*` in `[workspace.dependencies]` of `Cargo.toml`, the three crates in `agents/rust.md`, the line for Gradle in the three README files, then `cargo check`. `tools/check_release.py` finds a forgotten one.
 2. Push to `main`, start `ci.yml` there by hand and wait until it is green on all systems.
-3. Actions, Release, Run workflow: first `nothing`, then `everything`. Order: GitHub Packages; Maven Central checks the files; PyPI, NuGet.org and Maven Central publish; the tag `v<version>` with a release that has all files; crates.io. What is on PyPI, NuGet.org, Maven Central or crates.io can never be changed or uploaded again, a mistake needs a new version.
+3. Actions, Release, Run workflow: first `nothing`, then `everything`. Order: GitHub Packages; Maven Central checks the files; PyPI, NuGet.org and Maven Central publish; the tag `v<version>` with a release that has only the list of changes, no files; crates.io. What is on PyPI, NuGet.org, Maven Central or crates.io can never be changed or uploaded again, a mistake needs a new version.
 4. If a job failed: "Re-run failed jobs". What is already public is left out.
 5. Only for the first release, crates.io: see "Needed once".
 

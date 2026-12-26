@@ -495,14 +495,14 @@ jobs:
           CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
           UPLOAD: ${{ steps.central.outputs.upload }}
         run: python3 tools/central.py publish "$UPLOAD"
-      # GitHub Packages asks for a token even for public packages. From here everybody can take the files.
+      # Only the list of changes. The packages are in the registries, not here.
       - name: Tag and release on GitHub
         if: inputs.publish == 'everything'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 ||
-            gh release create "v$VERSION" ready/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes
+            gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes
       # crates.io lets a workflow publish only crates that exist. The first version of each one is published by hand.
       - name: Which crates are missing on crates.io
         id: crates

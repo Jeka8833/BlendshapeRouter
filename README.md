@@ -196,7 +196,7 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
 
 </details>
 
-All files are also in the [releases](https://github.com/Jeka8833/BlendshapeRouter/releases). No release yet, or no package for your computer? [Build it from the source code](agents/development.md#commands). The avatar does not move? [What to look at, in this order](https://blendshaperouter.jeka8833.pp.ua/guides/nothing-moves/).
+No package for your computer? [Build it from the source code](agents/development.md#commands). The avatar does not move? [What to look at, in this order](https://blendshaperouter.jeka8833.pp.ua/guides/nothing-moves/).
 
 ## The numbers that you give
 

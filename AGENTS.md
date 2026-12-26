@@ -31,7 +31,7 @@ sources.
 
 - Take exactly one package in a program. The small ones have the same names of types, only without the other half. For both halves take the full one, never the two small ones together.
 - In Python all three are `import blendshape_router`. In C# the namespace is always `BlendshapeRouter`, in Java the package `io.github.jeka8833.blendshaperouter`.
-- If a registry does not have the package, take the files from <https://github.com/Jeka8833/BlendshapeRouter/releases>, or build them from the source code.
+- Take the packages from these registries, not from the releases on GitHub. If there is no package for a system, build it from the source code.
 - Platforms: Windows x64, Linux x64 and ARM64 with glibc 2.28 or newer, macOS. Windows on ARM64 only for C# and Rust; Java and Python only as x64 programs that Windows 11 emulates as a whole, not tried. 32-bit Windows and Linux (x86) only for Rust. Rust also compiles for 32-bit ARM, Android and iOS, not tried. No WebAssembly.
 
 ## The model in five words

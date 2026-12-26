@@ -29,7 +29,7 @@ router.set_chain(&[Parameter::JawOpen, Parameter::JawLeft], Chain::new().number(
 
 - `Step<f64>` goes into `Chain::number`, `Step<Quaternion>` into `Chain::rotation`. The step is cloned for every parameter.
 - `apply` runs inside of `submit`: it must be fast and must not wait. Use `time.as_nanos()`, not the number of frames.
-- `reset` is called after `clear` and before a new chain works.
+- `reset` is called after `clear`. A new chain does not call it: it starts with new copies of its steps.
 - A result that is not finite is ignored, the last good value stays and the chain is reset.
 
 ## A protocol
