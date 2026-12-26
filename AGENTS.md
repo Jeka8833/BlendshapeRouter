@@ -15,7 +15,7 @@ The library does **not** track a face, does not read a camera and does not save 
 | Names, order, ranges and directions of the input; ARKit or MediaPipe shapes to our input | `agents/parameters.md` |
 | What the user must switch on in VRChat, Warudo, Unreal and so on; nothing moves | `agents/programs.md` |
 | An own protocol or an own filter in Rust | `agents/extending.md` |
-| Change this repository, build packages, release | `agents/development.md` |
+| Change this repository, build packages | `agents/development.md` |
 
 The code in these files is compiled and run by `tools/check_agents.py` of the repository, so copy it as it is. Do not guess names: every enum value and method is in the package itself, in `tests/api/*.txt` of the repository, or in the generated
 sources.
