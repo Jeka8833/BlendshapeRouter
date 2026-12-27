@@ -211,6 +211,42 @@ fn the_native_look_is_pitch_and_yaw() {
     wait_for("the left eye down, the right one to the left", 3, || sent([30.0, 0.0, 0.0, -30.0]));
 }
 
+/// VRChat takes the middle of both eyes, so they must go round together. Opposite ones only squint.
+#[test]
+fn the_test_of_the_native_look_moves_both_eyes_together() {
+    let game = FakeGame::new();
+    game.wear("avtr_1", &["v2/JawOpen"]);
+    let address = "/tracking/eye/LeftRightPitchYaw";
+    lock(&game.nodes).push((address.into(), "ffff", 2, json!(null)));
+    // Without any data of a tracker.
+    let router = Router::new();
+    let id = connect_vrchat(&router, game.osc, Some(game.http), graph()).unwrap();
+    wait_for("the avatar", 3, || router.outputs(id).is_ok_and(|outputs| outputs.len() == 2));
+    let looks = || -> Vec<[f32; 4]> {
+        let number = |value: &rosc::OscType| match value {
+            rosc::OscType::Float(v) => *v,
+            other => panic!("not a float: {other:?}"),
+        };
+        let all = lock(&game.received);
+        let found = all.iter().filter(|r| r.0 == address);
+        found.map(|r| r.1.iter().map(number).collect::<Vec<_>>().try_into().unwrap()).collect()
+    };
+    assert_eq!(looks(), [[0.0; 4]; 0]);
+
+    router.start_test(id, VrchatOutput::NativeLeftRightPitchYaw.into()).unwrap();
+    let reached = |k: usize, end: f32| looks().iter().any(|look| look[k] * end >= 14.0);
+    // One turn takes a second.
+    wait_for("the whole circle", 5, || (0..4).all(|k| reached(k, 1.0) && reached(k, -1.0)));
+    let tested = looks();
+    router.stop_test(id).unwrap();
+    for look in &tested {
+        let [left_pitch, left_yaw, right_pitch, right_yaw] = *look;
+        assert_eq!([left_pitch, left_yaw], [right_pitch, right_yaw], "both eyes: {look:?}");
+        assert!((left_pitch.hypot(left_yaw) - 15.0).abs() < 0.01, "the circle: {look:?}");
+    }
+    wait_for("the eyes look straight", 3, || looks().last() == Some(&[0.0; 4]));
+}
+
 /// VRChat blinks and looks around by itself after 10 s without data, for the eyelids and the look apart. Zeros of
 /// a tracker without eyes would stop that for ever.
 #[test]

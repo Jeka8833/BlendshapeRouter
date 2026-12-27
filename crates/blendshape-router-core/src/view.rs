@@ -319,7 +319,9 @@ impl View {
                 } else {
                     // Several numbers are a rotation in degrees. A small circle, not half a turn.
                     const DEGREES: f64 = 15.0;
-                    (DEGREES * (angle + k as f64 * std::f64::consts::FRAC_PI_2).sin()) as f32
+                    // Four numbers are pitch and yaw of two eyes. Both eyes get the same circle.
+                    let quarter = if message.count == 4 { k % 2 } else { k };
+                    (DEGREES * (angle + quarter as f64 * std::f64::consts::FRAC_PI_2).sin()) as f32
                 };
                 let entry = message.start + k;
                 self.values[entry] = encode(value, self.entries[entry].show);
