@@ -14,7 +14,7 @@ A connection is a number (`ulong`, `long`, `int`), a source too (`uint`, `int`, 
 | `set_chain(parameters, steps)`, `chain(parameter)` | Filters and calibration, from the next value on. An empty list removes them |
 | `set_connection_filter(filter)`, `clear_connection_filter()` | May we connect to a program that was found? Default: only this computer |
 | `set_avatar_configurator(configurator)`, `clear_avatar_configurator()` | The settings after every change of an avatar. An error or no answer in 2 s: the default settings and the event `Failed`. Without a callback the current settings stay |
-| `discover_vrchat(options)`, `discover_ifacialmocap(options)`, `discover_meowface(options)`, `discover_foxyface(options)` | Finds programs until `stop_discovery(protocol)`. A second call replaces the options. Live Link Face and Babble have no discovery |
+| `discover_vrchat(options)`, `discover_ifacialmocap(options)`, `discover_meowface(options)`, `discover_foxyface(options)` | Finds programs until `stop_discovery(protocol)`. A second call replaces the options. MeowFace and FoxyFace: at most 30 addresses of one computer. Live Link Face and Babble have no discovery |
 | `connect_vrchat(osc, oscquery or none, options)` -> connection | A known game. Without `oscquery` the avatar is unknown: the face is not sent, only `osc_write_unchecked` works |
 | `connect_ifacialmocap / _meowface / _foxyface / _livelink / _babble(address, options)` -> connection | A known address. Also if nobody listens there: UDP does not tell |
 | `connections()` | List of `ConnectionInfo` |

@@ -634,6 +634,33 @@ fn found_programs_are_checked_and_the_filter_decides() {
     drop(stop);
 }
 
+/// An answer that is too long comes before the filter, so its program is not a game. The avatar of a real game
+/// can have a very large tree.
+#[test]
+fn only_the_avatar_of_a_game_may_be_large() {
+    let (evil, game) = (FakeGame::new(), FakeGame::new());
+    evil.wear(&"x".repeat(64 << 10), &["v2/JawOpen"]);
+    let others: Vec<_> = (0..10_000).map(|k| format!("A parameter without a face {k}")).collect();
+    let names: Vec<_> = others.iter().map(String::as_str).chain(["v2/JawOpen"]).collect();
+    game.wear("avtr_1", &names);
+    let router = Router::new();
+    let source = router.add_source(&[Parameter::JawOpen]).unwrap();
+    router.submit(source, &[0.5]).unwrap();
+    let asked = Arc::new(Mutex::new(Vec::new()));
+    let copy = asked.clone();
+    router
+        .set_connection_filter(move |request| {
+            lock(&copy).push(request.name.clone());
+            Ok(Decision::Allow)
+        })
+        .unwrap();
+    let network = Network::of(&router.internal_handle()).unwrap();
+    let services = [("evil".to_string(), evil.http), ("game".to_string(), game.http)];
+    let _stop = network.follow_for_test(services.into_iter(), graph());
+    wait_for("the face", 10, || game.is("v2/JawOpen", 0.5));
+    assert_eq!(*lock(&asked), ["game"]);
+}
+
 /// A new search asks about a refused game again. A connection that the application has closed stays closed
 /// until then, also if the search was started again while it was open.
 #[test]

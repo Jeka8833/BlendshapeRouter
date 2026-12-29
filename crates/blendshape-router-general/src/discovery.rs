@@ -19,6 +19,9 @@ const STEP: Duration = Duration::from_millis(100);
 const FORGET: Duration = Duration::from_secs(10);
 /// A broken or evil program must not fill the memory.
 const MAXIMUM_KNOWN: usize = 256;
+/// The same for one receiver, by its IP. One packet can have hundreds of ports: without this limit it would take
+/// all places, or open a connection to every port.
+const MAXIMUM_ADDRESSES: usize = 30;
 
 fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
     mutex.lock().unwrap_or_else(PoisonError::into_inner)
@@ -69,6 +72,12 @@ fn receiver(address: SocketAddr) -> SocketAddr {
     };
     let ip = if is_this_computer(address.ip()) { local } else { address.ip() };
     SocketAddr::new(ip, address.port())
+}
+
+/// There is no place for one more address of this receiver.
+fn is_full(known: &HashMap<SocketAddr, State>, receiver: IpAddr) -> bool {
+    let same = known.keys().filter(|address| address.ip() == receiver).count();
+    known.len() >= MAXIMUM_KNOWN || same >= MAXIMUM_ADDRESSES
 }
 
 /// One discovery with its settings.
@@ -252,7 +261,7 @@ impl Active {
             c.protocol == self.kind.protocol && receiver(c.address) == found.address
         };
         // The application has already connected to it by its address.
-        if known.len() >= MAXIMUM_KNOWN || open.iter().any(is_same) {
+        if is_full(&known, found.address.ip()) || open.iter().any(is_same) {
             return;
         }
         let here = found.address.ip().is_loopback();
@@ -328,4 +337,28 @@ pub(crate) fn meowface(packet: &[u8], from: IpAddr) -> Vec<Found> {
 /// FoxyFace: `{"Port":25747,"InterfaceVersion":"1.0"}`.
 pub(crate) fn foxyface(packet: &[u8], from: IpAddr) -> Vec<Found> {
     json(packet, from, &["Port"], "FoxyFace")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn one_receiver_does_not_take_all_places() {
+        let mut known = HashMap::new();
+        let mut add = |ip: [u8; 4], ports: std::ops::Range<u16>| {
+            for port in ports {
+                known.insert((ip, port).into(), State::Closed(Instant::now()));
+            }
+            [[10, 0, 0, 1], [10, 0, 0, 2]].map(|ip| is_full(&known, ip.into()))
+        };
+        assert_eq!(add([10, 0, 0, 1], 1..30), [false, false]);
+        assert_eq!(add([10, 0, 0, 1], 30..31), [true, false]);
+        // Many receivers together.
+        for k in 3..10 {
+            add([10, 0, 0, k], 1..31);
+        }
+        assert_eq!(add([10, 0, 0, 10], 1..16), [true, false]);
+        assert_eq!(add([10, 0, 0, 10], 16..17), [true, true]);
+    }
 }

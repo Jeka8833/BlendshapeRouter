@@ -598,6 +598,24 @@ fn receivers_are_found() {
     assert!(start.elapsed() < Duration::from_millis(500), "{:?}", start.elapsed());
 }
 
+/// One packet can have hundreds of ports, and more packets can have other ones.
+#[test]
+fn a_receiver_gets_at_most_30_connections() {
+    let router = Router::new();
+    let port = free_port();
+    let options = MeowfaceOptions::new().with_config(graph()).with_discovery_port(port);
+    discover_meowface(&router, options).unwrap();
+    let receivers: Vec<_> = (0..80).map(|_| socket()).collect();
+    let ports: Vec<_> = receivers.iter().map(|r| r.local_addr().unwrap().port()).collect();
+    let open =
+        || router.connections().unwrap().iter().map(|c| c.address.port()).collect::<Vec<_>>();
+    announce(&json!({ "ports": ports[..40] }).to_string(), port);
+    wait_for("the connections", 3, || open().len() >= 30);
+    announce(&json!({ "ports": ports[40..] }).to_string(), port);
+    sleep(Duration::from_millis(300));
+    assert_eq!(open(), ports[..30]);
+}
+
 /// A broadcast of a program on this computer comes from its address in the network, not from `127.0.0.1`.
 #[test]
 fn one_program_with_two_addresses_gets_one_connection() {

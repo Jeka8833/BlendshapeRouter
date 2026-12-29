@@ -14,8 +14,11 @@ use std::net::{IpAddr, SocketAddr};
 use std::time::Duration;
 use tokio::net::TcpStream;
 
-/// A tree of an avatar has some hundred kilobytes.
+/// A tree of an avatar has some hundred kilobytes, the one of a very large avatar several megabytes.
 const LARGEST_ANSWER: usize = 64 << 20;
+/// `/avatar/change` and `?HOST_INFO` have some hundred bytes. They are read before the filter is asked, so any
+/// program in the network can answer here. In memory JSON takes up to 25 times more than its text.
+const LARGEST_SHORT_ANSWER: usize = 64 << 10;
 
 type AnyError = Box<dyn std::error::Error + Send + Sync>;
 
@@ -37,6 +40,11 @@ fn encode_path(path: &str) -> String {
     result
 }
 
+fn largest_answer(path: &str, query: &str) -> usize {
+    let is_short = path == "/avatar/change" || query == "?HOST_INFO";
+    if is_short { LARGEST_SHORT_ANSWER } else { LARGEST_ANSWER }
+}
+
 /// `None`: the game does not have this address.
 async fn get(server: SocketAddr, path: &str, query: &str) -> Result<Option<Value>, AnyError> {
     let stream = TcpStream::connect(server).await?;
@@ -54,7 +62,8 @@ async fn get(server: SocketAddr, path: &str, query: &str) -> Result<Option<Value
             StatusCode::OK => {}
             other => return Err(format!("the game answered {other}").into()),
         }
-        let body = Limited::new(answer.into_body(), LARGEST_ANSWER).collect().await?.to_bytes();
+        let body = Limited::new(answer.into_body(), largest_answer(path, query));
+        let body = body.collect().await?.to_bytes();
         let body = body.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(&body);
         Ok(Some(serde_json::from_slice(body)?))
     };
@@ -197,6 +206,36 @@ mod tests {
         assert_eq!(plain_folder("/avatar/parameters/#Echo/v2/JawOpen"), Some("/avatar/parameters"));
         assert_eq!(plain_folder("/avatar/Лицо/a b"), Some("/avatar"));
         assert_eq!((plain_folder("/a b"), plain_folder("/avatar/change")), (Some("/"), None));
+    }
+
+    #[test]
+    fn only_a_tree_may_be_large() {
+        const SHORT: usize = 64 << 10;
+        let cases = [
+            ("/avatar/change", "", SHORT, true),
+            ("/avatar/change", "", SHORT + 1, false),
+            ("/", "?HOST_INFO", SHORT, true),
+            ("/", "?HOST_INFO", SHORT + 1, false),
+            ("/", "", 5 << 20, true),
+        ];
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let server = listener.local_addr().unwrap();
+        std::thread::spawn(move || {
+            use std::io::{Read, Write};
+            for (.., size, _) in cases {
+                let (mut stream, _) = listener.accept().unwrap();
+                let _ = stream.read(&mut [0; 4096]).unwrap();
+                let body = format!("\"{}\"", "x".repeat(size - 2));
+                let head = format!("HTTP/1.1 200 OK\r\nContent-Length: {size}\r\n\r\n");
+                // The other side does not wait for the end of a long answer.
+                let _ = stream.write_all((head + &body).as_bytes());
+            }
+        });
+        let runtime = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+        for (path, query, size, is_read) in cases {
+            let answer = runtime.block_on(ask(server, path, query, Duration::from_secs(5)));
+            assert_eq!(answer.is_ok(), is_read, "{path}{query}, {size} bytes: {:?}", answer.err());
+        }
     }
 
     #[test]
