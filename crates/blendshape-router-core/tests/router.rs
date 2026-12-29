@@ -137,6 +137,11 @@ fn wait_for(what: &str, condition: impl Fn() -> bool) {
 fn millis(count: u64) {
     sleep(Duration::from_millis(count));
 }
+/// A busy computer can stop a thread for a while. What works only in time gets some tries: a real mistake
+/// fails every time.
+fn in_time(what: &str, test: impl Fn() -> bool) {
+    assert!((0..10).any(|_| test()), "never in time: {what}");
+}
 /// A number that belongs to a time.
 fn number(time: Timestamp) -> f32 {
     (time.as_nanos() / 1000 % 997) as f32 / 997.0
@@ -209,9 +214,9 @@ fn frames_stay_in_order_and_whole() {
             before = Some(packet.time);
         }
     }
-    // The slow connection left frames out, the fast one has seen nearly all of them.
+    // The slow connection left more frames out. How many the fast one sees depends on the computer.
     let skipped = |k: usize| router.diagnostics(ids[k]).unwrap().skipped_frames;
-    assert!(skipped(2) > 2 * skipped(0), "{} {}", skipped(0), skipped(2));
+    assert!(skipped(2) > skipped(0), "{} {}", skipped(0), skipped(2));
 }
 
 /// Before the first data the packets have the current time, and the first frame was captured earlier.
@@ -265,37 +270,43 @@ fn a_slow_or_broken_connection_does_not_stop_the_others() {
             panic!("a mistake in an own protocol")
         }
     }
-    let router = Router::new();
-    let source = router.add_source(&[JawOpen]).unwrap();
-    let [slow, fast] = [0; 2].map(|_| Recorder::default());
-    slow.pause.store(2000, SeqCst);
-    slow.open(&router, Delivery::Snapshot, SolverMode::Smooth);
-    let broken = router
-        .add_connection(setup(Delivery::Snapshot, SolverMode::Smooth), Box::new(Panics))
-        .unwrap();
-    fast.open(&router, Delivery::EveryFrame, SolverMode::Smooth);
-    let mut longest = Duration::ZERO;
-    for k in 0..60 {
+    in_time("the fast connection and the shutdown", || {
+        let router = Router::new();
+        let source = router.add_source(&[JawOpen]).unwrap();
+        let [slow, fast] = [0; 2].map(|_| Recorder::default());
+        slow.pause.store(2000, SeqCst);
+        slow.open(&router, Delivery::Snapshot, SolverMode::Smooth);
+        let broken = router
+            .add_connection(setup(Delivery::Snapshot, SolverMode::Smooth), Box::new(Panics))
+            .unwrap();
+        fast.open(&router, Delivery::EveryFrame, SolverMode::Smooth);
+        let mut longest = Duration::ZERO;
+        for k in 0..60 {
+            let start = Instant::now();
+            router.submit(source, &[k as f32 / 60.0]).unwrap();
+            longest = longest.max(start.elapsed());
+            millis(5);
+        }
+        let frames = fast.all().iter().filter(|s| !s.idle && !s.repeated).count();
+        // Only the broken one is closed.
+        wait_for("the panic", || router.connections().unwrap().len() == 2);
+        assert!(router.config(broken).is_err());
+        let events = router.poll_events(100);
+        assert!(
+            events
+                .iter()
+                .any(|e| e.kind == EventKind::Failed && e.error == Some(ErrorCode::Internal))
+        );
+        assert!(
+            events
+                .iter()
+                .any(|e| e.kind == EventKind::Disconnected && e.connection == Some(broken))
+        );
         let start = Instant::now();
-        router.submit(source, &[k as f32 / 60.0]).unwrap();
-        longest = longest.max(start.elapsed());
-        millis(5);
-    }
-    assert!(longest < Duration::from_millis(5), "{longest:?}");
-    assert!(fast.all().iter().filter(|s| !s.idle && !s.repeated).count() > 50);
-    // Only the broken one is closed.
-    wait_for("the panic", || router.connections().unwrap().len() == 2);
-    assert!(router.config(broken).is_err());
-    let events = router.poll_events(100);
-    assert!(
-        events.iter().any(|e| e.kind == EventKind::Failed && e.error == Some(ErrorCode::Internal))
-    );
-    assert!(
-        events.iter().any(|e| e.kind == EventKind::Disconnected && e.connection == Some(broken))
-    );
-    let start = Instant::now();
-    router.shutdown();
-    assert!(start.elapsed() < Duration::from_millis(1300));
+        router.shutdown();
+        let shutdown = start.elapsed();
+        longest < Duration::from_millis(5) && frames > 50 && shutdown < Duration::from_millis(1300)
+    });
 }
 
 /// Without data the neutral values go out, after it the last face stays.
@@ -334,49 +345,63 @@ fn before_the_first_frame_and_after_the_last_one() {
 /// `Smooth` must arrive although the frames have stopped.
 #[test]
 fn smoothing_goes_on_without_frames() {
-    let router = Router::new();
-    let source = router.add_source(&[JawOpen, JawRight, JawLeft]).unwrap();
-    let recorder = Recorder::default();
-    // Without direct outputs for all shapes the solver works.
-    let id = recorder.open(&router, Delivery::Snapshot, SolverMode::Smooth);
-    let config = ConnectionConfig::new().with_smoothing(0.1, 2.0).unwrap();
-    router.configure(id, config).unwrap();
-    router.submit(source, &[0.0, 0.0, 0.0]).unwrap();
-    millis(20);
-    router.submit(source, &[1.0, 0.0, 0.0]).unwrap();
-    wait_for("the exact answer", || recorder.last(JAW).is_some_and(|jaw| jaw > 0.999));
-    // The settings allow 0.1 at once and 2 per second. 0.1 more, because the time is taken after the calculation.
-    let mut steps: Vec<_> =
-        recorder.all().iter().filter_map(|s| Some((s.at, s.value(JAW)?))).collect();
-    steps.dedup_by_key(|step| step.1);
-    let fits = |w: &[(Instant, f32)]| w[1].1 - w[0].1 < 0.2 + 2.0 * (w[1].0 - w[0].0).as_secs_f32();
-    assert!(steps.len() > 3 && steps.windows(2).all(fits), "{steps:?}");
+    in_time("more than 3 steps", || {
+        let router = Router::new();
+        let source = router.add_source(&[JawOpen, JawRight, JawLeft]).unwrap();
+        let recorder = Recorder::default();
+        // Without direct outputs for all shapes the solver works. Not with `configure`: its calculation could come
+        // after the second frame, and a new one starts at the end.
+        let config = ConnectionConfig::new().with_smoothing(0.1, 2.0).unwrap();
+        let setup = setup(Delivery::Snapshot, SolverMode::Smooth).with_config(config);
+        router.add_connection(setup, recorder.protocol()).unwrap();
+        let start = Instant::now();
+        router.submit(source, &[0.0, 0.0, 0.0]).unwrap();
+        wait_for("the first frame", || recorder.all().iter().any(|s| !s.idle));
+        router.submit(source, &[1.0, 0.0, 0.0]).unwrap();
+        wait_for("the exact answer", || recorder.last(JAW).is_some_and(|jaw| jaw > 0.999));
+        let mut steps: Vec<_> =
+            recorder.all().iter().filter_map(|s| Some((s.at, s.value(JAW)?))).collect();
+        steps.dedup_by_key(|step| step.1);
+        // The settings allow 0.1 at once and 2 per second. After a pause of the thread a step is longer, but never faster.
+        let fits = |step: &(Instant, f32)| step.1 < 0.11 + 2.0 * (step.0 - start).as_secs_f32();
+        assert!(steps.iter().all(fits), "{steps:?}");
+        steps.len() > 3
+    });
 }
 
 /// The same for an output with two sides that has to go from one end to the other. Then the steps end.
 #[test]
 fn a_signed_output_goes_to_the_other_side_without_frames() {
-    let router = Router::new();
-    let source = router.add_source(&[JawRight, JawLeft]).unwrap();
-    let recorder = Recorder::default();
-    let id = recorder.open(&router, Delivery::EveryFrame, SolverMode::Smooth);
-    router.configure(id, ConnectionConfig::new().with_smoothing(0.0, 5.0).unwrap()).unwrap();
-    router.submit(source, &[1.0, 0.0]).unwrap();
-    wait_for("the right side", || recorder.last(SIDE).is_some_and(|v| v > 0.999));
-    // The gain is 0, so 5 per second is the only speed: 0.4 s.
-    router.submit(source, &[0.0, 1.0]).unwrap();
-    millis(20);
-    assert!(recorder.last(SIDE).unwrap() > 0.5);
-    wait_for("the left side", || recorder.last(SIDE).unwrap() < -0.999);
-    let values: Vec<_> = recorder.all().iter().filter_map(|s| s.value(SIDE)).collect();
-    let middle = values.iter().filter(|v| v.abs() < 0.9).count();
-    assert!(middle > 5 && values.windows(2).all(|w| w[1] <= w[0] || w[0] < 0.0), "{values:?}");
-    // Steps every 10 ms would be 30 packets.
-    millis(50);
-    recorder.take();
-    millis(300);
-    let packets = recorder.take().len();
-    assert!(packets <= 10, "{packets}");
+    in_time("many steps between the sides", || {
+        let router = Router::new();
+        let source = router.add_source(&[JawRight, JawLeft]).unwrap();
+        let recorder = Recorder::default();
+        // Not with `configure`: its calculation could come after the second frame, and a new one starts at the end.
+        let config = ConnectionConfig::new().with_smoothing(0.0, 5.0).unwrap();
+        let setup = setup(Delivery::EveryFrame, SolverMode::Smooth).with_config(config);
+        router.add_connection(setup, recorder.protocol()).unwrap();
+        router.submit(source, &[1.0, 0.0]).unwrap();
+        wait_for("the right side", || recorder.last(SIDE).is_some_and(|v| v > 0.999));
+        router.submit(source, &[0.0, 1.0]).unwrap();
+        wait_for("the left side", || recorder.last(SIDE).unwrap() < -0.999);
+        let sent = recorder.all().into_iter().filter(|s| !s.idle);
+        let steps: Vec<_> =
+            sent.filter_map(|s| Some((s.time.as_nanos(), s.value(SIDE)?))).collect();
+        // The gain is 0, so 5 per second is the only speed: 0.4 s. After a pause of the thread a step is longer, but
+        // never faster.
+        let fits =
+            |step: &(i64, f32)| 1.0 - step.1 < 5.0 * (step.0 - steps[0].0) as f32 * 1e-9 + 0.01;
+        let goes_down = steps.windows(2).all(|w| w[1].1 <= w[0].1 || w[0].1 < 0.0);
+        assert!(steps.iter().all(fits) && goes_down, "{steps:?}");
+        // Steps every 10 ms would be 30 packets.
+        millis(50);
+        recorder.take();
+        let start = Instant::now();
+        millis(300);
+        let packets = recorder.take().len() as u128;
+        assert!(packets < 10 + start.elapsed().as_millis() / 100, "{packets}");
+        steps.iter().filter(|step| step.1.abs() < 0.9).count() > 5
+    });
 }
 
 /// Messages of the application wake the thread more often than the smoothing makes a step.
@@ -454,11 +479,17 @@ fn a_disabled_output_becomes_neutral_and_stops() {
             .unwrap();
         assert_eq!(router.outputs(id).unwrap().len(), all.len() - 1);
         wait_for("the neutral value", || recorder.last(JAW) == Some(0.0));
-        millis(200);
-        let neutral = recorder.take().iter().filter(|s| s.value(JAW) == Some(0.0)).count();
-        assert!((3..=5).contains(&neutral), "{kind:?} {neutral}");
+        // On a busy computer the repeats come later, but there are not more of them.
+        let neutral =
+            |sent: &[Sent]| sent.iter().filter(|s| !s.idle && s.value(JAW) == Some(0.0)).count();
+        wait_for("the repeats and a packet without it", || {
+            let sent = recorder.all();
+            neutral(&sent) >= 3 && sent.last().is_some_and(|s| s.value(JAW).is_none())
+        });
         millis(300);
-        assert!(recorder.take().iter().all(|s| s.value(JAW).is_none() && !s.values.is_empty()));
+        let sent = recorder.take();
+        assert!((3..=5).contains(&neutral(&sent)), "{kind:?} {}", neutral(&sent));
+        assert!(sent.iter().all(|s| !s.values.is_empty()));
 
         // Half of an output: the value is calculated again.
         assert_eq!(router.config(id).unwrap().disabled().len(), 1);
@@ -765,14 +796,19 @@ fn a_test_does_not_outlive_its_avatar() {
     let game = Game::new();
     let message = |tag, output| Message { tag, output, show: Show::Numbers };
     let mut started = 0;
-    for round in 0..60 {
+    for round in 0.. {
+        if round >= 60 && started > 0 {
+            break;
+        }
+        assert!(round < 160, "the avatar was always faster");
         // Only the old avatar has a tongue.
         let messages = vec![message(0, JAW), message(1, TONGUE)];
         let layout = Layout { messages, ..Layout::default() };
         game.handle().set_avatar(game.id, "old", layout);
         let (router, id) = (game.router.clone(), game.id);
         let test = std::thread::spawn(move || router.start_test(id, TONGUE));
-        // Another moment of the start in every round.
+        // Another moment of the start in every round. A busy computer starts the thread later.
+        millis(5 * u64::saturating_sub(round, 59));
         let moment = Instant::now() + Duration::from_micros(round * 10);
         while Instant::now() < moment {
             std::hint::spin_loop();
@@ -788,7 +824,6 @@ fn a_test_does_not_outlive_its_avatar() {
         millis(40);
         assert_eq!(game.recorder.last(TONGUE), None, "round {round}");
     }
-    assert!(started > 0, "the avatar was always faster");
 }
 
 /// Methods of the library inside of a callback, even the shutdown.

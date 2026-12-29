@@ -6,7 +6,7 @@ use blendshape_router_core::{
     Timestamp,
 };
 use discovery::Found;
-use send::utc_now;
+use send::both_clocks;
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
 use std::net::UdpSocket;
@@ -384,14 +384,17 @@ fn a_test_before_the_first_data_ends_neutral() {
 fn the_time_of_a_frame_is_sent() {
     let router = Router::new();
     let source = router.add_source(&[Parameter::JawOpen]).unwrap();
-    let offset = utc_now() - Timestamp::now().as_nanos();
-    // Captured half a second ago, the next one 20 ms later. The last one stays.
+    let (now, utc) = both_clocks();
+    let offset = utc - now;
+    // Captured half a second ago, the next one 200 ms later. The last one stays.
+    const LATER: i64 = 200_000_000;
     let start = Timestamp::now().as_nanos() - 500_000_000;
-    let times = [start, start + 20_000_000];
+    let times = [start, start + LATER];
     router.submit_at(source, Timestamp::from_nanos(times[0]), &[0.25]).unwrap();
     let sockets = PROTOCOLS.map(|p| (p.0, socket(), p.2, p.1));
     sockets.iter().for_each(|(_, s, _, connect)| _ = connect(&router, s.local_addr().unwrap()));
-    sleep(Duration::from_millis(20));
+    // A connection that has not sent the first frame yet would take only the second one.
+    sockets.iter().for_each(|(_, s, ..)| _ = s.peek(&mut [0; 65536]).unwrap());
     router.submit_at(source, Timestamp::from_nanos(times[1]), &[0.5]).unwrap();
     for (name, socket, read, _) in &sockets[1..4] {
         let packets = collect(socket, Duration::from_millis(300));
@@ -412,7 +415,7 @@ fn the_time_of_a_frame_is_sent() {
         let second = &faces[0];
         assert!(near(second.time, expected[1]), "{name}: {} {expected:?}", second.time);
         let difference = (second.time - first[0].time) * unit;
-        assert!((difference - 20_000_000).abs() <= unit, "{name}: {difference}");
+        assert!((difference - LATER).abs() <= unit, "{name}: {difference}");
         // A repeat has the time of the last frame. Only the timecode goes on.
         let last = faces.last().unwrap().time - second.time;
         assert_eq!(last > 100_000_000, is_livelink, "{name}: {last}");

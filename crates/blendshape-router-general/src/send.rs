@@ -52,12 +52,30 @@ pub(crate) fn short(value: f32) -> f64 {
 }
 
 /// Nanoseconds of UTC now.
-pub(crate) fn utc_now() -> i64 {
+fn utc_now() -> i64 {
     let nanos = |d: std::time::Duration| i64::try_from(d.as_nanos()).unwrap_or(i64::MAX);
     match SystemTime::now().duration_since(UNIX_EPOCH) {
         Ok(after) => nanos(after),
         Err(before) => -nanos(before.duration()),
     }
+}
+
+/// The monotonic clock and UTC at the same moment, in nanoseconds. The system can stop the thread between them for
+/// many milliseconds, so the shortest of five readings counts.
+pub(crate) fn both_clocks() -> (i64, i64) {
+    at_the_same_moment(utc_now)
+}
+fn at_the_same_moment(mut other: impl FnMut() -> i64) -> (i64, i64) {
+    let mut read = || {
+        let before = Timestamp::now().as_nanos();
+        let other = other();
+        (Timestamp::now().as_nanos() - before, before, other)
+    };
+    let mut best = read();
+    for _ in 1..5 {
+        best = best.min(read());
+    }
+    (best.1, best.2)
 }
 
 /// Milliseconds that never go back, also when the clock of the computer is changed: UTC at the first
@@ -69,10 +87,32 @@ pub(crate) struct Milliseconds {
 
 impl Milliseconds {
     pub(crate) fn of(&mut self, time: Timestamp) -> i64 {
-        static START: LazyLock<i64> = LazyLock::new(|| utc_now() - Timestamp::now().as_nanos());
+        static START: LazyLock<i64> = LazyLock::new(|| {
+            let (now, utc) = both_clocks();
+            utc - now
+        });
         let now = START.saturating_add(time.as_nanos()) / 1_000_000;
         // After a repeat or a test a frame can be a little older.
         self.last = self.last.max(now);
         self.last
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Live Link would take the pause for a change of the clock of the computer.
+    #[test]
+    fn a_pause_between_two_clocks_does_not_count() {
+        let mut tries = 0;
+        let (time, other) = at_the_same_moment(|| {
+            tries += 1;
+            if tries < 4 {
+                std::thread::sleep(std::time::Duration::from_millis(20));
+            }
+            Timestamp::now().as_nanos()
+        });
+        assert!(other - time < 10_000_000, "{}", other - time);
     }
 }

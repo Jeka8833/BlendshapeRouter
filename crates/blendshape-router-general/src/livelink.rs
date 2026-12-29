@@ -2,8 +2,8 @@
 //! changed, the timecode follows it: forward, or back by more than 1 s, at once. Back by 1 s or less it runs at
 //! half speed until the clock has caught up, so it does not go back.
 use crate::LivelinkOutput;
-use crate::send::{Udp, Values, utc_now};
-use blendshape_router_core::{Error, ErrorCode, Packet, Protocol, Result, Timestamp};
+use crate::send::{Udp, Values, both_clocks};
+use blendshape_router_core::{Error, ErrorCode, Packet, Protocol, Result};
 use std::collections::hash_map::RandomState;
 use std::hash::BuildHasher;
 
@@ -131,8 +131,9 @@ fn random_id() -> String {
 
 impl Protocol for Sender {
     fn send(&mut self, packet: &Packet<'_>) -> Result<()> {
-        let now = Timestamp::now().as_nanos();
-        let utc = self.clock.convert(packet.time().as_nanos(), now, utc_now());
+        // A pause between the two clocks would look like a change of the clock of the computer.
+        let (now, utc) = both_clocks();
+        let utc = self.clock.convert(packet.time().as_nanos(), now, utc);
         self.udp.send(&self.encode(packet.values(), utc))
     }
 }
