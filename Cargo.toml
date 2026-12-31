@@ -19,7 +19,7 @@ blendshape-router-build = { path = "crates/blendshape-router-build", version = "
 blendshape-router-core = { path = "crates/blendshape-router-core", version = "0.1.1" }
 blendshape-router-general = { path = "crates/blendshape-router-general", version = "0.1.1" }
 blendshape-router-vrcft = { path = "crates/blendshape-router-vrcft", version = "0.1.1", default-features = false }
-boltffi = "=0.33.1"
+boltffi = "=0.33.2"
 
 [workspace.lints.rust]
 missing_docs = "warn"

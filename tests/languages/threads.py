@@ -10,6 +10,7 @@ import gc
 import math
 import os
 import random
+import socket
 import subprocess
 import sys
 import threading
@@ -274,7 +275,8 @@ router.shutdown()
 
 # An answer that comes after its loop was closed: nobody gets it, and nobody hears about it either.
 late = Router()
-silent = late.connect_vrchat("127.0.0.1:9", "127.0.0.1:1", OPTIONS)
+server = socket.create_server(("127.0.0.1", 0))  # takes questions and never answers
+silent = late.connect_vrchat("127.0.0.1:9", f"127.0.0.1:{server.getsockname()[1]}", OPTIONS)
 unheard, sys.unraisablehook = [], lambda problem: unheard.append(repr(problem.exc_value))
 loop = asyncio.new_event_loop()
 task = loop.create_task(late.osc_read(silent, "/avatar/parameters/v2/JawOpen", 300))
@@ -286,6 +288,7 @@ assert not unheard, unheard
 late.shutdown()
 sys.unraisablehook = sys.__unraisablehook__
 task._log_destroy_pending = False  # that one is our own fault
+server.close()
 del task, loop, late
 
 # All threads use one router while several of them shut it down, and the last one that has it frees it.
@@ -351,11 +354,21 @@ started.wait()
 time.sleep(float(sys.argv[3]))
 """
 faulthandler.dump_traceback_later(300, exit=True)
+hanging = 0
 for turn in range(max(1, round(SECONDS))):
     programs = [subprocess.Popen([sys.executable, "-W", "error", "-c", PROGRAM, osc, oscquery, str(random.random() / 5)],
                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) for _ in range(6)]
     for program in programs:
-        text = program.communicate(timeout=120)[0]
+        try:
+            text = program.communicate(timeout=60)[0]
+        except subprocess.TimeoutExpired:
+            # Without the GIL Python itself can wait for ever here, about once in 300 to 1000 programs, also without our library: it stops a
+            # thread that has just got the lock of `_Py_brc` (Python/brc.c), and then needs this lock. Seen in 3.14.11 and 3.15.3.
+            program.kill()
+            program.communicate()
+            hanging += 1
+            assert free_threaded and hanging < 2, "a program does not end"
+            continue
         assert (program.returncode, text) == (0, ""), (hex(program.returncode & 0xFFFFFFFF), text[-3000:])
 faulthandler.cancel_dump_traceback_later()
 print(f"python threads ok, {'without' if free_threaded else 'with'} the GIL")

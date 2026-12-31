@@ -22,7 +22,7 @@ The way of a frame, all in `crates/blendshape-router-core/src`: `input.rs` (chec
 cargo fmt --check && cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace
 cargo clippy -p blendshape-router-ffi --no-default-features --features vrcft -- -D warnings    # also vrcft-network and general
 cargo test --target i686-pc-windows-msvc -p blendshape-router-core -p blendshape-router-build -p blendshape-router-vrcft -p blendshape-router-general    # 32 bits, on Linux i686-unknown-linux-gnu
-cargo install boltffi_cli --version 0.33.1 --locked --root target/tools                        # once
+cargo install boltffi_cli --version 0.33.2 --locked --root target/tools                        # once
 VARIANT=full bash tools/pack.sh             # also vrcft and general; optional: java csharp python
 bash tools/run_examples.sh                  # all examples against these packages and a game that is not real
 PYTHON=<python3.14t> bash tools/free_threaded.sh  # after that: Python without the GIL, many threads at once

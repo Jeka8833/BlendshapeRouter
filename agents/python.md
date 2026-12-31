@@ -177,4 +177,5 @@ for parameter, value in zip(calculator.parameters(), frame.values):  # read `par
 - Numbers in a frame must be `float` or `int`; a list, a tuple and an `array.array` work.
 - `event.kind` and the other enums are `IntEnum`. A number that this version does not know raises an error, so update the package.
 - All methods can be called from many threads at once, also without the GIL. Do not change the list or array of a frame in one thread while another one submits it: that breaks nothing, but the frame can be half old and half new, or have a wrong length.
+- Without the GIL, end your own threads before the program ends. If daemon threads still run then, Python 3.14t and 3.15t can very rarely wait for ever, also without this library.
 - PyInstaller, Nuitka and cx_Freeze need no options for this package.

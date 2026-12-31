@@ -1,5 +1,5 @@
 """Changes the generated `_native.c` and `__init__.py`, so that one file, `_native`, is enough for every version of Python:
-- BoltFFI 0.33.1 opens the Rust library by its path while the program runs. PyInstaller and Nuitka look only at what a file is linked with, so they
+- BoltFFI 0.33.2 opens the Rust library by its path while the program runs. PyInstaller and Nuitka look only at what a file is linked with, so they
   left the library out. Now it is linked into `_native`, and there is no second file that could be lost.
 - Only the stable ABI is used (`Py_LIMITED_API` in setup.py, see tools/package.py), so one wheel works with Python 3.11 and everything newer.
 - The free-threaded Python (3.14t) has no such ABI and gets its own wheels. There the threads really run at the same time, see `Py_GIL_DISABLED`.

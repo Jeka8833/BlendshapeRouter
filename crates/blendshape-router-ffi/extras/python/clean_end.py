@@ -1,5 +1,5 @@
 """Changes the generated `_native.c`, so that a program can end while a `Router` still works. Its threads run until the process ends, but:
-- BoltFFI 0.33.1 unloads the library together with the module. The threads would run in memory that is not there any more.
+- BoltFFI 0.33.2 unloads the library together with the module. The threads would run in memory that is not there any more.
 - A thread that calls Python after the end of Python breaks the process. So `_end_callbacks` closes the way into Python, see `_extras.py`.
 Stops if the code of BoltFFI looks different after an update."""
 import pathlib

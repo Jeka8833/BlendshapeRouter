@@ -170,9 +170,9 @@ dependencies = [
 
 [[package]]
 name = "boltffi"
-version = "0.33.1"
+version = "0.33.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "72fe14bb0267e6cbdf741a94fc2fc242088f36dff60287e2b4afaa6ea896511b"
+checksum = "65927933bce279bf1981ad8e20ea05e04af1265937c2ad7493970519c7535340"
 dependencies = [
  "boltffi_core",
  "boltffi_dart_runtime",
@@ -181,18 +181,18 @@ dependencies = [
 
 [[package]]
 name = "boltffi_ast"
-version = "0.33.1"
+version = "0.33.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "be1b11ebd415a66320f09075c1932876a8693fffa77673b47c8a9fd3b110cdb1"
+checksum = "ae0128c2581dff07db5ad8d78b69e8964653cafac73484042cdc2118bca28b0e"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "boltffi_binding"
-version = "0.33.1"
+version = "0.33.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9d63ea3ac5c3f2e951677c49fd1e0f14280951573776ba1b1f125349d63ceb02"
+checksum = "693e8a8ce4a2e17831fa817a62d86e5eb783fb7e61e0b5facaddb5c13c6cdca5"
 dependencies = [
  "boltffi_ast",
  "serde",
@@ -201,9 +201,9 @@ dependencies = [
 
 [[package]]
 name = "boltffi_core"
-version = "0.33.1"
+version = "0.33.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f0940801ef5d79c5e593269afa950efb8024c7bde8295de6e522182c0e2c67be"
+checksum = "30d858502e551ac25f8f6a6b7cc5f8cbb8294bf2e4d91bf342a279900d5ec445"
 dependencies = [
  "boltffi_macros",
  "url",
@@ -212,15 +212,15 @@ dependencies = [
 
 [[package]]
 name = "boltffi_dart_runtime"
-version = "0.33.1"
+version = "0.33.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0cfd47c991e72099f94305f0497cf0ff085cdce5c63a5ee55fc2d64fb4d5fccb"
+checksum = "39b8c3773c2020e79bc980e924d5fcacee8e148e6ae394a01050cd97124afefc"
 
 [[package]]
 name = "boltffi_macros"
-version = "0.33.1"
+version = "0.33.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c88d432d601bdbd52651eb6e42ad4a7074f05f49d799087d72ccd82b6867781b"
+checksum = "d405655ed777850ebe5d35d731fa80485170c48eee1c74efd08ce336f59541f3"
 dependencies = [
  "boltffi_ast",
  "boltffi_binding",
@@ -235,9 +235,9 @@ dependencies = [
 
 [[package]]
 name = "boltffi_scan"
-version = "0.33.1"
+version = "0.33.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "91ba336de70aa80b828ee6562b268588af30a56497077f18308ed9cf8ae924f7"
+checksum = "c0dfeefdb3d6c4ce956d520d1120df9ec8bfe3963a0be59a37083dd2cd3e7031"
 dependencies = [
  "boltffi_ast",
  "proc-macro2",

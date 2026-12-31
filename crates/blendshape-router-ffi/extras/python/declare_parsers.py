@@ -1,4 +1,4 @@
-"""Declares the functions that read enums at the top of the generated `_native.c`. BoltFFI 0.33.1 calls them in the methods of records and
+"""Declares the functions that read enums at the top of the generated `_native.c`. BoltFFI 0.33.2 calls them in the methods of records and
 defines them later. MSVC allows that, gcc and clang do not. Stops if the code of BoltFFI looks different after an update."""
 import pathlib
 import re

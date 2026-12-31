@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Packs the C#, Java and Python libraries for this computer into crates/blendshape-router-ffi/dist. Windows, Linux and macOS.
 # Usage: [VARIANT=full|vrcft|general] pack.sh [java] [csharp] [python]
-# Needs boltffi of the version in Cargo.toml: cargo install boltffi_cli --version 0.33.1 --locked --root target/tools
+# Needs boltffi of the version in Cargo.toml: cargo install boltffi_cli --version 0.33.2 --locked --root target/tools
 #
 # For release.yml:
 #   NATIVES=<folder>   csharp takes ready native libraries from <folder>/<rust target>/ and builds nothing
