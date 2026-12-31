@@ -629,11 +629,12 @@ fn found_programs_are_checked_and_the_filter_decides() {
     let network = Network::of(&router.internal_handle()).unwrap();
     let stop = network
         .follow_for_test(names.iter().zip(&games).map(|(n, g)| (n.to_string(), g.http)), graph());
-    wait_for("two games", 5, || games[..2].iter().all(|g| g.is("v2/JawOpen", 0.5)));
+    // After a question without an answer the library waits 5 s until the next one.
+    wait_for("two games", 15, || games[..2].iter().all(|g| g.is("v2/JawOpen", 0.5)));
     let mut found: Vec<_> = router.connections().unwrap().into_iter().map(|c| c.name).collect();
     found.sort();
     assert_eq!(found, ["ChilloutVR-abc", "VRChat-Client-1"]);
-    wait_for("the answers", 3, || lock(&asked).len() == 3);
+    wait_for("the answers", 15, || lock(&asked).len() == 3);
     let events = router.poll_events(100);
     let denied: Vec<_> =
         events.iter().filter(|e| e.kind == EventKind::Denied).map(|e| e.name.as_str()).collect();

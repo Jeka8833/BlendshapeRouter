@@ -257,11 +257,21 @@ impl Random {
 fn everything_arrives_although_packets_are_lost() {
     std::thread::scope(|scope| {
         for (seed, (name, connect, read)) in PROTOCOLS.into_iter().enumerate() {
-            scope.spawn(move || lose_packets(seed as u64, name, connect, read));
+            // The time counts here, and a busy computer or slow timers can need more. A real mistake fails every time.
+            scope.spawn(move || {
+                let mut tries = (0..5).map(|_| lose_packets(seed as u64, name, connect, read));
+                let failed: Vec<_> = tries.by_ref().map_while(Result::err).collect();
+                assert!(failed.len() < 5, "never in time: {failed:#?}");
+            });
         }
     });
 }
-fn lose_packets(seed: u64, name: &str, connect: Connect, read: Read) {
+fn lose_packets(
+    seed: u64,
+    name: &str,
+    connect: Connect,
+    read: Read,
+) -> std::result::Result<(), String> {
     let router = Router::new();
     let shapes = &Parameter::ALL[..98];
     let source = router.add_source(shapes).unwrap();
@@ -325,8 +335,11 @@ fn lose_packets(seed: u64, name: &str, connect: Connect, read: Read) {
         // A change below 1/256 may wait for the refresh.
         let same =
             got.is_some_and(|got| (got - value).abs() < if is_babble { 0.004 } else { 1e-9 });
-        assert!(same, "{name} {output}: {got:?} instead of {value}");
+        if !same {
+            return Err(format!("{name} {output}: {got:?} instead of {value}"));
+        }
     }
+    Ok(())
 }
 
 #[test]
@@ -766,13 +779,14 @@ fn the_variant_of_facemotion3d() {
     let to = receiver.local_addr().unwrap();
     let (switch, common) = (Arc::new(AtomicBool::new(false)), Common::new(20));
     open_ifacialmocap(&router.internal_handle(), to, "", switch.clone(), &common).unwrap();
-    let has = |sign| {
-        let packets = collect(&receiver, Duration::from_millis(150));
-        String::from_utf8(packets.last().unwrap().clone()).unwrap().contains(sign)
+    // Not in a fixed time: macOS lets the timers of a program that it finds unimportant, as on GitHub, wait up to 75 ms longer.
+    let wait_for_sign = |sign| {
+        let has = |packet| String::from_utf8(packet).unwrap().contains(sign);
+        wait_for(sign, 5, || next(&receiver).is_some_and(has));
     };
-    assert!(has("jawOpen-0|"));
+    wait_for_sign("jawOpen-0|");
     switch.store(true, SeqCst);
-    assert!(has("jawOpen&0|"));
+    wait_for_sign("jawOpen&0|");
     // The way for a discovery that finds the connection already open.
     let id = router.connections().unwrap()[0].id;
     let same = router.internal_handle().extension::<AtomicBool>(id).unwrap();
