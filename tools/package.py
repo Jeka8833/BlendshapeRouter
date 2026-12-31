@@ -29,6 +29,22 @@ PLATFORMS = ["x86_64-pc-windows-msvc", "aarch64-pc-windows-msvc", "x86_64-unknow
              "x86_64-apple-darwin", "aarch64-apple-darwin"]
 ALLOWED = {"MIT", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-3-Clause", "ISC", "Unicode-3.0"}
 
+# For setup.py of Python. The system libraries: cargo rustc -p blendshape-router-ffi --crate-type staticlib -- --print native-static-libs
+LINK = r"""if sys.platform == "win32":
+    # /MT as in .cargo/config.toml: the C runtime goes into the file.
+    extension_compile_args = [\1, "/MT"]
+    library, link_args = "blendshape_router_ffi.lib", []
+    libraries = ["kernel32", "ntdll", "userenv", "ws2_32", "dbghelp", "synchronization"]
+elif sys.platform == "darwin":
+    extension_compile_args = []
+    library, link_args = "libblendshape_router_ffi.a", ["-Wl,-dead_strip", "-Wl,-exported_symbol,_PyInit__native"]
+    libraries = ["iconv"]
+else:
+    extension_compile_args = []
+    library, link_args = "libblendshape_router_ffi.a", ["-Wl,--gc-sections", "-Wl,--exclude-libs,ALL", "-Wl,-s"]
+    libraries = ["gcc_s", "util", "rt", "pthread", "m", "dl"]
+"""
+
 
 def metadata():
     call = ["cargo", "metadata", "--format-version", "1", "--locked", "--manifest-path", str(ROOT / "Cargo.toml")]
@@ -125,8 +141,16 @@ def python(variant):
     for key in ("name", "version", "python_requires"):  # these are in pyproject.toml now
         setup, count = re.subn(rf"(?m)^    {key}=.*\n", "", setup)
         assert count == 1, f"setup.py of BoltFFI has changed: {key}"
-    setup, count = re.subn(r'"\*\.so"\]', '"*.so", "AGENTS.md", "agents/*.md"]', setup)
-    assert count == 1, "setup.py of BoltFFI has changed: package_data"
+    # The library of Rust is linked into `_native`, see extras/python/one_file.py: no other file with machine code, and one wheel for every Python.
+    for old, new in (
+        (r'"\*\.dll", "\*\.dylib", "\*\.so"\]', '"AGENTS.md", "agents/*.md"]'),
+        (r"(?m)^extension_compile_args = \[(.*?)\] if .*\n", LINK),
+        (r"(?m)^( +)extra_compile_args=.*\n", r"\g<0>\1extra_objects=[library],\n\1libraries=libraries,\n\1extra_link_args=link_args,\n"
+         r'\1define_macros=[("Py_LIMITED_API", "0x030B0000")],\n\1py_limited_api=True,\n'),
+        (r"(?m)^    zip_safe=False,\n", r'\g<0>    options={"bdist_wheel": {"py_limited_api": "cp311"}},\n'),
+    ):
+        setup, count = re.subn(old, new, setup)
+        assert count == 1, f"setup.py of BoltFFI has changed: {old}"
     (folder / "setup.py").write_text(setup, "utf-8", newline="\n")
     shutil.copy(OUT / "readme" / variant / "python/README.md", folder)
     shutil.copy(OUT / "AGENTS.md", folder / "blendshape_router")

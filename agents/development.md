@@ -8,7 +8,7 @@
 | `crates/blendshape-router-vrcft` | VRChat and ChilloutVR: addresses of an avatar, `VrchatCalculator`; with the feature `network` also OSC, OSCQuery, discovery |
 | `crates/blendshape-router-general` | The other protocols, one file for each, `discovery.rs` for all |
 | `crates/blendshape-router-build` | Turns `crates/*/formulas/*.toml` into Rust. Only for build scripts. The format: the top of its `lib.rs`, and `agents/extending.md` |
-| `crates/blendshape-router-ffi` | The layer for C#, Java and Python with [BoltFFI](https://github.com/boltffi/boltffi). Only conversions, no logic. `extras/` are own files in the packages |
+| `crates/blendshape-router-ffi` | The layer for C#, Java and Python with [BoltFFI](https://github.com/boltffi/boltffi). Only conversions, no logic. `extras/` are own files in the packages. `crates/blendshape-router-ffi/extras/python/one_file.py`: why the Python package has only one file with machine code and one wheel for all versions |
 | `README.md`, `crates/blendshape-router-vrcft/README.md`, `crates/blendshape-router-general/README.md`, `docs/images` | For people: the main page and the pages of the packages, with their pictures |
 | `examples`, `tests/languages` | Examples; callbacks and the lists of the API from every language |
 | `tests/api` | The public API of C#, Java and Python as text |

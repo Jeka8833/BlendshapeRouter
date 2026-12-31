@@ -24,7 +24,8 @@ permissions:
 env:
   CARGO_TERM_COLOR: always
   VARIANTS: full vrcft general
-  CIBW_BUILD: "cp311-* cp312-* cp313-* cp314-*"
+  # One wheel for all: it is built with the first version, the others only test it. A new version of Python needs no new release, add it here.
+  CIBW_BUILD: "cp311-* cp312-* cp313-* cp314-* cp315-*"
   CIBW_ARCHS: auto64
 
 defaults:
@@ -153,7 +154,7 @@ jobs:
         curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal &&
         . "$HOME/.cargo/env" &&
         cargo build --release --locked --manifest-path {project}/Cargo.toml -p blendshape-router-ffi $FEATURES --target-dir /tmp/target &&
-        cp /tmp/target/release/libblendshape_router_ffi.so {package}/blendshape_router/
+        cp /tmp/target/release/libblendshape_router_ffi.a {package}/
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
@@ -167,7 +168,6 @@ jobs:
         run: |
           for v in $VARIANTS; do
             WHEEL=no VARIANT=$v bash tools/pack.sh python
-            find "crates/blendshape-router-ffi/dist/$v/python/blendshape_router" \( -name '_native*.so' -o -name '_native*.pyd' \) -delete
           done
           rm -rf target/pack # cibuildwheel copies the whole folder into its container
       # The tests are the examples without network, for every version of Python.
@@ -273,7 +273,7 @@ jobs:
       - name: Only the sources of the Python packages
         run: |
           for v in $VARIANTS; do
-            (cd "crates/blendshape-router-ffi/dist/$v/python"; rm -rf wheelhouse build *.egg-info blendshape_router/_native*.so)
+            (cd "crates/blendshape-router-ffi/dist/$v/python"; rm -rf wheelhouse build *.egg-info)
           done
       - *wheels-full
       - *wheels-vrcft

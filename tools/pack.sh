@@ -68,6 +68,9 @@ python_() {
   "$python" extras/python/declare_parsers.py $dist/python/blendshape_router/_native.c
   "$python" extras/python/clean_end.py $dist/python/blendshape_router/_native.c
   "$BOLTFFI" ${overlay[@]+"${overlay[@]}"} pack python --release --deny-skipped --regenerate false --python "$python"
+  "$python" extras/python/one_file.py $dist/python/blendshape_router
+  local library=libblendshape_router_ffi.a; [ -z "$windows" ] || library=blendshape_router_ffi.lib
+  cp "$CARGO_TARGET_DIR/release/$library" $dist/python/
   cp extras/python/_extras.py $dist/python/blendshape_router/
   printf '\nfrom ._extras import callback, check_version as _check_version\n\n__version__ = PACKAGE_VERSION\n_check_version(__version__, version())\n__all__.append("callback")\n' >> $dist/python/blendshape_router/__init__.py
   printf '\nfrom collections.abc import Callable\n\n\n__version__: str\n\ndef callback(function: Callable[..., object]) -> object: ...\n' >> $dist/python/blendshape_router/__init__.pyi

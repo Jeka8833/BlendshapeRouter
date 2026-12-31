@@ -1,7 +1,7 @@
 """Looks for mistakes that would only be seen during a release.
 
 check_release.py                       versions that must agree, and actions that are not pinned
-check_release.py --packages FOLDER     the ready packages are complete: every platform and every version of Python"""
+check_release.py --packages FOLDER     the ready packages are complete: every platform"""
 import os
 import pathlib
 import re
@@ -16,7 +16,8 @@ CSHARP = {f"runtimes/{p}/native/{lib}" for p, lib in (
     ("osx-x64", "libblendshape_router_ffi.dylib"), ("osx-arm64", "libblendshape_router_ffi.dylib"))}
 # No Java and no Python for Windows on ARM64: BoltFFI cannot do it.
 JAVA = {"windows-x86_64", "linux-x86_64", "linux-aarch64", "darwin-x86_64", "darwin-arm64"}
-PYTHON = {(f"cp3{v}", p) for v in (11, 12, 13, 14) for p in ("win_amd64", "manylinux_x86_64", "manylinux_aarch64", "macosx_x86_64", "macosx_arm64")}
+# One wheel for Python 3.11 and everything newer.
+PYTHON = {("cp311-abi3", p) for p in ("win_amd64", "manylinux_x86_64", "manylinux_aarch64", "macosx_x86_64", "macosx_arm64")}
 SUFFIXES = {"": "", "vrcft": ".Vrcft", "general": ".General"}
 
 
@@ -60,9 +61,9 @@ def source():
 def packages(folder, version):
     problems, wheels = [], {}
     for file in folder.glob("*.whl"):
-        name, _, python, _, platform = file.stem.split("-")
+        name, _, python, abi, platform = file.stem.split("-")
         platform = re.sub(r"^(manylinux|macosx)[\d_]*?_(?=x86_64|aarch64|arm64)", r"\1_", platform.split(".")[0])
-        wheels.setdefault(name, set()).add((python, platform))
+        wheels.setdefault(name, set()).add((f"{python}-{abi}", platform))
     for small, nuget in SUFFIXES.items():
         name = "blendshape-router" + (f"-{small}" if small else "")
         for file, expected, found in (
