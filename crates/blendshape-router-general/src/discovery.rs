@@ -17,6 +17,8 @@ use std::time::{Duration, Instant};
 const STEP: Duration = Duration::from_millis(100);
 /// After this silence a receiver that was refused or closed is a new one.
 const FORGET: Duration = Duration::from_secs(10);
+/// The thread closes the last socket some time after a stop. So long a port that was ours can still be busy.
+const CLOSING: Duration = Duration::from_millis(20);
 /// A broken or evil program must not fill the memory.
 const MAXIMUM_KNOWN: usize = 256;
 /// The same for one receiver, by its IP. One packet can have hundreds of ports: without this limit it would take
@@ -94,6 +96,8 @@ struct Slot {
     active: Option<Arc<Active>>,
     /// The last socket. After a stop the thread can still hold it for a moment.
     socket: Weak<UdpSocket>,
+    /// Its port.
+    port: Option<u16>,
     closed: bool,
 }
 
@@ -119,9 +123,12 @@ pub(crate) fn start(router: &Router, kind: Kind) -> Result<()> {
     let same = old.filter(|s| s.local_addr().is_ok_and(|a| a.port() == kind.port));
     let socket = match same {
         Some(socket) => socket,
-        None => Arc::new(open_port(kind.port, kind.shared)?),
+        None => {
+            let limit = if slot.port == Some(kind.port) { CLOSING } else { Duration::ZERO };
+            Arc::new(open_port(kind.port, kind.shared, limit)?)
+        }
     };
-    slot.socket = Arc::downgrade(&socket);
+    (slot.socket, slot.port) = (Arc::downgrade(&socket), Some(kind.port));
     let (known, stopped) = (Mutex::default(), AtomicBool::new(false));
     let active = Arc::new(Active { handle: handle.clone(), kind, socket, known, stopped });
     if let Some(old) = slot.active.replace(active.clone()) {
@@ -141,7 +148,8 @@ pub(crate) fn start(router: &Router, kind: Kind) -> Result<()> {
     Ok(())
 }
 
-fn open_port(port: u16, shared: bool) -> Result<UdpSocket> {
+/// `limit`: for how long a busy port is tried again.
+fn open_port(port: u16, shared: bool, limit: Duration) -> Result<UdpSocket> {
     use socket2::{Domain, Protocol, Socket, Type};
     let open = || {
         let socket = Socket::new(Domain::IPV4, Type::DGRAM, Some(Protocol::UDP))?;
@@ -155,10 +163,21 @@ fn open_port(port: u16, shared: bool) -> Result<UdpSocket> {
         socket.set_read_timeout(Some(STEP))?;
         std::io::Result::Ok(socket.into())
     };
-    open().map_err(|error| {
+    let is_busy = |error: &std::io::Error| {
+        [ErrorKind::AddrInUse, ErrorKind::PermissionDenied].contains(&error.kind())
+    };
+    let (start, mut result) = (Instant::now(), open());
+    while result.as_ref().is_err_and(is_busy) && start.elapsed() < limit {
+        sleep(Duration::from_millis(1));
+        result = open();
+    }
+    result.map_err(|error| {
         let text = format!("cannot wait for receivers on the UDP port {port}: {error}");
-        let busy = [ErrorKind::AddrInUse, ErrorKind::PermissionDenied].contains(&error.kind());
-        let hint = if busy { ". Another program uses it, maybe the receiver itself" } else { "" };
+        let hint = if is_busy(&error) {
+            ". Another program uses it, maybe the receiver itself"
+        } else {
+            ""
+        };
         Error::new(ErrorCode::Network, text + hint)
     })
 }
@@ -344,22 +363,45 @@ pub(crate) fn foxyface(packet: &[u8], from: IpAddr) -> Vec<Found> {
 mod tests {
     use super::*;
 
+    fn search(router: &Router, port: u16) -> Result<()> {
+        let open: Open = Box::new(|_, _, _| Err(Error::new(ErrorCode::Internal, "not here")));
+        let (protocol, silence) = (ProtocolId::FOXYFACE, Duration::ZERO);
+        start(router, Kind { protocol, port, shared: false, silence, read: foxyface, open })
+    }
+
+    /// The thread lets the old socket go some time after the stop, and closing it takes a moment too.
+    #[test]
+    fn a_search_can_start_while_the_old_socket_is_closing() {
+        let (router, port) = (Router::new(), crate::tests::free_port());
+        for _ in 0..20 {
+            search(&router, port).unwrap();
+            let make = || unreachable!("it was made by the first search");
+            let handle = router.internal_handle();
+            let made = handle.global::<Arc<Discovery>>(ProtocolId::FOXYFACE, "", make).unwrap();
+            // The slot, the function that stops it, and the thread.
+            while lock(&made.slot).active.as_ref().map_or(0, Arc::strong_count) < 3 {
+                std::thread::yield_now();
+            }
+            router.stop_discovery(ProtocolId::FOXYFACE).unwrap();
+            let old = lock(&made.slot).socket.clone();
+            while old.strong_count() > 0 {
+                std::hint::spin_loop();
+            }
+            search(&router, port).unwrap();
+            router.stop_discovery(ProtocolId::FOXYFACE).unwrap();
+        }
+    }
+
     /// Whichever of two searches stays, the stop is for that one.
     #[test]
     fn a_search_from_two_threads_can_be_stopped() {
-        let port = UdpSocket::bind("0.0.0.0:0").unwrap().local_addr().unwrap().port();
-        let router = Router::new();
-        let search = || {
-            let open: Open = Box::new(|_, _, _| Err(Error::new(ErrorCode::Internal, "not here")));
-            let (protocol, silence) = (ProtocolId::FOXYFACE, Duration::ZERO);
-            start(&router, Kind { protocol, port, shared: false, silence, read: foxyface, open })
-        };
+        let (router, port) = (Router::new(), crate::tests::free_port());
         let together = std::sync::Barrier::new(4);
         let begin = Instant::now();
         while begin.elapsed() < Duration::from_secs(1) {
             std::thread::scope(|scope| {
                 for _ in 0..4 {
-                    scope.spawn(|| (together.wait(), search().unwrap()));
+                    scope.spawn(|| (together.wait(), search(&router, port).unwrap()));
                 }
             });
             router.stop_discovery(ProtocolId::FOXYFACE).unwrap();

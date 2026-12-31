@@ -547,7 +547,7 @@ fn announcements_are_read() {
 }
 
 /// A port that nobody uses now. The system could give the same one to a test in another process.
-fn free_port() -> u16 {
+pub(crate) fn free_port() -> u16 {
     static NEXT: AtomicUsize = AtomicUsize::new(0);
     let start = std::process::id() as usize * 97;
     let mut ports = (0..).map(|_| 20_000 + ((start + NEXT.fetch_add(1, SeqCst)) % 20_000) as u16);
