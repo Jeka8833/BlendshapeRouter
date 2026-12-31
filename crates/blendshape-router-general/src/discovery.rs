@@ -355,7 +355,8 @@ mod tests {
             start(&router, Kind { protocol, port, shared: false, silence, read: foxyface, open })
         };
         let together = std::sync::Barrier::new(4);
-        for _ in 0..3000 {
+        let begin = Instant::now();
+        while begin.elapsed() < Duration::from_secs(1) {
             std::thread::scope(|scope| {
                 for _ in 0..4 {
                     scope.spawn(|| (together.wait(), search().unwrap()));
