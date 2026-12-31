@@ -43,6 +43,8 @@ else:
     extension_compile_args = []
     library, link_args = "libblendshape_router_ffi.a", ["-Wl,--gc-sections", "-Wl,--exclude-libs,ALL", "-Wl,-s"]
     libraries = ["gcc_s", "util", "rt", "pthread", "m", "dl"]
+# Without the GIL there is no stable ABI that we could use: every version of Python needs its own wheel.
+stable_abi = not sysconfig.get_config_var("Py_GIL_DISABLED")
 """
 
 
@@ -146,8 +148,9 @@ def python(variant):
         (r'"\*\.dll", "\*\.dylib", "\*\.so"\]', '"AGENTS.md", "agents/*.md"]'),
         (r"(?m)^extension_compile_args = \[(.*?)\] if .*\n", LINK),
         (r"(?m)^( +)extra_compile_args=.*\n", r"\g<0>\1extra_objects=[library],\n\1libraries=libraries,\n\1extra_link_args=link_args,\n"
-         r'\1define_macros=[("Py_LIMITED_API", "0x030B0000")],\n\1py_limited_api=True,\n'),
-        (r"(?m)^    zip_safe=False,\n", r'\g<0>    options={"bdist_wheel": {"py_limited_api": "cp311"}},\n'),
+         r'\1define_macros=[("Py_LIMITED_API", "0x030B0000")] if stable_abi else [],\n\1py_limited_api=stable_abi,\n'),
+        (r"(?m)^    zip_safe=False,\n", r'\g<0>    options={"bdist_wheel": {"py_limited_api": "cp311"}} if stable_abi else {},\n'),
+        (r"(?m)^import sys\n", "import sys\nimport sysconfig\n"),
     ):
         setup, count = re.subn(old, new, setup)
         assert count == 1, f"setup.py of BoltFFI has changed: {old}"

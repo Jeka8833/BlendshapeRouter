@@ -1,6 +1,6 @@
 # Python
 
-Python 3.11 or newer. `pip install blendshape-router`, or `-vrcft`, `-general` for one half. The import is always `blendshape_router`. The package has type hints. One wheel works with every version of Python from 3.11, only not with the free-threaded ones (`3.14t`).
+Python 3.11 or newer. `pip install blendshape-router`, or `-vrcft`, `-general` for one half. The import is always `blendshape_router`. The package has type hints. One wheel works with every version of Python from 3.11. The free-threaded 3.14t and 3.15t have their own, and the GIL stays off.
 
 The blocks below are one program: every next one goes on with the program before it.
 
@@ -176,4 +176,5 @@ for parameter, value in zip(calculator.parameters(), frame.values):  # read `par
 - Every call holds the GIL for some microseconds, `shutdown` up to 1 second. `osc_read` is asynchronous and does not block.
 - Numbers in a frame must be `float` or `int`; a list, a tuple and an `array.array` work.
 - `event.kind` and the other enums are `IntEnum`. A number that this version does not know raises an error, so update the package.
+- All methods can be called from many threads at once, also without the GIL. Do not change the list or array of a frame in one thread while another one submits it: that breaks nothing, but the frame can be half old and half new, or have a wrong length.
 - PyInstaller, Nuitka and cx_Freeze need no options for this package.

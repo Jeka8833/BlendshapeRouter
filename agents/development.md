@@ -25,6 +25,7 @@ cargo test --target i686-pc-windows-msvc -p blendshape-router-core -p blendshape
 cargo install boltffi_cli --version 0.33.1 --locked --root target/tools                        # once
 VARIANT=full bash tools/pack.sh             # also vrcft and general; optional: java csharp python
 bash tools/run_examples.sh                  # all examples against these packages and a game that is not real
+PYTHON=<python3.14t> bash tools/free_threaded.sh  # after that: Python without the GIL, many threads at once
 python tools/api_check.py                   # after that: has something disappeared from the public API? New things: --update
 python tools/check_agents.py                # after that: the code in AGENTS.md, agents/ and the README files works
 python tools/check_release.py               # versions agree, actions are pinned
@@ -39,6 +40,7 @@ Packing needs a C compiler (Visual Studio, clang), JDK 21 (`JAVA_HOME`), JDK 8 (
 - Every exported function goes through `guard` or `guard_async`: BoltFFI does not catch panics, the process of the user would end. A test looks for it.
 - Nothing from foreign crates in the public API. Enums and structs that the library returns are `#[non_exhaustive]` in Rust.
 - `blendshape-router-core` knows nothing about the protocol crates, and `vrcft` and `general` do not depend on each other. Every combination of features must compile.
+- No code of the application may run while a lock is held. Also freeing a callback is such code: Python can run anything then, and a thread without the GIL that waits for a lock stops all others.
 - No call may wait for the network, the solver or a callback, only `shutdown`, at most 1 s. A frame allocates no memory (`crates/blendshape-router-vrcft/tests/no_allocation.rs`).
 - The solver has a normal and an AVX2 version of the same code, chosen at run time. Never compile for one processor (`target-cpu=native`), test both.
 - A signed output (`v2/SmileFrownLeft`) is two variables of the solver, but one number can show only one of them. The rule for this is in `crates/blendshape-router-core/src/calculator.rs`, `effects` and `smooth_signed`. Do not send the difference: a smile and a frown are not opposite movements, the smile would get weak.

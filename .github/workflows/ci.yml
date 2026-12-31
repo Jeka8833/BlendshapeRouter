@@ -140,6 +140,16 @@ jobs:
           python -m pip install -q pyinstaller crates/blendshape-router-ffi/dist/full/python/wheelhouse/*.whl
           python -W error examples/python/general.py
           cd target && pyinstaller -y --onefile --log-level WARN ../examples/python/offline.py && dist/offline
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14t"
+      - name: Python without the GIL, 3.14
+        run: PYTHON=python bash tools/free_threaded.sh
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15t"
+      - name: Python without the GIL, 3.15
+        run: PYTHON=python bash tools/free_threaded.sh
 
   compatibility:
     name: Versions and Rust API

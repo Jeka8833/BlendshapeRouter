@@ -16,8 +16,8 @@ CSHARP = {f"runtimes/{p}/native/{lib}" for p, lib in (
     ("osx-x64", "libblendshape_router_ffi.dylib"), ("osx-arm64", "libblendshape_router_ffi.dylib"))}
 # No Java and no Python for Windows on ARM64: BoltFFI cannot do it.
 JAVA = {"windows-x86_64", "linux-x86_64", "linux-aarch64", "darwin-x86_64", "darwin-arm64"}
-# One wheel for Python 3.11 and everything newer.
-PYTHON = {("cp311-abi3", p) for p in ("win_amd64", "manylinux_x86_64", "manylinux_aarch64", "macosx_x86_64", "macosx_arm64")}
+# One wheel for Python 3.11 and everything newer, and one for each free-threaded version.
+PYTHON = {(v, p) for v in ("cp311-abi3", "cp314-cp314t", "cp315-cp315t") for p in ("win_amd64", "manylinux_x86_64", "manylinux_aarch64", "macosx_x86_64", "macosx_arm64")}
 SUFFIXES = {"": "", "vrcft": ".Vrcft", "general": ".General"}
 
 

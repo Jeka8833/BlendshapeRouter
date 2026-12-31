@@ -63,6 +63,7 @@ python_() {
   "$python" -c "$check_content" $v || return 1
   local e; for e in $(examples $v); do "$python" -W error "$sources/python/$(echo $e | tr 'A-Z' 'a-z').py" || return 1; done
   ! callbacks $v || { "$python" -W error tests/languages/callbacks.py test-python $(addresses test-python) &&
+    "$python" -W error tests/languages/threads.py test-python $(addresses test-python) 1 &&
     PYTHONUTF8=1 "$python" tests/languages/api_list.py | tr -d '\r' > "$out/api-python.txt"; }
 }
 java_() {

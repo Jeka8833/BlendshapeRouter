@@ -25,7 +25,8 @@ env:
   CARGO_TERM_COLOR: always
   VARIANTS: full vrcft general
   # One wheel for all: it is built with the first version, the others only test it. A new version of Python needs no new release, add it here.
-  CIBW_BUILD: "cp311-* cp312-* cp313-* cp314-* cp315-*"
+  # Only the free-threaded ones (t) need their own wheels, one for each version, also in tools/check_release.py.
+  CIBW_BUILD: "cp311-* cp312-* cp313-* cp314-* cp315-* cp314t-* cp315t-*"
   CIBW_ARCHS: auto64
 
 defaults:
