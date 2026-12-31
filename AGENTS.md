@@ -31,6 +31,7 @@ sources.
 
 - Take exactly one package in a program. The small ones have the same names of types, only without the other half. For both halves take the full one, never the two small ones together.
 - In Python all three are `import blendshape_router`. In C# the namespace is always `BlendshapeRouter`, in Java the package `io.github.jeka8833.blendshaperouter`.
+- Python without the GIL (free-threaded, 3.14t and 3.15t) has its own wheels, `pip` takes the right one. All our tests with many threads pass there, but **stability is not guaranteed**: it is new, and Python itself still has open mistakes in it. Say so to the user before you suggest it, and take the usual Python if the program must be reliable. More: `agents/python.md`.
 - Take the packages from these registries, not from the releases on GitHub. If there is no package for a system, build it from the source code.
 - Platforms: Windows x64, Linux x64 and ARM64 with glibc 2.28 or newer, macOS. Windows on ARM64 only for C# and Rust; Java and Python only as x64 programs that Windows 11 emulates as a whole, not tried. 32-bit Windows and Linux (x86) only for Rust. Rust also compiles for 32-bit ARM, Android and iOS, not tried. No WebAssembly.
 

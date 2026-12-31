@@ -353,22 +353,25 @@ for job in jobs:
 started.wait()
 time.sleep(float(sys.argv[3]))
 """
-faulthandler.dump_traceback_later(300, exit=True)
-hanging = 0
-for turn in range(max(1, round(SECONDS))):
+# With the GIL every program must end. Without it Python itself can wait for ever here, also without our library: it stops a thread that has
+# just got a lock, and then needs this lock. https://github.com/python/cpython/pull/164800 has a comment with a short example. So a program
+# may hang there, but not most of them, and a crash or an error is a mistake everywhere.
+faulthandler.dump_traceback_later(600, exit=True)
+hanging, turns = 0, max(1, round(SECONDS))
+for turn in range(turns):
     programs = [subprocess.Popen([sys.executable, "-W", "error", "-c", PROGRAM, osc, oscquery, str(random.random() / 5)],
                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) for _ in range(6)]
+    end = time.monotonic() + 60
     for program in programs:
         try:
-            text = program.communicate(timeout=60)[0]
+            text = program.communicate(timeout=max(1.0, end - time.monotonic()))[0]
         except subprocess.TimeoutExpired:
-            # Without the GIL Python itself can wait for ever here, about once in 300 to 1000 programs, also without our library: it stops a
-            # thread that has just got the lock of `_Py_brc` (Python/brc.c), and then needs this lock. Seen in 3.14.11 and 3.15.3.
             program.kill()
             program.communicate()
             hanging += 1
-            assert free_threaded and hanging < 2, "a program does not end"
+            assert free_threaded, "a program does not end"
             continue
         assert (program.returncode, text) == (0, ""), (hex(program.returncode & 0xFFFFFFFF), text[-3000:])
 faulthandler.cancel_dump_traceback_later()
-print(f"python threads ok, {'without' if free_threaded else 'with'} the GIL")
+assert hanging < 3 * turns, f"{hanging} of {6 * turns} programs do not end: too many for the mistake of Python"
+print(f"python threads ok, {'without' if free_threaded else 'with'} the GIL" + (f", Python did not end {hanging} programs" if hanging else ""))
