@@ -81,13 +81,17 @@ impl Router {
         &self,
         filter: impl Fn(&ConnectionRequest) -> Result<Decision> + Send + Sync + 'static,
     ) -> Result<()> {
-        self.shared.state()?.filter = Some(Arc::new(filter));
+        // The old one is freed after the lock: that can run code of the application, which waits for
+        // the lock or for a thread that waits for it. The same in the next three methods.
+        let old = self.shared.state()?.filter.replace(Arc::new(filter));
+        drop(old);
         Ok(())
     }
 
     /// Removes the filter: only programs on this computer are allowed.
     pub fn clear_connection_filter(&self) -> Result<()> {
-        self.shared.state()?.filter = None;
+        let old = self.shared.state()?.filter.take();
+        drop(old);
         Ok(())
     }
 
@@ -97,13 +101,15 @@ impl Router {
         &self,
         configurator: impl Fn(&AvatarRequest) -> Result<ConnectionConfig> + Send + Sync + 'static,
     ) -> Result<()> {
-        self.shared.state()?.configurator = Some(Arc::new(configurator));
+        let old = self.shared.state()?.configurator.replace(Arc::new(configurator));
+        drop(old);
         Ok(())
     }
 
     /// Removes the avatar callback: a new avatar keeps the current settings.
     pub fn clear_avatar_configurator(&self) -> Result<()> {
-        self.shared.state()?.configurator = None;
+        let old = self.shared.state()?.configurator.take();
+        drop(old);
         Ok(())
     }
 

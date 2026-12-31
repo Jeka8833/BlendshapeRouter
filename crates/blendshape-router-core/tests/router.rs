@@ -852,6 +852,42 @@ fn a_callback_can_call_the_library() {
     assert!(game.recorder.dropped.load(SeqCst));
 }
 
+/// The code of the application can run when its callback is freed, in Python for example.
+#[test]
+fn a_callback_that_is_freed_can_call_the_library() {
+    struct Freed(std::sync::Weak<Router>, Arc<AtomicU32>);
+    impl Drop for Freed {
+        fn drop(&mut self) {
+            if let Some(router) = self.0.upgrade() {
+                router.connections().unwrap();
+                self.1.fetch_add(1, SeqCst);
+            }
+        }
+    }
+    let (router, count) = (Arc::new(Router::new()), Arc::new(AtomicU32::new(0)));
+    let change = {
+        let (router, count) = (router.clone(), count.clone());
+        move || {
+            for _ in 0..2 {
+                let freed = Freed(Arc::downgrade(&router), count.clone());
+                let filter = move |_: &ConnectionRequest| {
+                    Ok(freed.0.upgrade().map_or(Decision::Deny, |_| Decision::Allow))
+                };
+                router.set_connection_filter(filter).unwrap();
+                let freed = Freed(Arc::downgrade(&router), count.clone());
+                let settings = move |_: &AvatarRequest| {
+                    Ok(freed.0.upgrade().map_or_else(only_jaw, |_| only_jaw()))
+                };
+                router.set_avatar_configurator(settings).unwrap();
+            }
+            router.clear_connection_filter().unwrap();
+            router.clear_avatar_configurator().unwrap();
+        }
+    };
+    std::thread::spawn(change); // not joined: it waited for itself forever
+    wait_for("the callbacks are freed", || count.load(SeqCst) == 4);
+}
+
 #[test]
 fn a_shutdown_does_not_wait_for_a_callback() {
     let game = Game::new();

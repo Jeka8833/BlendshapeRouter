@@ -383,13 +383,13 @@ mod tests {
             OscValue::Float32(0.5),
         ];
         let messages = values.map(|v| encode(&write(v)).unwrap());
-        game.write(messages.to_vec()).unwrap();
+        game.write(messages.to_vec(), None).unwrap();
         sender.internal_work().unwrap();
         let got: Vec<_> = (0..4).map(|_| message(&receive(&receiver)).1.remove(0)).collect();
         use rosc::OscType::*;
         assert_eq!(got, [String("avtr_я".into()), Int(-5), Bool(true), Float(0.5)]);
         // A part of the messages never gets into the queue.
-        assert_eq!(game.write(vec![vec![0]; 2000]).unwrap_err().code(), ErrorCode::QueueFull);
+        assert_eq!(game.write(vec![vec![0]; 2000], None).unwrap_err().code(), ErrorCode::QueueFull);
         assert!(game.next_write().is_none());
         let wrong = OscWrite { address: "avatar".into(), values: Vec::new() };
         assert_eq!(encode(&wrong).unwrap_err().code(), ErrorCode::InvalidArgument);

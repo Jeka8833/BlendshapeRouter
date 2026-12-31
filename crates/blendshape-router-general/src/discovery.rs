@@ -127,8 +127,6 @@ pub(crate) fn start(router: &Router, kind: Kind) -> Result<()> {
     if let Some(old) = slot.active.replace(active.clone()) {
         old.stopped.store(true, Relaxed);
     }
-    drop(slot);
-    discovery.signal.notify_all();
     let stop = Arc::downgrade(&discovery);
     handle.set_discovery(protocol, move || {
         active.stopped.store(true, Relaxed);
@@ -137,6 +135,9 @@ pub(crate) fn start(router: &Router, kind: Kind) -> Result<()> {
             lock(&discovery.slot).active.take_if(|a| Arc::ptr_eq(a, &active));
         }
     })?;
+    // Only now: with two calls at the same time the stop must belong to the search that stays.
+    drop(slot);
+    discovery.signal.notify_all();
     Ok(())
 }
 
@@ -342,6 +343,31 @@ pub(crate) fn foxyface(packet: &[u8], from: IpAddr) -> Vec<Found> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Whichever of two searches stays, the stop is for that one.
+    #[test]
+    fn a_search_from_two_threads_can_be_stopped() {
+        let port = UdpSocket::bind("0.0.0.0:0").unwrap().local_addr().unwrap().port();
+        let router = Router::new();
+        let search = || {
+            let open: Open = Box::new(|_, _, _| Err(Error::new(ErrorCode::Internal, "not here")));
+            let (protocol, silence) = (ProtocolId::FOXYFACE, Duration::ZERO);
+            start(&router, Kind { protocol, port, shared: false, silence, read: foxyface, open })
+        };
+        let together = std::sync::Barrier::new(4);
+        for _ in 0..3000 {
+            std::thread::scope(|scope| {
+                for _ in 0..4 {
+                    scope.spawn(|| (together.wait(), search().unwrap()));
+                }
+            });
+            router.stop_discovery(ProtocolId::FOXYFACE).unwrap();
+            let make = || unreachable!("it was made by the first search");
+            let made =
+                router.internal_handle().global::<Arc<Discovery>>(ProtocolId::FOXYFACE, "", make);
+            assert!(lock(&made.unwrap().slot).active.is_none(), "it still searches");
+        }
+    }
 
     #[test]
     fn one_receiver_does_not_take_all_places() {

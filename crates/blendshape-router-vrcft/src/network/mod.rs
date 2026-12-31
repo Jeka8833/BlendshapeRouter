@@ -136,13 +136,14 @@ impl Game {
     fn set_addresses(&self, addresses: Addresses) {
         *lock(&self.addresses) = Arc::new(addresses);
     }
-    /// Before the message is sent: the game shows the ID at once.
     fn want(&self, id: &str) {
         let mut wanted = lock(&self.wanted);
-        if wanted.last().is_some_and(|last| last.1.elapsed() >= REPLACED_TIME) {
-            let last = wanted.len() - 1;
-            wanted.drain(..last);
+        // The ones that were replaced long ago. An application can write avatars many times per second.
+        if let Some(old) = wanted.iter().rposition(|w| w.1.elapsed() >= REPLACED_TIME) {
+            wanted.drain(..old);
         }
+        // The same one again only counts from now.
+        wanted.pop_if(|last| last.0 == id);
         wanted.push((id.into(), Instant::now()));
     }
     /// How long ago the application has asked for this avatar.
@@ -163,11 +164,15 @@ impl Game {
     fn next_write(&self) -> Option<Vec<u8>> {
         lock(&self.writes).pop_front()
     }
-    /// All messages or none.
-    fn write(&self, messages: Vec<Vec<u8>>) -> Result<()> {
+    /// All messages or none. `avatar`: the last one that they ask for.
+    fn write(&self, messages: Vec<Vec<u8>>, avatar: Option<&str>) -> Result<()> {
         let mut writes = lock(&self.writes);
         if writes.len() + messages.len() > MAXIMUM_WRITES {
             return Err(Error::new(ErrorCode::QueueFull, "too many messages are waiting"));
+        }
+        // Before the message is sent: the game shows the ID at once.
+        if let Some(id) = avatar {
+            self.want(id);
         }
         writes.extend(messages);
         Ok(())
@@ -262,10 +267,11 @@ fn write(router: &Router, id: ConnectionId, writes: &[OscWrite], check: bool) ->
         messages.push(osc::encode(write)?);
     }
     let avatar = writes.iter().rfind(|w| w.address == "/avatar/change");
-    if let Some([OscValue::Text(id)]) = avatar.map(|w| w.values.as_slice()) {
-        game.want(id);
-    }
-    game.write(messages)?;
+    let avatar = match avatar.map(|w| w.values.as_slice()) {
+        Some([OscValue::Text(id)]) => Some(id.as_str()),
+        _ => None,
+    };
+    game.write(messages, avatar)?;
     handle.work(id, &tags)
 }
 

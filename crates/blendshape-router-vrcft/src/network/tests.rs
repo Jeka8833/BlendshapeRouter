@@ -41,6 +41,29 @@ fn read(router: &Router, id: ConnectionId, name: &str, limit: u64) -> Result<Osc
     tokio::runtime::Builder::new_current_thread().build().unwrap().block_on(future)
 }
 
+/// The list of avatars that the application has asked for must not grow for ever.
+#[test]
+fn wanted_avatars_are_forgotten() {
+    let game = Game::default();
+    let change = |id: &str| game.write(vec![Vec::new()], Some(id));
+    // An application can write the same avatar many times per second, for hours.
+    for _ in 0..500 {
+        change("avtr_1").unwrap();
+    }
+    assert_eq!(lock(&game.wanted).len(), 1);
+    // All of these are replaced, but only the first ones long ago.
+    let ago = |seconds| Instant::now().checked_sub(Duration::from_secs(seconds)).unwrap();
+    *lock(&game.wanted) = [30, 20, 10, 3, 2].map(|s| (s.to_string(), ago(s))).into();
+    change("avtr_2").unwrap();
+    let left: Vec<_> = lock(&game.wanted).iter().map(|w| w.0.clone()).collect();
+    assert_eq!(left, ["10", "3", "2", "avtr_2"]);
+    assert!(game.wanted("10").is_some() && game.wanted("20").is_none());
+    // What does not fit into the queue is not sent, so nobody waits for it.
+    let many = vec![Vec::new(); MAXIMUM_WRITES];
+    assert_eq!(game.write(many, Some("avtr_3")).unwrap_err().code(), ErrorCode::QueueFull);
+    assert_eq!(game.wanted("avtr_3"), None);
+}
+
 #[test]
 fn a_face_gets_to_the_avatar() {
     let game = FakeGame::new();
