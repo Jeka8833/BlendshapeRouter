@@ -75,7 +75,7 @@ router.Shutdown();
 Java 8 or newer. It is in Maven Central, the native libraries are inside. For Gradle:
 
 ```kotlin
-implementation("io.github.jeka8833:blendshape-router-vrcft:0.1.1")
+implementation("io.github.jeka8833:blendshape-router-vrcft:0.1.2")
 ```
 
 ```java

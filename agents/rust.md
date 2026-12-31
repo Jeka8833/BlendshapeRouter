@@ -4,9 +4,9 @@ Rust 1.100, edition 2024. The crates are on crates.io:
 
 ```toml
 [dependencies]
-blendshape-router-core = "0.1.1"
-blendshape-router-vrcft = "0.1.1"     # VRChat and ChilloutVR
-blendshape-router-general = "0.1.1"   # all other programs
+blendshape-router-core = "0.1.2"
+blendshape-router-vrcft = "0.1.2"     # VRChat and ChilloutVR
+blendshape-router-general = "0.1.2"   # all other programs
 ```
 
 `blendshape-router-vrcft` without its default feature `network` has only `VrchatCalculator` and no dependencies for the network. Protocol functions are free functions with the router in front: `discover_vrchat(&router, ...)`.
