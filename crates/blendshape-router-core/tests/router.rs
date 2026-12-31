@@ -342,6 +342,29 @@ fn before_the_first_frame_and_after_the_last_one() {
     assert!(diagnostics.frames >= 2 && diagnostics.packets > 6 && diagnostics.solver_failures == 0);
 }
 
+/// Otherwise the receiver thinks for a moment that the face is lost, and gets a time that is later than the one of the frame.
+#[test]
+fn a_new_connection_begins_with_the_data_that_is_there() {
+    let router = Router::new();
+    let source = router.add_source(&[JawOpen]).unwrap();
+    let time = Timestamp::from_nanos(Timestamp::now().as_nanos() - 500_000_000);
+    router.submit_at(source, time, &[0.5]).unwrap();
+    std::thread::scope(|scope| {
+        for _ in 0..8 {
+            scope.spawn(|| {
+                for _ in 0..500 {
+                    let recorder = Recorder::default();
+                    let id = recorder.open(&router, Delivery::Snapshot, SolverMode::Graph);
+                    wait_for("the first packet", || !recorder.all().is_empty());
+                    router.disconnect(id).unwrap();
+                    let first = &recorder.all()[0];
+                    assert!(!first.idle && first.time == time, "{first:?}");
+                }
+            });
+        }
+    });
+}
+
 /// `Smooth` must arrive although the frames have stopped.
 #[test]
 fn smoothing_goes_on_without_frames() {
@@ -1052,7 +1075,9 @@ fn an_output_that_needs_data_is_silent_without_it() {
     game.router.clear(&[TongueOut]).unwrap();
     millis(200);
     let all = game.recorder.take();
-    let sent: Vec<_> = all.iter().flat_map(|s| &s.values).filter(|v| v.0 == TONGUE).collect();
+    let sent = all.iter().flat_map(|s| &s.values).filter(|v| v.0 == TONGUE);
+    // One from the time before can still be on the way.
+    let sent: Vec<_> = sent.skip_while(|v| v.1 == 0.75).collect();
     assert!(sent.len() >= 3 && sent.iter().all(|v| v.1 == 0.0), "{sent:?}");
     silent("after clear");
     // 0 is data.

@@ -187,6 +187,13 @@ impl Shared {
             kind: setup.delivery,
             refresh: setup.refresh,
         };
+        // Before the thread starts: otherwise it could send first that there is no face.
+        if let Some(view) = view {
+            link.use_view(view, |_| false);
+        }
+        if let Some((inputs, time)) = state.input.current() {
+            link.submit(inputs, time);
+        }
         let start = self.threads.start("BlendshapeRouter connection", || worker::run(worker));
         start.map_err(|e| Error::new(ErrorCode::Internal, format!("no thread: {e}")))?;
         state.next_connection += 1;
@@ -198,12 +205,6 @@ impl Shared {
             state: if by_avatar { ConnectionState::Preparing } else { ConnectionState::Active },
             avatar_id: None,
         };
-        if let Some(view) = view {
-            link.use_view(view, |_| false);
-        }
-        if let Some((inputs, time)) = state.input.current() {
-            link.submit(inputs, time);
-        }
         let connection = Connection {
             info,
             config,

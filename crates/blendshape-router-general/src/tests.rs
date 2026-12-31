@@ -329,7 +329,9 @@ fn lose_packets(
         expected.extend(read(&packet).values);
     }
     program.join().unwrap();
-    assert!(expected.len() > 40, "{name}");
+    if expected.len() <= 40 {
+        return Err(format!("{name}: only {} values at once", expected.len()));
+    }
     for (output, value) in &expected {
         let got = known.get(output).copied();
         // A change below 1/256 may wait for the refresh.
@@ -418,8 +420,10 @@ fn the_time_of_a_frame_is_sent() {
             let utc = t + offset;
             if is_livelink { utc.rem_euclid(86_400_000_000_000) } else { utc / 1_000_000 }
         });
-        // Two clocks are compared, and this computer does it not at the same moment as the library.
-        let near = |a: i64, b: i64| (a - b).abs() * unit < 3_000_000;
+        // Two clocks are compared, and this computer does it not at the same moment as the library. MeowFace and FoxyFace have
+        // compared them only once, maybe in another test, and a system corrects its clock by up to 0.5 ms per second.
+        let limit = if is_livelink { 3_000_000 } else { 50_000_000 };
+        let near = |a: i64, b: i64| (a - b).abs() * unit < limit;
         assert!(near(faces[0].time, expected[0]), "{name}: {} {expected:?}", faces[0].time);
         // By its value: after a long pause Live Link has already repeated the first frame with a later time.
         let jaw = |(k, v): (&String, &f64)| (k.ends_with("awOpen") || k == "17") && *v == 0.5;
@@ -481,10 +485,17 @@ fn versions_of_babble() {
         let socket = socket();
         let options = BabbleOptions::new().with_config(graph()).with_version(version);
         let id = connect_babble(&router, socket.local_addr().unwrap(), options).unwrap();
+        let (start, count) = (Instant::now(), router.outputs(id).unwrap().len());
+        let mut names = std::collections::BTreeSet::new();
+        while names.len() < count && start.elapsed() < Duration::from_secs(5) {
+            names.extend(
+                next(&socket).into_iter().flat_map(|p| read_message(&p).values.into_keys()),
+            );
+        }
+        // Also nothing more than that.
         let packets = collect(&socket, Duration::from_millis(100));
-        let names: std::collections::BTreeSet<_> =
-            packets.iter().flat_map(|p| read_message(p).values.into_keys()).collect();
-        assert_eq!(names.len(), router.outputs(id).unwrap().len());
+        names.extend(packets.iter().flat_map(|p| read_message(p).values.into_keys()));
+        assert_eq!(names.len(), count);
         let has = |name: &str| names.contains(name);
         (names.len(), has("/LeftEyeLid"), has("/leftEyeLid"), has("/jawOpen"))
     };
